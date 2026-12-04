@@ -1,41 +1,41 @@
 // Pricing config for the marketing page.
-// Tier names are the only place to rename the packages. They are not final.
+// Tier names are shared by the cards and access request.
 // Card titles, the Get CTAs, and "Everything in {desk}." all read TIER_NAMES.
 var TIER_NAMES = {
   desk: "Desk",
   floor: "Floor"
 };
 
-// placeholderPrices: every price reads "Price coming soon" and the Yearly
-// toggle reads "Yearly billing available". Flip it off only when real
-// monthly and yearlyPerMonth amounts are set. yearlyPerMonth is the monthly
-// rate when billed yearly, not the annual total.
+// Amounts are EUR excluding VAT. yearly is the full annual charge.
 // paidCheckout: off. CTAs use the access request. There is no payment URL.
 var PRICING = {
-  placeholderPrices: true,
+  placeholderPrices: false,
   paidCheckout: false,
   tiers: {
-    desk: { connections: 1, monthly: null, yearlyPerMonth: null },
-    floor: { connections: 10, monthly: null, yearlyPerMonth: null }
+    desk: { connections: 1, monthly: 39, yearly: 299 },
+    floor: { connections: 5, monthly: 49, yearly: 399 }
   },
   venues: [
     { id: "hyperliquid", coming: false },
+    { id: "mt5", coming: true },
     { id: "bybit", coming: true },
-    { id: "mt5", coming: true }
+    { id: "binance", coming: true },
+    { id: "propr", coming: true }
   ]
 };
 
 var PRICE_COMING_SOON = "Price coming soon";
 var YEARLY_BILLING_AVAILABLE = "Yearly billing available";
 
-function yearlySavingsPercent(monthly, yearlyPerMonth) {
-  if (typeof monthly !== "number" || typeof yearlyPerMonth !== "number") return null;
-  if (!isFinite(monthly) || !isFinite(yearlyPerMonth)) return null;
-  if (monthly <= 0 || yearlyPerMonth < 0) return null;
-  return Math.round(((monthly - yearlyPerMonth) / monthly) * 100);
+function yearlySavingsPercent(monthly, yearly) {
+  if (typeof monthly !== "number" || typeof yearly !== "number") return null;
+  if (!isFinite(monthly) || !isFinite(yearly)) return null;
+  if (monthly <= 0 || yearly < 0) return null;
+  var twelveMonths = monthly * 12;
+  return Math.round(((twelveMonths - yearly) / twelveMonths) * 100);
 }
 
-function formatDollars(amount) {
+function formatEuros(amount) {
   if (typeof amount !== "number" || !isFinite(amount) || amount < 0) return null;
   var cents = Math.round(amount * 100);
   var whole = Math.floor(cents / 100);
@@ -44,15 +44,15 @@ function formatDollars(amount) {
   if (rem !== 0) {
     body += "." + (rem < 10 ? "0" : "") + rem;
   }
-  return "$" + body;
+  return "€" + body;
 }
 
-function priceLabel(placeholderPrices, monthly, yearlyPerMonth, period) {
+function priceLabel(placeholderPrices, monthly, yearly, period) {
   if (placeholderPrices) return PRICE_COMING_SOON;
-  var amount = period === "yearly" ? yearlyPerMonth : monthly;
-  var formatted = formatDollars(amount);
+  var amount = period === "yearly" ? yearly : monthly;
+  var formatted = formatEuros(amount);
   if (formatted === null) return PRICE_COMING_SOON;
-  if (period === "yearly") return formatted + " per month, billed yearly";
+  if (period === "yearly") return formatted + " per year";
   return formatted + " per month";
 }
 
@@ -70,7 +70,7 @@ function yearlyToggleLabel(placeholderPrices, tiers) {
   var percents = [];
   for (var i = 0; i < keys.length; i++) {
     var tier = tiers[keys[i]];
-    var pct = yearlySavingsPercent(tier.monthly, tier.yearlyPerMonth);
+    var pct = yearlySavingsPercent(tier.monthly, tier.yearly);
     if (pct === null) return YEARLY_BILLING_AVAILABLE;
     percents.push(pct);
   }
@@ -125,7 +125,7 @@ function renderPrices(doc, period) {
   Object.keys(PRICING.tiers).forEach(function (key) {
     var tier = PRICING.tiers[key];
     doc.querySelectorAll('[data-price="' + key + '"]').forEach(function (el) {
-      el.textContent = priceLabel(PRICING.placeholderPrices, tier.monthly, tier.yearlyPerMonth, period);
+      el.textContent = priceLabel(PRICING.placeholderPrices, tier.monthly, tier.yearly, period);
     });
   });
 
@@ -149,7 +149,7 @@ function renderPrices(doc, period) {
         return;
       }
       var tier = PRICING.tiers[key];
-      var line = saveLine(yearlySavingsPercent(tier.monthly, tier.yearlyPerMonth));
+      var line = saveLine(yearlySavingsPercent(tier.monthly, tier.yearly));
       el.hidden = !line;
       el.textContent = line || "";
     });
@@ -243,7 +243,7 @@ var HANDLD_PRICING = {
   PRICE_COMING_SOON: PRICE_COMING_SOON,
   YEARLY_BILLING_AVAILABLE: YEARLY_BILLING_AVAILABLE,
   yearlySavingsPercent: yearlySavingsPercent,
-  formatDollars: formatDollars,
+  formatEuros: formatEuros,
   priceLabel: priceLabel,
   yearlyToggleLabel: yearlyToggleLabel,
   connectionLabel: connectionLabel,
