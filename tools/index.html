@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Free handld tools: position sizing from invalidation, drawdown survival, and losing streak math. Browser only, no account required.">
+<meta property="og:title" content="Tools | handld">
+<meta property="og:description" content="Position sizing, drawdown survival, and streak math in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://handld.xyz/tools/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tools | handld">
+<meta name="twitter:description" content="Position sizing, drawdown survival, and streak math in the browser.">
+<link rel="canonical" href="https://handld.xyz/tools/">
+<title>Tools | handld</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="/">Desk</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/learn/">Learn</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
+      <button type="button" class="btn-nav" data-open-access>Request access</button>
+    </nav>
+  </div>
+</header>
+<button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Tools</p>
+      <h1>Work the math before you type a line.</h1>
+      <p class="dim">Runs in your browser. Outputs use plain text, not advice. Connect live rulesets at <a href="https://app.handld.xyz">app.handld.xyz</a> when you have access.</p>
+    </div>
+  </div>
+
+  <div class="wrap page-body wide">
+    <div class="card-grid">
+      <a class="card" href="/tools/position-sizing/">
+        <h2>Position sizing</h2>
+        <p>Standard and personal ruleset tabs. Preview the desk line from invalidation.</p>
+      </a>
+      <a class="card" href="/tools/drawdown-survival/">
+        <h2>Drawdown survival</h2>
+        <p>How many full-risk losers until daily loss or max drawdown on paper.</p>
+      </a>
+      <a class="card" href="/tools/streak-math/">
+        <h2>Streak math</h2>
+        <p>Expected losing streak length from win rate and fixed risk.</p>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">handld<span class="stop">.</span></div>
+    <div>
+      <div class="cols">
+        <a href="https://handld.xyz">handld.xyz</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#pricing">Pricing</a>
+        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/risk/">Risk notice</a>
+        <a href="/legal/">Legal</a>
+      </div>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="access" id="access" aria-labelledby="access-title">
+  <form class="inner" method="dialog" id="access-form" novalidate>
+    <div class="top">
+      <h2 id="access-title">Request access.</h2>
+      <button type="button" class="close" data-close-access aria-label="Close">close</button>
+    </div>
+    <div class="form" style="display: grid; gap: 18px;">
+      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
+      <label class="field" for="access-email">
+        <span>email</span>
+        <input type="email" id="access-email" name="email" autocomplete="email" required>
+      </label>
+      <label class="consent" for="access-consent">
+        <input type="checkbox" id="access-consent" name="consent" required>
+        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
+        <span class="err" id="access-err" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="done" aria-live="polite">
+      <div class="line">Your request is with the desk.</div>
+      <p id="access-done-note">We'll write when there's access.</p>
+      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
+    </div>
+  </form>
+</dialog>
+
+<script src="/pricing.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

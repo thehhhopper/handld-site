@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Answers about handld: ten exchanges with Hyperliquid live, spot and futures, order grammar, Desk and Floor limits, trade-only keys, Handled replies, MiFID execution constraints, and pricing.">
+<meta property="og:title" content="FAQ | handld">
+<meta property="og:description" content="Exchanges, grammar, plans, security, and how the desk answers Handled.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://handld.xyz/faq/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="FAQ | handld">
+<meta name="twitter:description" content="Exchanges, grammar, plans, security, and how the desk answers Handled.">
+<link rel="canonical" href="https://handld.xyz/faq/">
+<title>FAQ | handld</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="/">Desk</a>
+      <a href="/tools/">Tools</a>
+      <a href="/learn/">Learn</a>
+      <a href="/faq/" aria-current="page">FAQ</a>
+      <a href="/contact/">Contact</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
+      <button type="button" class="btn-nav" data-open-access>Request access</button>
+    </nav>
+  </div>
+</header>
+<button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">FAQ</p>
+      <h1>Common questions before you request access.</h1>
+      <p class="dim">handld applies rules you set once. It executes and constrains on accounts you control. It does not pick direction for you.</p>
+    </div>
+  </div>
+
+  <div class="wrap page-body">
+    <div class="faq-list" aria-label="Frequently asked questions">
+
+      <details>
+        <summary>What is handld?</summary>
+        <p>A risk desk you talk to in one short line per trade. You give direction, symbol, and invalidation. The desk sizes the position, places the stop, and enforces daily and weekly loss limits from your ruleset. Size, balance, and PnL stay on the desk side. Every accepted or refused order gets the same reply: Handled.</p>
+      </details>
+
+      <details>
+        <summary>Which exchanges are on the launch list?</summary>
+        <p>Ten exchanges in launch order: Hyperliquid, MetaTrader 5, Propr, Bybit, Binance, Lighter, OKX, Bitget, Aster, and Variational. Hyperliquid is live now. The other nine are planned for launch. Spot and futures or perps depend on what each exchange supports and on where you live and trade from.</p>
+      </details>
+
+      <details>
+        <summary>Spot and futures?</summary>
+        <p>Both, where the connected exchange supports them. The same grammar works for spot and for futures or perps. Leverage caps in your ruleset apply on derivatives. On spot, sizing is notional against equity without a leverage slider.</p>
+      </details>
+
+      <details>
+        <summary>How do I type an order?</summary>
+        <p>Use direction, symbol, and invalidation in plain words. Examples: <span class="mono">btc 76545</span> lets the desk infer direction from invalidation versus entry and enter at market. <span class="mono">btc 76545 at 74455</span> sets an explicit limit. <span class="mono">ruleset entry</span> follows the entry mode in your active ruleset: market, limit, or chase limit. There is no phrase for double size, skip the daily limit, or move a stop closer.</p>
+      </details>
+
+      <details>
+        <summary>What does Handled mean?</summary>
+        <p>One word, every time. The desk took the trade under your rules, or it refused because a rule would break. You do not get a different tone for a win, a loss, or a refusal. That keeps you from negotiating with the last result.</p>
+      </details>
+
+      <details>
+        <summary>Desk vs Floor limits</summary>
+        <p>Desk is one exchange connection, five named rulesets, and five correlation groups. Floor is up to five connections, ten named rulesets, the same five groups, plus group trading across accounts and webhooks coming soon for external entry signals. Each account still runs its own rules. See <a href="/#pricing">pricing</a> for current EUR amounts.</p>
+      </details>
+
+      <details>
+        <summary>How do named rulesets and groups work?</summary>
+        <p>A ruleset holds risk per trade, loss lines, stop policy, entry mode, and leverage caps you agreed up front. You pick which ruleset is active per account. Groups tie correlated symbols together so you cannot double exposure on the same idea. Tightening a rule is instant. Loosening waits seven days.</p>
+      </details>
+
+      <details>
+        <summary>Trade-only keys on Hyperliquid?</summary>
+        <p>On Hyperliquid the desk signs with a trade-only agent wallet on your instruction. It can place and manage orders. It cannot withdraw funds. Your capital stays in an account you control. We never take custody.</p>
+      </details>
+
+      <details>
+        <summary>Does handld give investment advice?</summary>
+        <p>No. Under MiFID-style framing, handld is an execution and risk constraint tool, not advice. You choose direction and invalidation. The desk enforces limits you preset. Nothing here is a recommendation to buy or sell any instrument.</p>
+      </details>
+
+      <details>
+        <summary>What do I see during a session?</summary>
+        <p>Whether the desk is connected and whether a symbol exists. Position size, capital in use, balance, and trade PnL are hidden. Taken and refused both return Handled.</p>
+      </details>
+
+      <details>
+        <summary>Daily loss and lockouts</summary>
+        <p>When your day loss line is hit, the desk stops for that day. Restarting your terminal does not clear it. The lockout lives on the server with your ruleset.</p>
+      </details>
+
+      <details>
+        <summary>Funded accounts and your own exchange</summary>
+        <p>Map firm daily loss and max drawdown lines into the desk with a buffer inside those limits. On your own wallet you set objectives the same way. If you want to pick size on every click or watch live PnL, a normal terminal is a better fit.</p>
+      </details>
+
+      <details>
+        <summary>Pricing and billing</summary>
+        <p>Desk and Floor are monthly or yearly plans in EUR, VAT excluded. Checkout is invite only during private testing. Request access from the home page or <a href="/contact/">contact</a>.</p>
+      </details>
+
+      <details>
+        <summary>Privacy and legal</summary>
+        <p>See <a href="/privacy/">Privacy</a>, <a href="/terms/">Terms</a>, <a href="/risk/">Risk notice</a>, and <a href="/legal/">Legal</a>. To delete your email from our list, write to <a href="mailto:therestishandled@gmail.com">therestishandled@gmail.com</a>.</p>
+      </details>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">handld<span class="stop">.</span></div>
+    <div>
+      <div class="cols">
+        <a href="https://handld.xyz">handld.xyz</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#pricing">Pricing</a>
+        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/risk/">Risk notice</a>
+        <a href="/legal/">Legal</a>
+      </div>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="access" id="access" aria-labelledby="access-title">
+  <form class="inner" method="dialog" id="access-form" novalidate>
+    <div class="top">
+      <h2 id="access-title">Request access.</h2>
+      <button type="button" class="close" data-close-access aria-label="Close">close</button>
+    </div>
+    <div class="form" style="display: grid; gap: 18px;">
+      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
+      <label class="field" for="access-email">
+        <span>email</span>
+        <input type="email" id="access-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
+      </label>
+      <label class="consent" for="access-consent">
+        <input type="checkbox" id="access-consent" name="consent" required>
+        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
+        <span class="err" id="access-err" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="done" aria-live="polite">
+      <div class="line">Your request is with the desk.</div>
+      <p id="access-done-note">We'll write when there's access.</p>
+      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
+    </div>
+  </form>
+</dialog>
+
+<script src="/pricing.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Losing streak math: expected worst streak from win rate, risk per trade, and sample size. Example math only.">
+<meta property="og:title" content="Streak math tool | handld">
+<meta property="og:description" content="Rough expected losing streak and drawdown at fixed risk.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://handld.xyz/tools/streak-math/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Streak math tool | handld">
+<meta name="twitter:description" content="Rough expected losing streak and drawdown at fixed risk.">
+<link rel="canonical" href="https://handld.xyz/tools/streak-math/">
+<title>Streak math tool | handld</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="/">Desk</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/learn/">Learn</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
+      <button type="button" class="btn-nav" data-open-access>Request access</button>
+    </nav>
+  </div>
+</header>
+<button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/tools/">Tools</a></p>
+      <h1>Streak math</h1>
+      <p class="example-label">Example math</p>
+      <p class="dim">Log estimate for the longest losing run in a sample.</p>
+    </div>
+  </div>
+
+  <div class="wrap page-body wide">
+    <form class="tool-panel" id="streak-form">
+      <div class="tool-grid">
+        <label>Win rate (%)
+          <input type="number" name="winRatePct" value="50" min="1" max="99" step="any" inputmode="decimal">
+        </label>
+        <label>Risk per trade (%)
+          <input type="number" name="riskPerTradePct" value="1" min="0.01" step="any" inputmode="decimal">
+        </label>
+        <label>Sample size (trades)
+          <input type="number" name="sampleSize" value="100" min="1" step="1" inputmode="numeric">
+        </label>
+      </div>
+      <div id="streak-out" aria-live="polite"></div>
+    </form>
+    <p class="dim"><a href="/learn/why-traders-blow-accounts/">Why traders blow accounts</a></p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">handld<span class="stop">.</span></div>
+    <div>
+      <div class="cols">
+        <a href="https://handld.xyz">handld.xyz</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#pricing">Pricing</a>
+        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/risk/">Risk notice</a>
+        <a href="/legal/">Legal</a>
+      </div>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="access" id="access" aria-labelledby="access-title">
+  <form class="inner" method="dialog" id="access-form" novalidate>
+    <div class="top">
+      <h2 id="access-title">Request access.</h2>
+      <button type="button" class="close" data-close-access aria-label="Close">close</button>
+    </div>
+    <div class="form" style="display: grid; gap: 18px;">
+      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
+      <label class="field" for="access-email">
+        <span>email</span>
+        <input type="email" id="access-email" name="email" autocomplete="email" required>
+      </label>
+      <label class="consent" for="access-consent">
+        <input type="checkbox" id="access-consent" name="consent" required>
+        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
+        <span class="err" id="access-err" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="done" aria-live="polite">
+      <div class="line">Your request is with the desk.</div>
+      <p id="access-done-note">We'll write when there's access.</p>
+      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
+    </div>
+  </form>
+</dialog>
+
+<script src="/pricing.js"></script>
+<script src="/assets/site.js"></script>
+<script src="/assets/tools-math.js"></script>
+<script src="/assets/tool-streak.js"></script>
+</body>
+</html>
