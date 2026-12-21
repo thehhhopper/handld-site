@@ -891,10 +891,23 @@ dialog.access input[type="email"] {
     grid-template-columns: 1fr;
   }
   .tool-results {
+    order: 2;
+    box-shadow: none;
+  }
+  .tool-inputs {
+    order: 1;
+  }
+  .tool-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .tool-key-bar {
     position: sticky;
-    top: 0;
+    top: 4px;
     z-index: 5;
-    box-shadow: 0 4px 16px var(--shadow);
+    background: var(--paper-2);
+    padding-top: 8px;
   }
   .tool-panel { padding: 16px; }
   .tool-grid {
