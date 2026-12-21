@@ -888,6 +888,9 @@ dialog.access input[type="email"] {
     flex: 1;
   }
   .tool-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
     grid-template-columns: 1fr;
   }
   .tool-results {
@@ -896,11 +899,6 @@ dialog.access input[type="email"] {
   }
   .tool-inputs {
     order: 1;
-  }
-  .tool-layout {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
   }
   .tool-key-bar {
     position: sticky;

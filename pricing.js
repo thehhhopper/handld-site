@@ -1,28 +1,43 @@
-// Pricing config for the marketing page.
-// Tier names are shared by the cards and access request.
-// Card titles, the Get CTAs, and "Everything in {desk}." all read TIER_NAMES.
+// Pricing config for the marketing site.
 var TIER_NAMES = {
   desk: "Desk",
   floor: "Floor"
 };
 
-// Amounts are EUR excluding VAT. yearly is the full annual charge.
-// paidCheckout: off. CTAs use the access request. There is no payment URL.
 var PRICING = {
   placeholderPrices: false,
   paidCheckout: false,
   tiers: {
-    desk: { connections: 1, monthly: 39, yearly: 299 },
-    floor: { connections: 5, monthly: 49, yearly: 399 }
+    desk: {
+      connections: 1,
+      namedRulesets: 5,
+      groups: 5,
+      monthly: 39,
+      yearly: 299
+    },
+    floor: {
+      connections: 5,
+      namedRulesets: 10,
+      groups: 5,
+      monthly: 49,
+      yearly: 399
+    }
   },
-  venues: [
-    { id: "hyperliquid", coming: false },
-    { id: "mt5", coming: true },
-    { id: "bybit", coming: true },
-    { id: "binance", coming: true },
-    { id: "propr", coming: true }
+  exchanges: [
+    { id: "hyperliquid", name: "Hyperliquid", live: true },
+    { id: "mt5", name: "MetaTrader 5", live: false },
+    { id: "propr", name: "Propr", live: false },
+    { id: "bybit", name: "Bybit", live: false },
+    { id: "binance", name: "Binance", live: false },
+    { id: "lighter", name: "Lighter", live: false },
+    { id: "okx", name: "OKX", live: false },
+    { id: "bitget", name: "Bitget", live: false },
+    { id: "aster", name: "Aster", live: false },
+    { id: "variational", name: "Variational", live: false }
   ]
 };
+
+var BANNED_EXCHANGE_NAMES = ["Gate", "edgeX", "MEXC"];
 
 var PRICE_COMING_SOON = "Price coming soon";
 var YEARLY_BILLING_AVAILABLE = "Yearly billing available";
@@ -61,8 +76,6 @@ function saveLine(percent) {
   return "Save " + percent + "% with yearly";
 }
 
-// One line for the Yearly toggle when every tier yields the same percent.
-// Returns null when live percents differ, so each card states its own.
 function yearlyToggleLabel(placeholderPrices, tiers) {
   if (placeholderPrices) return YEARLY_BILLING_AVAILABLE;
   var keys = Object.keys(tiers);
@@ -87,7 +100,7 @@ function connectionLabel(count) {
 }
 
 function tierCta(name) {
-  return "Get " + name;
+  return "Request " + name + " access";
 }
 
 function everythingInLine(deskName) {
@@ -109,13 +122,24 @@ function applyTierNames(doc) {
     el.textContent = everythingInLine(TIER_NAMES.desk);
   });
   Object.keys(PRICING.tiers).forEach(function (key) {
-    var count = PRICING.tiers[key].connections;
+    var tier = PRICING.tiers[key];
+    var count = tier.connections;
     doc.querySelectorAll('.plan[data-tier="' + key + '"]').forEach(function (el) {
       el.setAttribute("data-connections", String(count));
     });
     doc.querySelectorAll('[data-tier-limit="' + key + '"]').forEach(function (el) {
       el.textContent = connectionLabel(count);
     });
+    if (tier.namedRulesets) {
+      doc.querySelectorAll('[data-tier-rulesets="' + key + '"]').forEach(function (el) {
+        el.textContent = String(tier.namedRulesets);
+      });
+    }
+    if (tier.groups) {
+      doc.querySelectorAll('[data-tier-groups="' + key + '"]').forEach(function (el) {
+        el.textContent = String(tier.groups);
+      });
+    }
   });
 }
 
@@ -152,43 +176,6 @@ function renderPrices(doc, period) {
       var line = saveLine(yearlySavingsPercent(tier.monthly, tier.yearly));
       el.hidden = !line;
       el.textContent = line || "";
-    });
-  });
-}
-
-function venueById(id) {
-  for (var i = 0; i < PRICING.venues.length; i++) {
-    if (PRICING.venues[i].id === id) return PRICING.venues[i];
-  }
-  return null;
-}
-
-function bindVenues(doc) {
-  var buttons = doc.querySelectorAll("#pricing [data-venue]");
-  buttons.forEach(function (btn) {
-    var spec = venueById(btn.getAttribute("data-venue"));
-    var coming = spec ? spec.coming === true : btn.getAttribute("data-coming") === "true";
-    if (coming) {
-      btn.disabled = true;
-      btn.setAttribute("data-coming", "true");
-      btn.setAttribute("aria-disabled", "true");
-      btn.setAttribute("aria-pressed", "false");
-    }
-    btn.addEventListener("click", function (event) {
-      if (coming || btn.disabled || btn.getAttribute("data-coming") === "true") {
-        event.preventDefault();
-        event.stopPropagation();
-        btn.disabled = true;
-        btn.setAttribute("aria-pressed", "false");
-        return;
-      }
-      buttons.forEach(function (other) {
-        if (other.disabled || other.getAttribute("data-coming") === "true") {
-          other.setAttribute("aria-pressed", "false");
-          return;
-        }
-        other.setAttribute("aria-pressed", other === btn ? "true" : "false");
-      });
     });
   });
 }
@@ -233,13 +220,13 @@ function mount(doc) {
   if (!doc || !doc.getElementById || !doc.getElementById("pricing")) return;
   applyTierNames(doc);
   bindToggle(doc);
-  bindVenues(doc);
   renderPrices(doc, "monthly");
 }
 
 var HANDLD_PRICING = {
   TIER_NAMES: TIER_NAMES,
   PRICING: PRICING,
+  BANNED_EXCHANGE_NAMES: BANNED_EXCHANGE_NAMES,
   PRICE_COMING_SOON: PRICE_COMING_SOON,
   YEARLY_BILLING_AVAILABLE: YEARLY_BILLING_AVAILABLE,
   yearlySavingsPercent: yearlySavingsPercent,
