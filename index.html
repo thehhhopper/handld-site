@@ -3,329 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="You find the trades. The rest is handled. No more max leverage, all-in size, or averaging down. A risk desk for funded accounts and Hyperliquid.">
+<meta name="description" content="You find the trades. The rest is handled. A risk desk for funded accounts and your own exchanges. Rules hold size, stops and lockouts before anything reaches the market.">
 <meta property="og:title" content="handld">
 <meta property="og:description" content="You find the trades. The rest is handled.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://handld.xyz/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="handld">
+<meta name="twitter:description" content="You find the trades. The rest is handled.">
+<link rel="canonical" href="https://handld.xyz/">
 <title>handld</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
-<style>
-  /* ── tokens: the ledger ─────────────────────────────────────────── */
-  :root {
-    --paper: #EDF0EF;
-    --paper-2: #E3E8E6;
-    --rule: #C7CFCC;
-    --ink: #0F1A24;
-    --ink-2: #4B5760;
-    --ink-3: #7A868E;
-    --stop: #2440C4;
-    --stop-soft: rgba(36, 64, 196, 0.10);
-    --ok: #2F7D5B;
-    --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-    --sans: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
-    --measure: 62ch;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper: #0B1219; --paper-2: #101922; --rule: #22303B;
-      --ink: #E6EAE8; --ink-2: #9AA6AE; --ink-3: #6B7880;
-      --stop: #7D93FF; --stop-soft: rgba(125, 147, 255, 0.14); --ok: #5FB58C;
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --paper: #0B1219; --paper-2: #101922; --rule: #22303B;
-    --ink: #E6EAE8; --ink-2: #9AA6AE; --ink-3: #6B7880;
-    --stop: #7D93FF; --stop-soft: rgba(125, 147, 255, 0.14); --ok: #5FB58C;
-    color-scheme: dark;
-  }
-
-  /* ── base ───────────────────────────────────────────────────────── */
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font-family: var(--sans); font-size: 17px; line-height: 1.55;
-    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-  }
-  a { color: var(--stop); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  :focus-visible { outline: 2px solid var(--stop); outline-offset: 3px; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
-
-  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-  .eyebrow {
-    font-family: var(--mono); font-size: 12px; font-weight: 500;
-    letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-3);
-  }
-
-  /* ── the wordmark: the period is the mark ───────────────────────── */
-  .mark { font-family: var(--mono); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
-  .mark .stop { color: var(--stop); }
-
-  /* ── header ─────────────────────────────────────────────────────── */
-  header .wrap {
-    display: flex; align-items: baseline; justify-content: space-between;
-    flex-wrap: wrap;
-    padding-block: 28px 0; gap: 16px;
-  }
-  header .mark { font-size: 22px; }
-  header nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: 12px 22px; }
-  header nav a { font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
-  header nav a:hover { color: var(--stop); }
-  .linkbtn {
-    font: inherit; font-family: var(--mono); font-size: 13px; color: var(--ink-2);
-    background: none; border: 0; padding: 0; cursor: pointer;
-  }
-  .linkbtn:hover { color: var(--stop); text-decoration: underline; text-underline-offset: 3px; }
-  button.btn { cursor: pointer; font: inherit; font-family: var(--mono); font-size: 14px; font-weight: 500; }
-
-  /* ── the access request: a ledger entry in a dialog ─────────────── */
-  dialog.access {
-    background: var(--paper); color: var(--ink); border: 1px solid var(--ink);
-    border-radius: 2px; padding: 0; width: min(520px, calc(100vw - 32px));
-    box-shadow: none;
-  }
-  dialog.access::backdrop { background: rgba(15, 26, 36, 0.55); }
-  dialog.access .inner { padding: 28px 28px 24px; display: grid; gap: 18px; }
-  dialog.access .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  dialog.access h2 { font-size: 26px; margin: 0; max-width: none; }
-  dialog.access .close { font-family: var(--mono); font-size: 13px; color: var(--ink-2); background: none; border: 0; cursor: pointer; padding: 4px 0; }
-  dialog.access .close:hover { color: var(--stop); }
-  dialog.access p { margin: 0; color: var(--ink-2); font-size: 15px; }
-  dialog.access label.field { display: grid; gap: 8px; }
-  dialog.access label.field span { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); }
-  dialog.access input[type="email"] {
-    font: inherit; font-family: var(--mono); font-size: 15px; color: var(--ink);
-    background: var(--paper-2); border: 1px solid var(--rule); border-radius: 2px;
-    padding: 12px 14px; width: 100%;
-  }
-  dialog.access input[type="email"]:focus { border-color: var(--stop); outline: none; }
-  dialog.access label.consent { display: grid; grid-template-columns: 20px 1fr; gap: 12px; align-items: start; font-size: 14px; color: var(--ink-2); cursor: pointer; }
-  dialog.access label.consent input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--stop); cursor: pointer; }
-  dialog.access .actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  dialog.access .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
-  dialog.access .err { font-family: var(--mono); font-size: 13px; color: var(--stop); min-height: 1.4em; }
-  dialog.access .done { display: none; }
-  dialog.access[data-state="done"] .form { display: none; }
-  dialog.access[data-state="done"] .done { display: grid; gap: 12px; }
-  dialog.access .done .line { font-family: var(--mono); font-size: 18px; font-weight: 500; }
-  dialog.access .done .line .stop { color: var(--stop); font-weight: 600; }
-
-  /* ── ledger grid: ref column, margin line, content ───────────────── */
-  .ledger {
-    display: grid; grid-template-columns: 128px 1fr; column-gap: 40px;
-    position: relative;
-  }
-  .ledger::before {
-    content: ""; position: absolute; top: 0; bottom: 0; left: 148px; width: 1px;
-    background: var(--stop); opacity: 0.45;
-  }
-  .ledger > .ref { padding-top: 6px; }
-  section { border-top: 1px solid var(--rule); }
-  section .ledger { padding-block: 72px; }
-
-  /* ── hero ───────────────────────────────────────────────────────── */
-  .hero .ledger { padding-block: 88px 80px; }
-  h1 {
-    font-size: clamp(38px, 6.2vw, 72px); line-height: 1.02; letter-spacing: -0.025em;
-    font-weight: 700; margin: 0 0 24px; text-wrap: balance; max-width: 21ch;
-  }
-  .subhead {
-    font-size: clamp(22px, 2.8vw, 28px); line-height: 1.25; letter-spacing: -0.015em;
-    font-weight: 600; color: var(--ink); max-width: 28ch; margin: -8px 0 20px; text-wrap: balance;
-  }
-  .lede { font-size: 20px; line-height: 1.5; color: var(--ink-2); max-width: var(--measure); margin: 0 0 40px; text-wrap: pretty; }
-  .nomore { list-style: none; margin: 28px 0 0; padding: 0; max-width: 760px; border-top: 1px solid var(--ink); counter-reset: nomore; }
-  .nomore li {
-    display: grid; grid-template-columns: 56px 1fr; gap: 16px;
-    padding: 18px 0; border-bottom: 1px solid var(--rule); counter-increment: nomore;
-  }
-  .nomore li::before { content: counter(nomore, decimal-leading-zero); font-family: var(--mono); font-size: 13px; color: var(--stop); padding-top: 3px; }
-  .nomore strong { display: block; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 6px; }
-  .nomore span { display: block; color: var(--ink-2); font-size: 16px; line-height: 1.45; }
-  @media (max-width: 720px) {
-    .nomore li { grid-template-columns: 40px 1fr; }
-  }
-
-  .exchange {
-    font-family: var(--mono); font-size: 15px; line-height: 1.7;
-    background: var(--paper-2); border: 1px solid var(--rule);
-    padding: 22px 24px; max-width: 560px; margin: 0 0 36px;
-    display: grid; grid-template-columns: 56px 1fr; row-gap: 6px; column-gap: 12px;
-  }
-  .exchange .who { color: var(--ink-3); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; padding-top: 3px; }
-  .exchange .line { color: var(--ink); white-space: pre-wrap; min-height: 1.7em; }
-  .exchange .line .stop { color: var(--stop); font-weight: 600; }
-  .exchange .cursor { display: inline-block; width: 0.6ch; height: 1.1em; vertical-align: -0.2em; background: var(--ink-2); margin-left: 1px; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .exchange .cursor { display: none; } }
-
-  .cta { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
-  .btn {
-    font-family: var(--mono); font-size: 14px; font-weight: 500;
-    background: var(--ink); color: var(--paper); padding: 14px 22px;
-    border-radius: 2px; border: 1px solid var(--ink); display: inline-block;
-  }
-  .btn:hover { background: var(--stop); border-color: var(--stop); color: #fff; text-decoration: none; }
-  .quiet { font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
-
-  /* ── sections ───────────────────────────────────────────────────── */
-  h2 {
-    font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.02em;
-    font-weight: 700; margin: 0 0 20px; text-wrap: balance; max-width: 20ch;
-  }
-  p { max-width: var(--measure); margin: 0 0 18px; text-wrap: pretty; }
-  p.dim { color: var(--ink-2); }
-
-  /* the grammar table */
-  .grammar { border-top: 1px solid var(--ink); margin-top: 32px; max-width: 760px; }
-  .grammar .row {
-    display: grid; grid-template-columns: 180px 1fr; gap: 24px;
-    padding: 16px 0; border-bottom: 1px solid var(--rule);
-  }
-  .grammar .head { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-3); border-bottom: 1px solid var(--rule); }
-  .grammar .give { font-family: var(--mono); font-weight: 500; }
-  .grammar .give.none { color: var(--ink-3); }
-  .grammar .decide { color: var(--ink-2); }
-
-  /* what you never see: redacted ledger */
-  .hidden-ledger { max-width: 640px; margin-top: 32px; border-top: 1px solid var(--ink); }
-  .hidden-ledger .row {
-    display: grid; grid-template-columns: 1fr 220px; gap: 24px; align-items: center;
-    padding: 14px 0; border-bottom: 1px solid var(--rule); font-family: var(--mono); font-size: 14px;
-  }
-  .hidden-ledger .redact { height: 12px; background: var(--ink); opacity: 0.85; border-radius: 1px; }
-  .hidden-ledger .yes { color: var(--ok); font-weight: 500; }
-  .hidden-ledger .yes::before { content: "● "; }
-
-  /* rules: a real rulebook, so the numbers carry meaning */
-  .rules { list-style: none; margin: 32px 0 0; padding: 0; max-width: 760px; border-top: 1px solid var(--ink); counter-reset: rule; }
-  .rules li {
-    display: grid; grid-template-columns: 56px 1fr; gap: 16px;
-    padding: 22px 0; border-bottom: 1px solid var(--rule); counter-increment: rule;
-  }
-  .rules li::before { content: counter(rule, decimal-leading-zero); font-family: var(--mono); font-size: 13px; color: var(--stop); padding-top: 5px; }
-  .rules h3 { font-size: 21px; line-height: 1.25; margin: 0 0 8px; font-weight: 600; letter-spacing: -0.01em; }
-  .rules p { margin: 0; color: var(--ink-2); font-size: 16px; }
-
-
-  /* footer */
-  footer { border-top: 1px solid var(--ink); }
-  footer .wrap { display: grid; grid-template-columns: 128px 1fr; column-gap: 40px; padding-block: 40px 56px; }
-  footer .mark { font-size: 20px; }
-  footer .cols { display: flex; flex-wrap: wrap; gap: 28px 48px; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
-  footer .cols a { color: var(--ink-2); }
-  footer .cols a:hover { color: var(--stop); }
-  footer .fine { margin-top: 24px; font-size: 13px; color: var(--ink-3); max-width: 60ch; }
-
-  /* ── pricing ────────────────────────────────────────────────────── */
-  .bill { display: grid; justify-items: start; gap: 10px; margin-top: 4px; }
-  .bill-toggle { display: inline-flex; border: 1px solid var(--ink); border-radius: 2px; }
-  .bill-toggle button {
-    font-family: var(--mono); font-size: 14px; font-weight: 500;
-    background: transparent; color: var(--ink-2); border: 0;
-    padding: 10px 16px; cursor: pointer; line-height: 1;
-  }
-  .bill-toggle button:hover { color: var(--ink); }
-  .bill-toggle button[aria-checked="true"] { background: var(--ink); color: var(--paper); }
-  .bill-toggle button[aria-checked="true"]:hover { color: var(--paper); }
-  .yearly-note {
-    font-family: var(--mono); font-size: 13px; color: var(--ink-2);
-    margin: 0; max-width: none;
-  }
-  .plans {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
-    margin-top: 28px; max-width: 760px; align-items: stretch;
-  }
-  .plan {
-    border: 1px solid var(--ink); padding: 22px 22px 20px;
-    display: flex; flex-direction: column; min-width: 0; background: var(--paper);
-  }
-  .plan h3 {
-    font-size: 28px; line-height: 1.1; letter-spacing: -0.02em;
-    font-weight: 700; margin: 0 0 6px;
-  }
-  .plan .limit {
-    font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--ink-3); margin: 0 0 14px; max-width: none;
-  }
-  .plan .price {
-    font-size: clamp(22px, 2vw, 26px); line-height: 1.2; font-weight: 600;
-    letter-spacing: -0.02em; margin: 0 0 8px; max-width: none;
-  }
-  .plan .save {
-    font-family: var(--mono); font-size: 13px; color: var(--ok);
-    margin: 0 0 12px; max-width: none;
-  }
-  .plan ul { list-style: none; margin: 8px 0 18px; padding: 0; border-top: 1px solid var(--rule); }
-  .plan li {
-    padding: 12px 0; border-bottom: 1px solid var(--rule);
-    color: var(--ink-2); font-size: 15px; line-height: 1.45;
-  }
-  .venues { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-  .venue {
-    appearance: none; font-family: var(--mono); font-size: 13px; font-weight: 500;
-    border: 1px solid var(--ink); background: transparent; color: var(--ink);
-    padding: 8px 10px; border-radius: 2px; cursor: pointer; line-height: 1.2;
-  }
-  .venue[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .venue:not(:disabled):hover { border-color: var(--stop); color: var(--stop); }
-  .venue[aria-pressed="true"]:hover { color: var(--paper); }
-  .venue:disabled,
-  .venue[aria-disabled="true"] {
-    pointer-events: none; cursor: not-allowed;
-    color: var(--ink-3); border-color: var(--rule); background: transparent;
-  }
-  .venue .coming { margin-left: 8px; letter-spacing: 0.08em; color: var(--ink-3); font-size: 11px; }
-  .venue[aria-pressed="true"] .coming { color: var(--paper); }
-  .plan .cta-row { margin-top: auto; padding-top: 4px; }
-  .plan .btn { width: 100%; text-align: center; }
-  .under-cards { margin-top: 18px; }
-  .faq { margin-top: 48px; max-width: 760px; border-top: 1px solid var(--ink); }
-  .faq .eyebrow { display: block; margin: 18px 0 0; }
-  .faq details { border-bottom: 1px solid var(--rule); }
-  .faq summary {
-    cursor: pointer; font-weight: 600; font-size: 17px; letter-spacing: -0.01em;
-    padding: 16px 28px 16px 0; position: relative; list-style: none;
-  }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after {
-    content: "+"; position: absolute; right: 0; top: 16px;
-    font-family: var(--mono); font-weight: 500; color: var(--stop);
-  }
-  .faq details[open] summary::after { content: "-"; }
-  .faq details p { margin: 0 0 16px; color: var(--ink-2); font-size: 16px; }
-
-  /* ── phone ──────────────────────────────────────────────────────── */
-  @media (max-width: 720px) {
-    .ledger { grid-template-columns: 1fr; row-gap: 14px; }
-    .ledger::before { display: none; }
-    .ledger > .ref { padding-top: 0; }
-    section .ledger { padding-block: 52px; }
-    .hero .ledger { padding-block: 56px; }
-    .grammar .row { grid-template-columns: 1fr; gap: 6px; }
-    .grammar .head { display: none; }
-    .hidden-ledger .row { grid-template-columns: 1fr 120px; }
-    .rules li { grid-template-columns: 40px 1fr; }
-    footer .wrap { grid-template-columns: 1fr; row-gap: 20px; }
-    .plans { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 
-<header>
-  <div class="wrap">
-    <div class="mark">handld<span class="stop">.</span></div>
-    <nav>
-      <a href="#pricing">Pricing</a>
-      <button type="button" class="linkbtn" data-open-access>Request access</button>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="/" aria-current="page">Desk</a>
+      <a href="/tools/">Tools</a>
+      <a href="/learn/">Learn</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
+      <button type="button" class="btn-nav" data-open-access>Request access</button>
     </nav>
   </div>
 </header>
+<button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
 
 <main>
   <div class="hero">
@@ -334,14 +48,22 @@
         <div class="ref eyebrow">A risk desk<br>for traders</div>
         <div>
           <h1>You find the trades. The rest is handled.</h1>
-          <p class="subhead">The market didn't blow your account. The slider did.</p>
-          <p class="lede">Direction, symbol, invalidation. handld sizes the position, places the stop where a sweep can't reach it, and closes the day when your rules say so. You never see the account.</p>
+          <p class="subhead">Most blown accounts come from max leverage and full-size entries, and the desk takes both out of your hands.</p>
+          <p class="lede">Direction, symbol, invalidation. The desk sizes the position, places the stop where a sweep cannot reach it, and closes the day when your rules say so. You never see the account balance on your side.</p>
 
-          <div class="exchange" id="exchange" aria-label="An example exchange with the desk">
-            <div class="who">you</div>
-            <div class="line" id="line-you">long BTC invalidation 76500</div>
-            <div class="who">desk</div>
-            <div class="line" id="line-desk">Handled<span class="stop">.</span> Go find the next one<span class="stop">.</span></div>
+          <div class="desk-terminal" aria-label="Desk terminal preview">
+            <div class="bar">
+              <span class="wordmark">handld<span class="stop">.</span></span>
+              <span class="live">Live</span>
+            </div>
+            <div class="meta">
+              <span>Account <strong>main</strong></span>
+              <span>Ruleset <strong>standard</strong></span>
+            </div>
+            <div class="body">
+              <div class="prompt">&gt; <span class="prompt-line" id="terminal-prompt">btc 76545</span></div>
+              <div class="reply" id="terminal-reply" aria-live="polite"></div>
+            </div>
           </div>
 
           <div class="cta">
@@ -353,6 +75,14 @@
     </div>
   </div>
 
+  <section class="reel-band" id="exchanges" aria-labelledby="exchanges-heading">
+    <div class="intro">
+      <p class="eyebrow" id="exchanges-heading">Exchanges at launch</p>
+      <p>The launch list has 10 exchanges, for spot and futures.</p>
+      <p class="status">Hyperliquid is live now. The other nine are planned for launch.</p>
+    </div>
+    <div class="reel-viewport" id="exchange-reel" aria-label="Exchange list"></div>
+  </section>
 
   <section id="nomore">
     <div class="wrap">
@@ -360,15 +90,15 @@
         <div class="ref eyebrow">Pain</div>
         <div>
           <h2>No more.</h2>
-          <p class="dim">The desk doesn't argue. The grammar doesn't have the words.</p>
+          <p class="dim">There is no command for doubling size or skipping the daily limit.</p>
           <ol class="nomore">
             <li><div><strong>No more revenge trading after a stop-out or a red day.</strong><span>When the day loss line is hit, the desk is done. Restarting the terminal does nothing.</span></div></li>
-            <li><div><strong>No more moving the stop "just this once."</strong><span>Stops only move further away. Closer is not a verb here.</span></div></li>
+            <li><div><strong>No more moving the stop "just this once."</strong><span>A stop can only move further from entry.</span></div></li>
             <li><div><strong>No more blowing or ignoring the daily loss line.</strong><span>The lockout lives on the server.</span></div></li>
             <li><div><strong>No more averaging down or adding size to be right.</strong><span>Same correlation group: a second call waits.</span></div></li>
             <li><div><strong>No more maxing the leverage slider or going all-in on one candle.</strong><span>Size comes from your invalidation and your earned risk.</span></div></li>
             <li><div><strong>No more staring at PnL until you negotiate with yourself.</strong><span>Taken and refused look the same.</span></div></li>
-            <li><div><strong>No more loosening rules mid-tilt.</strong><span>Tighten is instant. Loosen is slow on purpose.</span></div></li>
+            <li><div><strong>No more loosening rules mid-tilt.</strong><span>You can tighten a rule right away. Loosening one waits seven days.</span></div></li>
           </ol>
         </div>
       </div>
@@ -380,9 +110,8 @@
       <div class="ledger">
         <div class="ref eyebrow">Why</div>
         <div>
-          <h2>Accounts don't die from the market. They die from the trader.</h2>
-          <p class="dim">The leverage pegged at the top. The size that uses the whole account. The second entry into a loser because the first "just needs room." The stop moved at two in the afternoon because today feels different. Just this once. Every one of them is a decision made with the number in front of you.</p>
-          <p>handld takes the number away.</p>
+          <h2>Most accounts get closed by a decision the trader made while watching the number.</h2>
+          <p class="dim">The leverage pegged at the top. The size that uses the whole account. The second entry into a loser because the first "just needs room." The stop moved at two in the afternoon because today feels different. Just this once. Every one of them is a decision made with the number in front of you. Size, PnL and balance stay on the desk side, so there is no number to argue with.</p>
         </div>
       </div>
     </div>
@@ -393,16 +122,19 @@
       <div class="ledger">
         <div class="ref eyebrow">The grammar</div>
         <div>
-          <h2>Three words in. One line back.</h2>
+          <h2>Type the trade in one short line. The desk answers Handled.</h2>
           <p class="dim">That is the whole interface. There is no way to say "double size" or "ignore the daily limit". The grammar doesn't have the words.</p>
 
-          <div class="grammar" role="table" aria-label="What you give and what the ruleset decides">
-            <div class="row head" role="row"><div>You give</div><div>The ruleset</div></div>
-            <div class="row" role="row"><div class="give">direction</div><div class="decide">Whether the trade happens at all</div></div>
-            <div class="row" role="row"><div class="give">symbol</div><div class="decide">Size, from your invalidation and your own record</div></div>
-            <div class="row" role="row"><div class="give">invalidation</div><div class="decide">Where the stop actually goes: beyond the last swing if yours sits inside it</div></div>
-            <div class="row" role="row"><div class="give none">&middot;</div><div class="decide">Breakeven, trail, time stop</div></div>
-            <div class="row" role="row"><div class="give none">&middot;</div><div class="decide">When the day is over</div></div>
+          <div class="grammar" role="table" aria-label="Order grammar">
+            <div class="row head" role="row"><div>You type</div><div>What happens</div></div>
+            <div class="row" role="row"><div class="give">btc 76545</div><div class="decide">Auto direction from invalidation vs entry; market entry on Spot or Futures/Perps</div></div>
+            <div class="row" role="row"><div class="give">btc 76545 at 74455</div><div class="decide">Explicit limit price</div></div>
+            <div class="row" role="row"><div class="give">ruleset entry</div><div class="decide">Entry mode per ruleset: market, limit, or chase limit</div></div>
+            <div class="row" role="row"><div class="give">direction + symbol + invalidation</div><div class="decide">Size, stop placement, lockouts under the active ruleset</div></div>
+          </div>
+
+          <div class="markets-note">
+            <p><strong>Markets.</strong> Spot and Futures/Perps are supported where the exchange allows them. Hyperliquid is live today. The other nine exchanges on the launch list arrive with launch.</p>
           </div>
         </div>
       </div>
@@ -415,7 +147,7 @@
         <div class="ref eyebrow">What you don't see</div>
         <div>
           <h2>Taken and not taken read identically.</h2>
-          <p class="dim">The point is not the money on the screen. Size, PnL, and balance stay with the desk so you cannot negotiate with the number. Taken and refused both come back the same way: Handled.</p>
+          <p class="dim">Size, PnL and balance stay on the desk side, so there is no number to argue with. Taken and refused both come back the same way: Handled.</p>
 
           <div class="hidden-ledger" aria-label="What is and isn't visible">
             <div class="row"><div>position size</div><div class="redact" aria-label="hidden"></div></div>
@@ -436,13 +168,13 @@
       <div class="ledger">
         <div class="ref eyebrow">How capital is protected</div>
         <div>
-          <h2>Risk first. Then the rules hold.</h2>
+          <h2>You set the risk once, and the ruleset holds it.</h2>
           <p class="dim">You set risk and objectives with the desk once. After that the ruleset protects the capital. In the heat of a session it can cut exposure. It will not let you expand risk because the last trade stung.</p>
           <ol class="rules">
             <li><div><h3>Objectives are set together.</h3><p>Day loss, week loss, and how much risk you are willing to put on a trade are chosen up front. That envelope is the commitment.</p></div></li>
-            <li><div><h3>The ruleset enforces what you already agreed.</h3><p>Size, stops, and lockouts follow the rules - not the mood after a red or a green. There is no override verb in the grammar.</p></div></li>
+            <li><div><h3>The ruleset enforces what you already agreed.</h3><p>Size, stops and lockouts follow the rules you set before the session. There is no override verb in the grammar.</p></div></li>
             <li><div><h3>Exposure only shrinks in the moment.</h3><p>The desk can always reduce risk on the spot. Raising risk is slow and deliberate, never a tilt move.</p></div></li>
-            <li><div><h3>Stops protect capital, not ego.</h3><p>Invalidation sets the idea. The desk may place the stop further from a sweep. It never pulls it closer because it "feels safe now."</p></div></li>
+            <li><div><h3>Stops protect the account.</h3><p>Invalidation sets the idea. The desk may place the stop further from a sweep. It never pulls it closer because it "feels safe now."</p></div></li>
             <li><div><h3>Correlated risk is one book.</h3><p>Two tickers on the same idea are one exposure. A second call into a live group waits. Capital is not doubled by renaming the chart.</p></div></li>
           </ol>
         </div>
@@ -455,12 +187,12 @@
       <div class="ledger">
         <div class="ref eyebrow">Who it's for</div>
         <div>
-          <h2>Built for funded traders on Hyperliquid - and your own wallet.</h2>
-          <p class="dim">On-chain prop firms like Propr are not classic FX props. There is often no consistency rule, no minimum trading days, and no end-of-day flatten ritual. What ends the funded account is equity: a daily loss line and a max drawdown (static or trailing), checked with floating PnL included. Touch the line and the account is gone.</p>
-          <p class="dim">handld is built for that world. You map the firm's daily and drawdown limits into the desk. We enforce a buffer inside those lines so a revenge trade or a maxed slider does not blow the account. Same idea on your own Hyperliquid wallet: risk and objectives first, then the rules hold.</p>
-          <p class="dim">On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on your behalf. It cannot withdraw funds. Your capital stays in an account you control.</p>
-          <p>Your own cash works too. The rules are the same; the profile is different. More exchanges are coming.</p>
-          <p class="dim">Not for you if you need to scale in, pick size every tick, max the leverage slider for the adrenaline, or watch live PnL to feel in control. That is a terminal. This is a leash.</p>
+          <h2>Built for funded traders and for your own accounts.</h2>
+          <p class="dim">On funded programs, what ends the account is usually equity: a daily loss line and a max drawdown (static or trailing), checked with floating PnL included. Touch the line and the account is gone.</p>
+          <p class="dim">handld is built for that world. You map the firm's daily and drawdown limits into the desk. We enforce a buffer inside those lines so a revenge trade or a maxed slider does not blow the account. Same idea on your own exchange wallet: risk and objectives first, then the rules hold.</p>
+          <p class="dim">On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on your instruction. It cannot withdraw funds. Your capital stays in an account you control.</p>
+          <p>Your own cash works too. The rules are the same; the profile is different. More exchanges are on the launch list above.</p>
+          <p class="dim">If you want to scale in by hand, pick size on every trade or watch live PnL, a normal terminal will suit you better.</p>
         </div>
       </div>
     </div>
@@ -480,13 +212,12 @@
     </div>
   </section>
 
-  <!-- Tier names, the placeholder-price flag, and checkout live in pricing.js. -->
   <section id="pricing">
     <div class="wrap">
       <div class="ledger">
         <div class="ref eyebrow">Pricing</div>
         <div>
-          <h2>One desk. Your rules. Every order.</h2>
+          <h2>Desk and Floor pricing</h2>
           <p class="dim">handld applies your rules before anything reaches the exchange. Choose a plan for the accounts you own. All prices exclude VAT.</p>
 
           <div class="bill">
@@ -504,13 +235,13 @@
               <p class="price" data-price="desk">€39 per month</p>
               <p class="save" data-save="desk" hidden></p>
               <ul>
-                <li>One exchange connection.</li>
+                <li>1 connection, <span data-tier-rulesets="desk">5</span> named rulesets, <span data-tier-groups="desk">5</span> groups.</li>
                 <li>Your full ruleset on every order: size, stop, lockouts and invalidation.</li>
                 <li>Tightening is instant. Loosening waits seven days.</li>
                 <li>Trade-only agent. We never take custody of your funds.</li>
               </ul>
               <div class="cta-row">
-                <button type="button" class="btn" data-open-access data-tier="desk" data-tier-cta="desk">Get Desk</button>
+                <button type="button" class="btn" data-open-access data-tier="desk" data-tier-cta="desk">Request Desk access</button>
               </div>
             </article>
 
@@ -520,66 +251,24 @@
               <p class="price" data-price="floor">€49 per month</p>
               <p class="save" data-save="floor" hidden></p>
               <ul>
-                <li>Connect up to five of your own wallets or trading accounts.</li>
-                <li>Trade each account on its own, or send one order to all at once. Each account still applies its own rules, so one may place while another refuses.</li>
-                <li>Webhooks, coming soon. Charting and order-flow terminals, or strategy automation, send entry signals. The desk picks the account and applies your rules.</li>
+                <li>Up to 5 connections, <span data-tier-rulesets="floor">10</span> named rulesets, <span data-tier-groups="floor">5</span> groups.</li>
+                <li>Group trading: one account, selected groups, or all at once. Each account still applies its own rules.</li>
+                <li>Webhooks, coming soon. Charting and automation send entry signals; the desk picks the account and applies your rules.</li>
                 <li data-everything-in>Everything in Desk.</li>
               </ul>
-              <div class="venues" role="group" aria-label="Connector roadmap">
-                <button type="button" class="venue" data-venue="hyperliquid" aria-pressed="true">Hyperliquid</button>
-                <button type="button" class="venue" data-venue="mt5" data-coming="true" disabled aria-disabled="true">MT5 <span class="coming">Planned</span></button>
-                <button type="button" class="venue" data-venue="bybit" data-coming="true" disabled aria-disabled="true">Bybit <span class="coming">Planned</span></button>
-                <button type="button" class="venue" data-venue="binance" data-coming="true" disabled aria-disabled="true">Binance <span class="coming">Planned</span></button>
-                <button type="button" class="venue" data-venue="propr" data-coming="true" disabled aria-disabled="true">Propr <span class="coming">Planned</span></button>
-              </div>
+              <p class="exchange-link"><a href="#exchanges">See all 10 exchanges at launch</a></p>
               <div class="cta-row">
-                <button type="button" class="btn" data-open-access data-tier="floor" data-tier-cta="floor">Get Floor</button>
+                <button type="button" class="btn" data-open-access data-tier="floor" data-tier-cta="floor">Request Floor access</button>
               </div>
             </article>
           </div>
 
           <p class="dim under-cards">Exchange availability depends on where you live, where you trade from, and each exchange's own rules. Exchange fees apply.</p>
-
-          <div class="faq">
-            <p class="eyebrow">FAQ</p>
-            <details open>
-              <summary>Is there a free tier or trial?</summary>
-              <p>Desk and Floor are paid plans. Neither includes a free trial.</p>
-            </details>
-            <details open>
-              <summary>What does handld charge besides the subscription?</summary>
-              <p>On Hyperliquid, handld adds a 0.01% builder fee to each fill. Exchange trading and funding fees are separate. We never take a performance fee.</p>
-            </details>
-            <details open>
-              <summary>Does handld hold my funds?</summary>
-              <p>No. handld uses a trade-only agent. It can place and close trades for you but cannot withdraw or transfer your funds.</p>
-            </details>
-            <details open>
-              <summary>Which connectors are available?</summary>
-              <p>Hyperliquid is available now. The planned connectors are MT5, Bybit, Binance and Propr, in that order. Availability depends on where you live, where you trade from, and each exchange's rules.</p>
-            </details>
-            <details open>
-              <summary>Can I connect my alerts or strategy?</summary>
-              <p>Not yet. Webhooks are coming to Floor. Alerts from your charting and order-flow terminals, or from strategy automation, will send an entry signal in the same words you type at the desk. The desk picks the account and places the trade under your rules and limits. It does not predict markets or promise results.</p>
-            </details>
-            <details open>
-              <summary>What are the billing options?</summary>
-              <p>Desk is €39 per month or €299 per year. Floor is €49 per month or €399 per year. Prices exclude VAT.</p>
-            </details>
-            <details open>
-              <summary>What happens if a payment fails or is disputed?</summary>
-              <p>Access continues for seven days after a failed payment. If a payment is disputed, access continues while the dispute is open.</p>
-            </details>
-            <details open>
-              <summary>Will handld make me profitable?</summary>
-              <p>handld applies your risk rules. It does not predict markets or promise results. Trading perpetuals can lose you money, including more quickly than you expect. <a href="/risk/">Read the trading risk disclosure</a>.</p>
-            </details>
-          </div>
+          <p class="faq-teaser dim">Questions about exchanges, grammar, or security? Read the <a href="/faq/">FAQ</a> or <a href="/contact/">request access</a>.</p>
         </div>
       </div>
     </div>
   </section>
-
 </main>
 
 <footer>
@@ -588,6 +277,9 @@
     <div>
       <div class="cols">
         <a href="https://handld.xyz">handld.xyz</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
         <a href="#pricing">Pricing</a>
         <button type="button" class="linkbtn" data-open-access>Request access</button>
         <a href="/terms/">Terms</a>
@@ -608,7 +300,7 @@
     </div>
 
     <div class="form" style="display: grid; gap: 18px;">
-      <p>handld is in private testing. Leave an email and we'll reach out when there's access - and with occasional product updates by email.</p>
+      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
 
       <label class="field" for="access-email">
         <span>email</span>
@@ -627,160 +319,14 @@
     </div>
 
     <div class="done" aria-live="polite">
-      <div class="line">Handled<span class="stop">.</span> Your request is with the desk<span class="stop">.</span></div>
-      <p id="access-done-note">We'll write when there's a seat.</p>
+      <div class="line">Your request is with the desk.</div>
+      <p id="access-done-note">We'll write when there's access.</p>
       <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
     </div>
   </form>
 </dialog>
 
 <script src="/pricing.js"></script>
-<script>
-  if (window.HANDLD_PRICING) window.HANDLD_PRICING.mount(document);
-
-  // ── access request ────────────────────────────────────────────────
-  // Posts JSON to FormSubmit (no mailto / no mail app). Destination inbox
-  // must confirm once via FormSubmit's activation email.
-  (function () {
-    var FORM_ENDPOINT = "https://formsubmit.co/ajax/therestishandled@gmail.com";
-    var CONTACT = "therestishandled@gmail.com";
-
-    var dlg = document.getElementById("access");
-    var form = document.getElementById("access-form");
-    var email = document.getElementById("access-email");
-    var consent = document.getElementById("access-consent");
-    var send = document.getElementById("access-send");
-    var err = document.getElementById("access-err");
-    var note = document.getElementById("access-done-note");
-    if (!dlg || !form || !send) return;
-
-    function valid() {
-      var ok = email.validity.valid && email.value.trim().length > 3 && consent.checked;
-      send.setAttribute("aria-disabled", ok ? "false" : "true");
-      return ok;
-    }
-    email.addEventListener("input", valid);
-    consent.addEventListener("change", valid);
-
-    function open() {
-      dlg.removeAttribute("data-state");
-      form.reset(); err.textContent = ""; valid();
-      if (typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
-      setTimeout(function () { email.focus(); }, 30);
-    }
-    function close() { if (dlg.open) dlg.close(); else dlg.removeAttribute("open"); }
-
-    var requestedPackage = "";
-    document.querySelectorAll("[data-open-access]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var key = b.getAttribute("data-tier") || "";
-        var names = window.HANDLD_PRICING && window.HANDLD_PRICING.TIER_NAMES;
-        requestedPackage = key && names && names[key] ? names[key] : "";
-        open();
-      });
-    });
-    document.querySelectorAll("[data-close-access]").forEach(function (b) { b.addEventListener("click", close); });
-    dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
-
-    function done() {
-      dlg.setAttribute("data-state", "done");
-      note.textContent = "We'll write when there's access.";
-    }
-
-    send.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (!valid()) {
-        err.textContent = !email.validity.valid ? "That email doesn't look right." : "Tick the box so we're allowed to write to you.";
-        return;
-      }
-      err.textContent = "";
-      send.setAttribute("aria-disabled", "true");
-      var payload = {
-        email: email.value.trim(),
-        consent: true,
-        consentedAt: new Date().toISOString(),
-        source: requestedPackage ? "pricing" : "landing",
-        _subject: "handld access request",
-        _template: "table"
-      };
-      if (requestedPackage) payload.package = requestedPackage;
-      fetch(FORM_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(payload)
-      }).then(function (r) {
-        return r.json().then(function (data) {
-          var okFlag = data && (data.success === true || data.success === "true");
-          if (!r.ok || !okFlag) {
-            var msg = (data && data.message) || ("HTTP " + r.status);
-            var err2 = new Error(msg);
-            err2.payload = data;
-            throw err2;
-          }
-          return data;
-        });
-      }).then(function () {
-        done();
-      }).catch(function (e) {
-        send.setAttribute("aria-disabled", "false");
-        var msg = (e && e.message) || "";
-        if (/activation/i.test(msg)) {
-          err.textContent = "Almost. Confirm the activation email at the desk inbox, then try again.";
-        } else {
-          err.textContent = "That didn't go through. Try again, or write to " + CONTACT + ".";
-        }
-      });
-    });
-  })();
-
-  // The hero exchange types BTC, then silver, then repeats so the page
-  // does not look frozen. Resting HTML stays as the no-JS / reduced-
-  // motion fallback.
-  (function () {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    var you = document.getElementById("line-you");
-    var desk = document.getElementById("line-desk");
-    if (!you || !desk) return;
-    var deskHTML = desk.innerHTML;
-    var lines = [
-      "long BTC invalidation 76500",
-      "short silver invalidation 32.40"
-    ];
-    var cur = document.createElement("span"); cur.className = "cursor";
-    var lineIdx = 0;
-    var i = 0;
-    var holdMs = 2800;
-    var gapMs = 700;
-    function clear() {
-      you.textContent = "";
-      desk.innerHTML = "";
-      if (!cur.parentNode) you.appendChild(cur);
-    }
-    function typeYou() {
-      var youText = lines[lineIdx];
-      if (i <= youText.length) {
-        you.textContent = youText.slice(0, i);
-        you.appendChild(cur);
-        i++;
-        setTimeout(typeYou, 34 + Math.random() * 40);
-      } else {
-        setTimeout(function () {
-          if (cur.parentNode) cur.remove();
-          desk.innerHTML = deskHTML;
-          setTimeout(next, holdMs);
-        }, 520);
-      }
-    }
-    function next() {
-      lineIdx = (lineIdx + 1) % lines.length;
-      i = 0;
-      clear();
-      setTimeout(typeYou, gapMs);
-    }
-    clear();
-    setTimeout(typeYou, 600);
-  })();
-</script>
-
+<script src="/assets/site.js"></script>
 </body>
 </html>
