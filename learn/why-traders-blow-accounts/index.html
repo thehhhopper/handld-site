@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Why trading accounts fail: oversize, moved stops, revenge sessions, and streak math. Example calculations without invented statistics.">
+<meta property="og:title" content="Why traders blow accounts | handld Learn">
+<meta property="og:description" content="The pattern is familiar. The math is simple.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://handld.xyz/learn/why-traders-blow-accounts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Why traders blow accounts | handld Learn">
+<link rel="canonical" href="https://handld.xyz/learn/why-traders-blow-accounts/">
+<title>Why traders blow accounts | handld Learn</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="/">Desk</a><a href="/tools/">Tools</a><a href="/learn/" aria-current="page">Learn</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
+      <button type="button" class="btn-nav" data-open-access>Request access</button>
+    </nav>
+  </div>
+</header>
+<button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+<main>
+  <div class="page-hero"><div class="wrap"><p class="eyebrow"><a href="/learn/">Learn</a></p><h1>Why traders blow accounts</h1><p class="dim">Educational note. Not advice.</p></div></div>
+  <article class="wrap page-body">
+    <p>Accounts rarely die from one mysterious bug. They die from full size entries, moved stops, and one more trade after a red day.</p>
+    <h2>Full size and max leverage</h2>
+    <p>When notional comes from confidence, a normal wick can end the account.</p>
+    <h2>Revenge after a red day</h2>
+    <p>The daily loss line exists because PnL visibility makes you negotiate. A hard stop ends the session for you.</p>
+    <h2>Streaks happen</h2>
+    <p>Even sensible win rates produce ugly losing streaks. Full risk on every loss turns streaks into cliffs.</p>
+    <h2>Example math</h2>
+    <p class="example-label">Example math</p>
+    <p>Start with $10,000 and risk 1% per trade ($100 at the stop). A 5% daily loss line is $500. Ten full losers in one session hits that line on paper if none are partials.</p>
+    <p>With a 50% win rate and 1% risk, an expected worst streak near seven losses in a hundred trade sample costs about 7% before winners, before slippage or oversize.</p>
+    <p>Lose 10% and you need roughly 11.1% on what remains to break even. Lose 20% and you need 25%.</p>
+    <p><a href="/tools/streak-math/">Streak math tool</a>. <a href="/tools/drawdown-survival/">Drawdown survival tool</a>.</p>
+  </article>
+</main>
+<footer><div class="wrap"><div class="mark">handld<span class="stop">.</span></div><div><div class="cols"><a href="/tools/">Tools</a><a href="/faq/">FAQ</a></div><p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p></div></div></footer>
+<dialog class="access" id="access" aria-labelledby="access-title"><form class="inner" method="dialog" id="access-form" novalidate><input type="email" id="access-email" required hidden><input type="checkbox" id="access-consent" required hidden><button type="button" id="access-send" hidden></button><span id="access-err"></span><p id="access-done-note" hidden></p></form></dialog>
+<script src="/pricing.js"></script><script src="/assets/site.js"></script>
+</body></html>

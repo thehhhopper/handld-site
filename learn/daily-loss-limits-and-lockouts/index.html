@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How daily and weekly loss limits work with server-side lockouts. Why handld ends the session when your rules say so.">
+<meta property="og:title" content="Daily loss limits and lockouts | handld Learn">
+<meta property="og:description" content="Lockouts live on the desk, not in your browser tab.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://handld.xyz/learn/daily-loss-limits-and-lockouts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Daily loss limits and lockouts | handld Learn">
+<meta name="twitter:description" content="Lockouts live on the desk, not in your browser tab.">
+<link rel="canonical" href="https://handld.xyz/learn/daily-loss-limits-and-lockouts/">
+<title>Daily loss limits and lockouts | handld Learn</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="/">Desk</a><a href="/tools/">Tools</a><a href="/learn/" aria-current="page">Learn</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
+      <button type="button" class="btn-nav" data-open-access>Request access</button>
+    </nav>
+  </div>
+</header>
+<button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+<main>
+  <div class="page-hero"><div class="wrap"><p class="eyebrow"><a href="/learn/">Learn</a></p><h1>Daily loss limits and lockouts</h1><p class="dim">Educational note. Not advice. You choose the lines; the desk enforces them as execution constraints.</p></div></div>
+  <article class="wrap page-body">
+    <p>A daily loss limit is a promise to your future self: after this much drawdown today, you are done. The problem is that future self is usually watching the chart.</p>
+    <h2>Why client-side limits fail</h2>
+    <p>Plugins and sticky notes share one flaw. You can dismiss them without friction.</p>
+    <h2>Server-side lockouts</h2>
+    <p>handld tracks day and week loss on the desk. When the line is crossed, new risk is refused. You still get Handled.</p>
+    <h2>Funded programs</h2>
+    <p>Map firm daily loss and max drawdown into the desk with a buffer inside those limits.</p>
+    <h2>Tighten fast, loosen slow</h2>
+    <p>Tightening is instant. Loosening waits seven days.</p>
+    <p><a href="/tools/drawdown-survival/">Drawdown survival tool</a></p>
+  </article>
+</main>
+<footer><div class="wrap"><div class="mark">handld<span class="stop">.</span></div><div><div class="cols"><a href="https://handld.xyz">handld.xyz</a><a href="/tools/">Tools</a><a href="/learn/">Learn</a><a href="/faq/">FAQ</a><a href="/#pricing">Pricing</a><button type="button" class="linkbtn" data-open-access>Request access</button><a href="/legal/">Legal</a></div><p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p></div></div></footer>
+<dialog class="access" id="access" aria-labelledby="access-title"><form class="inner" method="dialog" id="access-form" novalidate><div class="top"><h2 id="access-title">Request access.</h2><button type="button" class="close" data-close-access aria-label="Close">close</button></div><div class="form" style="display:grid;gap:18px"><label class="field" for="access-email"><span>email</span><input type="email" id="access-email" required></label><label class="consent" for="access-consent"><input type="checkbox" id="access-consent" required><span>I agree that handld stores this address to contact me about access and product updates by email.</span></label><div class="actions"><button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button><span class="err" id="access-err" aria-live="polite"></span></div></div><div class="done" aria-live="polite"><div class="line">Your request is with the desk.</div><p id="access-done-note">We'll write when there's access.</p></div></form></dialog>
+<script src="/pricing.js"></script><script src="/assets/site.js"></script>
+</body></html>
