@@ -300,7 +300,8 @@ dialog.access input[type="email"] {
   color: var(--ink);
 }
 dialog.access input[type="email"]:focus { border-color: var(--stop); outline: none; }
-dialog.access label.consent {
+dialog.access label.consent,
+#contact-inline-form label.consent {
   display: grid;
   grid-template-columns: var(--tap-min) 1fr;
   gap: 8px;
@@ -309,14 +310,34 @@ dialog.access label.consent {
   color: var(--ink-2);
   cursor: pointer;
 }
-dialog.access label.consent input {
-  width: 20px;
-  height: 20px;
+dialog.access label.consent input,
+#contact-inline-form label.consent input {
+  width: var(--tap-min);
+  height: var(--tap-min);
   margin: 0 auto;
   justify-self: center;
   accent-color: var(--stop);
   cursor: pointer;
 }
+#contact-inline-form {
+  display: grid;
+  gap: 18px;
+}
+#contact-inline-form label.field { display: grid; gap: 8px; }
+#contact-inline-form label.field span {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+#contact-inline-form .actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+#contact-inline-form .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
 dialog.access .actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 dialog.access .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
 dialog.access .done { display: none; }
@@ -558,7 +579,7 @@ h2 {
   font-weight: 700;
   margin: 0 0 20px;
   text-wrap: balance;
-  max-width: 24ch;
+  max-width: 28ch;
 }
 h3 { font-weight: 600; letter-spacing: -0.01em; }
 p { max-width: var(--measure); margin: 0 0 18px; text-wrap: pretty; }
@@ -775,7 +796,10 @@ footer .fine { margin-top: 24px; font-size: 13px; color: var(--ink-3); max-width
   gap: 16px;
   margin-top: 24px;
 }
-a.card {
+.card,
+.learn-card,
+a.card,
+a.learn-card {
   border: 1px solid var(--rule);
   border-radius: var(--desk-radius-card);
   padding: 20px;
@@ -785,28 +809,45 @@ a.card {
   display: block;
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
+a.card,
+a.learn-card,
 a.card:hover,
-a.card:focus-visible {
+a.learn-card:hover,
+a.card:focus-visible,
+a.learn-card:focus-visible {
+  text-decoration: none;
+}
+a.card:hover,
+a.learn-card:hover,
+a.card:focus-visible,
+a.learn-card:focus-visible {
   border-color: var(--stop);
   box-shadow: 0 6px 18px var(--shadow);
   text-decoration: none;
   transform: translateY(-2px);
 }
-a.card:focus-visible {
+a.card:focus-visible,
+a.learn-card:focus-visible {
   outline: 2px solid var(--stop);
   outline-offset: 3px;
 }
 a.card:hover h2,
-a.card:focus-visible h2 {
+a.learn-card:hover h2,
+a.card:focus-visible h2,
+a.learn-card:focus-visible h2 {
   color: var(--stop);
   text-decoration: none;
 }
 a.card:hover :is(h2, h3, p, span, .learn-meta, .tag-row, .tag),
-a.card:focus-visible :is(h2, h3, p, span, .learn-meta, .tag-row, .tag) {
+a.learn-card:hover :is(h2, h3, p, span, .learn-meta, .tag-row, .tag),
+a.card:focus-visible :is(h2, h3, p, span, .learn-meta, .tag-row, .tag),
+a.learn-card:focus-visible :is(h2, h3, p, span, .learn-meta, .tag-row, .tag) {
   text-decoration: none;
 }
-a.card h2 { font-size: 20px; margin: 0 0 10px; max-width: none; }
-a.card p { font-size: 15px; margin: 0; color: var(--ink-2); }
+a.card h2,
+a.learn-card h2 { font-size: 20px; margin: 0 0 10px; max-width: none; }
+a.card p,
+a.learn-card p { font-size: 15px; margin: 0; color: var(--ink-2); }
 
 /* tools */
 .tool-panel {
@@ -1058,6 +1099,60 @@ dialog.access input[type="email"] {
 .floor-callout p { margin: 0 0 10px; }
 .floor-callout p:last-child { margin: 0; }
 .home-faq { margin-top: 8px; max-width: 760px; }
+.pain-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 28px;
+  max-width: 760px;
+}
+.pain-card {
+  border: 1px solid var(--rule);
+  border-radius: var(--desk-radius-card);
+  background: var(--paper-2);
+  padding: 18px 18px 16px;
+  min-width: 0;
+}
+.pain-kicker {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--stop);
+  margin: 0 0 8px;
+  max-width: none;
+}
+.pain-card h3,
+.plan-tease h3 {
+  font-size: 20px;
+  line-height: 1.25;
+  margin: 0 0 10px;
+  max-width: none;
+}
+.pain-card p:last-child,
+.plan-tease p:last-child {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+.plan-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 8px;
+  max-width: 760px;
+}
+.plan-tease {
+  border: 1px solid var(--rule);
+  border-radius: var(--desk-radius-card);
+  background: var(--paper-2);
+  padding: 20px 18px 18px;
+  min-width: 0;
+}
+.plan-tease-floor {
+  border-color: var(--ink);
+  background: var(--paper);
+}
 .learn-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1116,7 +1211,9 @@ a.card .learn-meta { margin-bottom: 8px; }
 .page-body article p, .page-body p { max-width: var(--measure); }
 
 @media (max-width: 720px) {
-  .split-two { grid-template-columns: 1fr; }
+  .split-two,
+  .pain-grid,
+  .plan-split { grid-template-columns: 1fr; }
   .ruleset-form .field-row { grid-template-columns: 1fr; }
   .ruleset-form .field-row strong { text-align: left; }
 }
@@ -1226,8 +1323,8 @@ a.card .learn-meta { margin-bottom: 8px; }
   .ledger { grid-template-columns: 1fr; row-gap: 14px; }
   .ledger::before { display: none; }
   .ledger > .ref { padding-top: 0; }
-  section .ledger { padding-block: 44px; }
-  .hero .ledger { padding-block: 40px 32px; }
+  section .ledger { padding-block: 52px; }
+  .hero .ledger { padding-block: 44px 36px; }
   .grammar .row { grid-template-columns: 1fr; gap: 6px; }
   .grammar .head { display: none; }
   .hidden-ledger .row { grid-template-columns: 1fr minmax(100px, 120px); }

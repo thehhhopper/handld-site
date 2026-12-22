@@ -3,22 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="FAQ for the handld trading risk desk: exchanges, order grammar, Desk vs Floor, custom rulesets, trade-only keys, and why every reply is Handled.">
-<meta property="og:title" content="Trading risk desk FAQ | handld">
-<meta property="og:description" content="Exchanges, grammar, Desk and Floor, custom rulesets, security, and how the desk answers Handled.">
+<meta name="description" content="FAQ for the handld execution desk: daily loss lockouts, Desk vs Floor, custom rulesets, exchanges, trade-only keys, and why every reply is Handled.">
+<meta property="og:title" content="Execution desk FAQ | handld">
+<meta property="og:description" content="Daily loss lockouts, Desk and Floor, custom rulesets, exchanges, and how the desk answers Handled.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handld.xyz/faq/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Trading risk desk FAQ | handld">
-<meta name="twitter:description" content="Exchanges, grammar, Desk and Floor, custom rulesets, security, and how the desk answers Handled.">
+<meta name="twitter:title" content="Execution desk FAQ | handld">
+<meta name="twitter:description" content="Daily loss lockouts, Desk and Floor, custom rulesets, exchanges, and how the desk answers Handled.">
 <link rel="canonical" href="https://handld.xyz/faq/">
-<title>Trading risk desk FAQ | handld</title>
+<title>Execution desk FAQ | handld</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does handld do on a trade?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You type a short call: direction, symbol, and invalidation. The desk sizes the position, places the stop, and checks daily loss, drawdown, and cooldown rules before the order hits the exchange. Taken and refused both return Handled."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I skip a daily loss stop mid-session?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The lockout lives on the server with your ruleset. Restarting the terminal does not clear it. You can tighten a rule right away. Loosening waits seven days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do Desk and Floor differ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Desk gets you started on one exchange with proven base rulesets, five named rulesets, and five groups. Floor is up to five connections, ten named rulesets, group trading, and the custom ruleset builder. See pricing for current EUR amounts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I build a custom ruleset on Floor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On Floor you set your own sizing, daily loss limits, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules. Desk starts you on proven base rulesets. Read custom rulesets on Floor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which exchanges are on the launch list?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ten exchanges: Hyperliquid, MetaTrader 5, Propr, Bybit, Binance, Lighter, OKX, Bitget, Aster, and Variational. Hyperliquid is live now. The other nine are planned for launch. Spot and futures or perps depend on the exchange and on where you live and trade from."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I type an order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use direction, symbol, and invalidation. btc 76545 lets the desk infer direction from invalidation versus entry and enter at market. btc 76545 at 74455 sets an explicit limit. long btc 1r states direction, symbol, and 1R risk. There is no phrase for double size, skip the daily limit, or move a stop closer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does handld hold my funds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on your instruction. It cannot withdraw. Your capital stays in an account you control."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Handled mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One word, every time. The desk took the trade under your rules, or it refused because a rule would break. Taken and refused look the same, so the last result is harder to argue with."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does handld give trade recommendations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Handld is an execution and risk constraint tool. You choose direction and invalidation. The desk enforces limits you preset. Nothing here is a recommendation to buy or sell any instrument."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I request access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Checkout is invite only during private testing. Request access from the home page or the contact page. Desk and Floor are monthly or yearly plans in EUR, VAT excluded. See Privacy, Terms, and Risk notice."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://handld.xyz/" },
+        { "@type": "ListItem", "position": 2, "name": "FAQ", "item": "https://handld.xyz/faq/" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -45,8 +144,8 @@
   <div class="page-hero">
     <div class="wrap">
       <p class="eyebrow">FAQ</p>
-      <h1>Common questions before you request access.</h1>
-      <p class="dim">handld applies rules you set once. It executes and constrains on accounts you control. It does not pick direction for you.</p>
+      <h1>Common questions about rules, exchanges, and access.</h1>
+      <p class="dim">You choose the trade. Handld checks your rules and sends the order to the exchange.</p>
     </div>
   </div>
 
@@ -54,78 +153,53 @@
     <div class="faq-list" aria-label="Frequently asked questions">
 
       <details>
-        <summary>What is handld?</summary>
-        <p>A risk desk you talk to in one short line per trade. You give direction, symbol, and invalidation. The desk sizes the position, places the stop, and enforces daily and weekly loss limits from your ruleset. Size, balance, and PnL stay on the desk side. Every accepted or refused order gets the same reply: Handled.</p>
+        <summary>What does handld do on a trade?</summary>
+        <p>You type a short call: direction, symbol, and invalidation. The desk sizes the position, places the stop, and checks daily loss, drawdown, and cooldown rules before the order hits the exchange. Taken and refused both return Handled.</p>
       </details>
 
       <details>
-        <summary>Which exchanges are on the launch list?</summary>
-        <p>Ten exchanges in launch order: Hyperliquid, MetaTrader 5, Propr, Bybit, Binance, Lighter, OKX, Bitget, Aster, and Variational. Hyperliquid is live now. The other nine are planned for launch. Spot and futures or perps depend on what each exchange supports and on where you live and trade from.</p>
+        <summary>Can I skip a daily loss stop mid-session?</summary>
+        <p>The lockout lives on the server with your ruleset. Restarting the terminal does not clear it. You can tighten a rule right away. Loosening waits seven days.</p>
       </details>
 
       <details>
-        <summary>Spot and futures?</summary>
-        <p>Both, where the connected exchange supports them. The same grammar works for spot and for futures or perps. Leverage caps in your ruleset apply on derivatives. On spot, sizing is notional against equity without a leverage slider.</p>
-      </details>
-
-      <details>
-        <summary>How do I type an order?</summary>
-        <p>Use direction, symbol, and invalidation in plain words. Examples: <span class="mono">btc 76545</span> lets the desk infer direction from invalidation versus entry and enter at market. <span class="mono">btc 76545 at 74455</span> sets an explicit limit. <span class="mono">ruleset entry</span> follows the entry mode in your active ruleset: market, limit, or chase limit. There is no phrase for double size, skip the daily limit, or move a stop closer.</p>
-      </details>
-
-      <details>
-        <summary>What does Handled mean?</summary>
-        <p>One word, every time. The desk took the trade under your rules, or it refused because a rule would break. You do not get a different tone for a win, a loss, or a refusal. That keeps you from negotiating with the last result.</p>
-      </details>
-
-      <details>
-        <summary>Desk vs Floor limits</summary>
-        <p>Desk is a fast start: one exchange connection, battle-tested base rulesets, five named rulesets, and five correlation groups. Floor is up to five connections, ten named rulesets, the same five groups, group trading across accounts, the custom ruleset builder, and webhooks coming soon for external entry signals. Each account still runs its own rules. See <a href="/#pricing">pricing</a> for current EUR amounts.</p>
+        <summary>How do Desk and Floor differ?</summary>
+        <p>Desk gets you started on one exchange with proven base rulesets, five named rulesets, and five groups. Floor is up to five connections, ten named rulesets, group trading, and the custom ruleset builder. See <a href="/#pricing">pricing</a> for current EUR amounts.</p>
       </details>
 
       <details>
         <summary>Can I build a custom ruleset on Floor?</summary>
-        <p>Yes. On Floor you can create a custom ruleset tailored to how you trade: your own sizing rules, daily loss limits, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules. Desk starts you on battle-tested base rulesets. Read <a href="/learn/custom-rulesets-on-floor/">custom rulesets on Floor</a>.</p>
+        <p>Yes. On Floor you set your own sizing, daily loss limits, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules. Desk starts you on proven base rulesets. Read <a href="/learn/custom-rulesets-on-floor/">custom rulesets on Floor</a>.</p>
       </details>
 
       <details>
-        <summary>How do named rulesets and groups work?</summary>
-        <p>A ruleset holds risk per trade, loss lines, stop policy, entry mode, and leverage caps you agreed up front. You pick which ruleset is active per account. Groups tie correlated symbols together so you cannot double exposure on the same idea. Tightening a rule is instant. Loosening waits seven days.</p>
+        <summary>Which exchanges are on the launch list?</summary>
+        <p>Ten exchanges: Hyperliquid, MetaTrader 5, Propr, Bybit, Binance, Lighter, OKX, Bitget, Aster, and Variational. Hyperliquid is live now. The other nine are planned for launch. Spot and futures or perps depend on the exchange and on where you live and trade from.</p>
       </details>
 
       <details>
-        <summary>Trade-only keys on Hyperliquid?</summary>
-        <p>On Hyperliquid the desk signs with a trade-only agent wallet on your instruction. It can place and manage orders. It cannot withdraw funds. Your capital stays in an account you control. We never take custody.</p>
+        <summary>How do I type an order?</summary>
+        <p>Use direction, symbol, and invalidation. <span class="mono">btc 76545</span> lets the desk infer direction from invalidation versus entry and enter at market. <span class="mono">btc 76545 at 74455</span> sets an explicit limit. <span class="mono">long btc 1r</span> states direction, symbol, and 1R risk. There is no phrase for double size, skip the daily limit, or move a stop closer.</p>
       </details>
 
       <details>
-        <summary>Does handld give investment advice?</summary>
-        <p>No. Under MiFID-style framing, handld is an execution and risk constraint tool, not advice. You choose direction and invalidation. The desk enforces limits you preset. Nothing here is a recommendation to buy or sell any instrument.</p>
+        <summary>Does handld hold my funds?</summary>
+        <p>On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on your instruction. It cannot withdraw. Your capital stays in an account you control.</p>
       </details>
 
       <details>
-        <summary>What do I see during a session?</summary>
-        <p>Whether the desk is connected and whether a symbol exists. Position size, capital in use, balance, and trade PnL are hidden. Taken and refused both return Handled.</p>
+        <summary>What does Handled mean?</summary>
+        <p>One word, every time. The desk took the trade under your rules, or it refused because a rule would break. Taken and refused look the same, so the last result is harder to argue with.</p>
       </details>
 
       <details>
-        <summary>Daily loss and lockouts</summary>
-        <p>When your day loss line is hit, the desk stops for that day. Restarting your terminal does not clear it. The lockout lives on the server with your ruleset.</p>
+        <summary>Does handld give trade recommendations?</summary>
+        <p>Handld is an execution and risk constraint tool. You choose direction and invalidation. The desk enforces limits you preset. Nothing here is a recommendation to buy or sell any instrument.</p>
       </details>
 
       <details>
-        <summary>Funded accounts and your own exchange</summary>
-        <p>Map firm daily loss and max drawdown lines into the desk with a buffer inside those limits. On your own wallet you set objectives the same way. If you want to pick size on every click or watch live PnL, a normal terminal is a better fit.</p>
-      </details>
-
-      <details>
-        <summary>Pricing and billing</summary>
-        <p>Desk and Floor are monthly or yearly plans in EUR, VAT excluded. Checkout is invite only during private testing. Request access from the home page or <a href="/contact/">contact</a>.</p>
-      </details>
-
-      <details>
-        <summary>Privacy and legal</summary>
-        <p>See <a href="/privacy/">Privacy</a>, <a href="/terms/">Terms</a>, <a href="/risk/">Risk notice</a>, and <a href="/legal/">Legal</a>. To delete your email from our list, write to <a href="mailto:therestishandled@gmail.com">therestishandled@gmail.com</a>.</p>
+        <summary>How do I request access?</summary>
+        <p>Checkout is invite only during private testing. Request access from the home page or the <a href="/contact/">contact</a> page. Desk and Floor are monthly or yearly plans in EUR, VAT excluded. See <a href="/privacy/">Privacy</a>, <a href="/terms/">Terms</a>, and <a href="/risk/">Risk notice</a>.</p>
       </details>
 
     </div>

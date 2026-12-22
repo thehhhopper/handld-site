@@ -94,14 +94,36 @@ test("homepage JSON-LD FAQ answers match visible FAQ copy", () => {
   assert.match(html, /"@type": "Organization"/);
   assert.match(html, /"@type": "SoftwareApplication"/);
   const visible = [
-    "A risk desk you talk to in one short line per trade.",
+    "You type a short call: direction, symbol, and invalidation.",
+    "The lockout lives on the server with your ruleset.",
+    "Desk gets you started on one exchange with proven base rulesets.",
+    "On Hyperliquid the desk signs with a trade-only agent wallet.",
     "One word, every time.",
-    "Desk is a fast start with one exchange connection and battle-tested base rulesets.",
-    "Whether the desk is connected and whether a symbol exists.",
   ];
   for (const snippet of visible) {
     assert.ok(html.includes(snippet), `missing visible FAQ snippet: ${snippet}`);
   }
   assert.match(html, /Handled\./);
   assert.doesNotMatch(html, /Handled\.[^<]*BTC/i);
+});
+
+test("homepage stays short and trader-first", () => {
+  const html = readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const main = html.match(/<main>([\s\S]*?)<\/main>/);
+  assert.ok(main, "homepage has a main landmark");
+  const text = main[1].replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
+  const words = text.trim().split(/\s+/).filter(Boolean);
+  assert.ok(words.length <= 1050, `homepage main has ${words.length} words`);
+  assert.match(html, /You can find the trade/);
+  assert.match(html, /id="fixes"/);
+  assert.match(html, /id="plans"/);
+  assert.match(html, /How order entry, account groups, and custom rulesets work/);
+  assert.doesNotMatch(html, /Three screens/);
+  assert.doesNotMatch(html, /keep the rules on/);
+  assert.match(html, /custom ruleset around how you actually trade/);
+  assert.doesNotMatch(html, /You never see the account balance on your side/);
+  assert.match(html, /You never see a leverage slider, a size box, or a cancel-stop button/);
+  const tease = html.match(/id="plans"[\s\S]*?id="faq"/);
+  assert.ok(tease, "Desk vs Floor teaser sits above FAQ");
+  assert.doesNotMatch(tease[0], /€\d/, "plan teaser must not show prices");
 });

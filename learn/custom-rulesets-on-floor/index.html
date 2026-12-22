@@ -97,7 +97,7 @@
     <p>You trade BTC and ETH perps from 08:00 to 12:00. You do not trade the afternoon. Risk is 0.5%. Daily stop is 2%. After two losses you wait 30 minutes. Max two symbols at once. You attach the ruleset to the Crypto Perps group, which holds Hyperliquid and Bybit. A call at 11:40 can still go through if the other lines are open. A call at 12:10 is refused. A third symbol is refused. A call during the cooldown is refused. The reply is Handled in every case. You do not get a lecture, a fill report, or a second chance button.</p>
     <p>Same trader, second group: Prop Challenges, MT5 Prop connection, ruleset challenge-buffer. Risk 0.4%. Daily stop 3.5% inside a 5% firm line. Drawdown stop inside the firm's trail. Session hours can be wider if the challenge allows it. The London ruleset does not apply here. That is the point of per-group rules.</p>
 
-    <h2>How to encode the playbook without lying to yourself</h2>
+    <h2>How to write rules that match how you trade</h2>
     <ol class="checklist">
       <li>Write the hours you actually trade well. Leave the rest locked.</li>
       <li>Write the symbols you actually trade. Leave the rest off the list.</li>
@@ -115,14 +115,14 @@
     <p>Challenge account, $100,000, firm daily line 5%, firm trailing drawdown 6% of peak. You set risk at 0.4%, daily stop at 3.5%, drawdown stop 1 point inside the trail, session 07:30 to 16:00, symbols limited to the names the firm allows, max two concurrent symbols, cooldown 20 minutes after two losses. Attach that ruleset to Prop Challenges only. If the personal Crypto Perps group is also live, its london-open ruleset stays on 0.5% and 08:00 to 12:00. A lockout on the challenge does not rewrite the personal book. A personal daily stop does not give the challenge extra room.</p>
     <p>When you first build the ruleset, start tighter than the firm. You can loosen after seven days if the hours or the symbol list were wrong. You cannot loosen at 15:50 because the day is red. That delay is part of the builder, and it is the part that saves the fee.</p>
 
-    <h2>What the terminal still hides</h2>
+    <h2>What stays hidden on the order ticket</h2>
     <p>Custom rules do not put PnL back on the ticket. Size, balance, and the last result stay on the desk side. You still type a short line. The pre-trade check still runs before anything reaches the exchange. Floor changes who writes the ruleset. It does not change the quiet reply.</p>
-    <p>Read <a href="/learn/why-traders-blow-accounts/">execution discipline</a>, <a href="/learn/netting-vs-hedging-across-exchanges/">account grouping</a>, and <a href="/learn/prop-firm-drawdown-protection/">prop firm drawdown protection</a>. Then look at <a href="/#floor-rules">Floor on the home page</a> and <a href="/#pricing">the Desk and Floor plans</a>.</p>
+    <p>Read <a href="/learn/why-traders-blow-accounts/">execution discipline</a>, <a href="/learn/netting-vs-hedging-across-exchanges/">account grouping</a>, and <a href="/learn/prop-firm-drawdown-protection/">prop firm drawdown protection</a>. Then look at <a href="/#plans">Floor on the home page</a> and <a href="/#pricing">the Desk and Floor plans</a>.</p>
 
     <div class="article-nav">
       <a href="/learn/">All Learn guides</a>
       <a href="/">Handld Desk</a>
-      <a href="/#floor-rules">Floor custom rulesets</a>
+      <a href="/#plans">Floor custom rulesets</a>
       <a href="/#pricing">Desk and Floor plans</a>
     </div>
   </article>
