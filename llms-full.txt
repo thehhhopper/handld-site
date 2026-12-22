@@ -35,7 +35,7 @@ Visible items: whether the desk is connected, and whether a symbol exists.
 
 Desk is a fast start: one connection, proven base rulesets, five named rulesets, five groups.
 
-Floor is the upgrade for a trader with a written playbook: up to five connections, ten named rulesets, five groups, group trading, and the custom ruleset builder. Custom fields include risk per trade, daily loss stop, drawdown stop, cooldown after consecutive losses, session hours, allowed symbols, max concurrent symbols, and attachment to a specific group such as Crypto Perps or Prop Challenges.
+Floor is the upgrade for a trader with a written playbook: up to five connections, ten named rulesets, five groups, group trading, and the custom ruleset builder. Custom fields include risk per trade, daily loss stop, drawdown stop, cooldown after consecutive losses, session hours, allowed symbols, max concurrent symbols, and attachment to a specific group such as Main Desk or Swing Accounts.
 
 Webhooks for outside entry signals are coming soon to Floor.
 
@@ -43,7 +43,7 @@ Current EUR prices live only on https://handld.xyz/#pricing
 
 ## Security
 
-On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on the trader's instruction. It cannot withdraw funds. Handld never takes custody.
+Traders connect with trade-only API keys or trade-only signing with withdrawals disabled. On MetaTrader 5 the desk runs through the terminal with the same trade-only idea. The desk can place and manage orders on the trader's instruction. It cannot withdraw funds. Handld never holds custody on any connected exchange.
 
 ## Exchanges
 
@@ -70,7 +70,7 @@ Static drawdown stays on the start balance. Trailing drawdown follows the peak. 
 
 ### Multi-exchange execution and account grouping
 https://handld.xyz/learn/netting-vs-hedging-across-exchanges/
-Two long BTC tickets on two exchanges are one factor bet. Group Crypto Perps separately from Prop Challenges and attach a ruleset to each group.
+Two long BTC tickets on two exchanges are one factor bet. Group Main Desk separately from Swing Accounts and attach a ruleset to each group.
 
 ### Custom rulesets on Floor
 https://handld.xyz/learn/custom-rulesets-on-floor/
