@@ -121,6 +121,8 @@ test("homepage stays short and trader-first", () => {
   assert.doesNotMatch(html, /Three screens/);
   assert.doesNotMatch(html, /keep the rules on/);
   assert.match(html, /custom ruleset around how you actually trade/);
+  assert.doesNotMatch(html, /You never see the account balance on your side/);
+  assert.match(html, /You never see a leverage slider, a size box, or a cancel-stop button/);
   const tease = html.match(/id="plans"[\s\S]*?id="faq"/);
   assert.ok(tease, "Desk vs Floor teaser sits above FAQ");
   assert.doesNotMatch(tease[0], /€\d/, "plan teaser must not show prices");
