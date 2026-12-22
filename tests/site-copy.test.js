@@ -42,8 +42,12 @@ test("added marketing copy has no em dashes or venue wording", () => {
     assert.equal(lower.includes("&md" + "ash;"), false, `${file} has an em dash entity`);
     assert.equal(lower.includes("&nd" + "ash;"), false, `${file} has an en dash entity`);
     assert.equal(/\bvenue\b/i.test(text), false, `${file} uses venue`);
-    const founder = String.fromCharCode(77, 105, 99, 104, 97, 101, 108);
-    assert.equal(new RegExp("\\b" + founder + "\\b").test(text), false, `${file} names a founder`);
+    const founderFirst = String.fromCharCode(77, 105, 99, 104, 97, 101, 108);
+    assert.equal(
+      new RegExp(`\\b${founderFirst}\\b`).test(text),
+      false,
+      `${file} uses the founder first name`,
+    );
   }
 });
 

@@ -807,17 +807,14 @@ a.learn-card {
   text-decoration: none;
   color: inherit;
   display: block;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
 a.card,
 a.learn-card,
 a.card:hover,
 a.learn-card:hover,
 a.card:focus-visible,
-a.learn-card:focus-visible,
-a.card:hover *,
-a.learn-card:hover *,
-a.card:focus-visible *,
-a.learn-card:focus-visible * {
+a.learn-card:focus-visible {
   text-decoration: none;
 }
 a.card:hover,
@@ -825,15 +822,32 @@ a.learn-card:hover,
 a.card:focus-visible,
 a.learn-card:focus-visible {
   border-color: var(--stop);
+  box-shadow: 0 6px 18px var(--shadow);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+a.card:focus-visible,
+a.learn-card:focus-visible {
+  outline: 2px solid var(--stop);
+  outline-offset: 3px;
 }
 a.card:hover h2,
 a.learn-card:hover h2,
 a.card:focus-visible h2,
-a.learn-card:focus-visible h2 { color: var(--stop); }
-.card h2,
-.learn-card h2 { font-size: 20px; margin: 0 0 10px; max-width: none; }
-.card p,
-.learn-card p { font-size: 15px; margin: 0; color: var(--ink-2); }
+a.learn-card:focus-visible h2 {
+  color: var(--stop);
+  text-decoration: none;
+}
+a.card:hover :is(h2, h3, p, span, .learn-meta, .tag-row, .tag),
+a.learn-card:hover :is(h2, h3, p, span, .learn-meta, .tag-row, .tag),
+a.card:focus-visible :is(h2, h3, p, span, .learn-meta, .tag-row, .tag),
+a.learn-card:focus-visible :is(h2, h3, p, span, .learn-meta, .tag-row, .tag) {
+  text-decoration: none;
+}
+a.card h2,
+a.learn-card h2 { font-size: 20px; margin: 0 0 10px; max-width: none; }
+a.card p,
+a.learn-card p { font-size: 15px; margin: 0; color: var(--ink-2); }
 
 /* tools */
 .tool-panel {
@@ -1160,8 +1174,7 @@ dialog.access input[type="email"] {
   color: var(--ink-2);
   background: var(--paper);
 }
-.card .learn-meta { margin-bottom: 8px; }
-.card h2 { font-size: 20px; }
+a.card .learn-meta { margin-bottom: 8px; }
 .guide-table-wrap { overflow-x: auto; max-width: 100%; margin: 0 0 18px; }
 .guide-table {
   width: 100%;

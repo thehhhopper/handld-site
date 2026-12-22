@@ -20,11 +20,17 @@ test("interactive controls use minimum tap height", () => {
   assert.ok(css.includes("min-height: var(--tap-min)"), "tap min-height utility");
 });
 
-test("learn and tool cards never underline on hover or focus", () => {
-  assert.match(css, /a\.learn-card:hover/);
-  assert.match(css, /a\.learn-card:focus-visible/);
-  assert.match(css, /a\.card:hover/);
-  assert.match(css, /a\.card:focus-visible/);
-  const hoverBlock = css.slice(css.indexOf("a.card,\na.learn-card,"));
-  assert.match(hoverBlock, /text-decoration:\s*none/);
+test("card links suppress global anchor underline on hover and focus", () => {
+  assert.match(css, /a\.card:hover[\s\S]*?text-decoration:\s*none/);
+  assert.match(css, /a\.card:focus-visible[\s\S]*?text-decoration:\s*none/);
+  assert.match(css, /a\.learn-card:hover[\s\S]*?text-decoration:\s*none/);
+  assert.match(css, /a\.learn-card:focus-visible[\s\S]*?text-decoration:\s*none/);
+  assert.match(
+    css,
+    /a\.card:hover\s*:is\(h2,\s*h3,\s*p,\s*span,\s*\.learn-meta,\s*\.tag-row,\s*\.tag\)[\s\S]*?text-decoration:\s*none/,
+  );
+  assert.match(
+    css,
+    /a\.learn-card:hover\s*:is\(h2,\s*h3,\s*p,\s*span,\s*\.learn-meta,\s*\.tag-row,\s*\.tag\)[\s\S]*?text-decoration:\s*none/,
+  );
 });
