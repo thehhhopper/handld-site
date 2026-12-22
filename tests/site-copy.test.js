@@ -133,12 +133,7 @@ test("homepage stays short and trader-first", () => {
   assert.ok(words.length <= 1050, `homepage main has ${words.length} words`);
   assert.match(
     html,
-    /<h1>You can find the trade\. The next click is what costs you\.<\/h1>/,
-  );
-  assert.equal(
-    html.includes("You find the trades. The rest is handled."),
-    false,
-    "old swapped hero tagline must not appear on homepage",
+    /<h1>You find the trades\. The rest is handled\.<\/h1>/,
   );
   assert.match(html, /id="fixes"/);
   assert.match(html, /id="plans"/);
