@@ -88,6 +88,23 @@ test("robots.txt allows search and AI bots and points at the sitemap", () => {
   assert.match(robots, /Sitemap: https:\/\/handld.xyz\/sitemap.xml/);
 });
 
+test("homepage UX and copy pins from security review", () => {
+  const html = readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.equal(/\barmed\b/i.test(html), false, "homepage must not show ARMED status");
+  assert.equal(html.includes("london-open"), false);
+  assert.equal(html.includes("perps-base"), false);
+  assert.equal(html.includes("challenge-buffer"), false);
+  assert.equal(html.includes("On Hyperliquid the desk signs"), false);
+  assert.equal(html.toLowerCase().includes("prop line is gone"), false);
+  assert.match(html, /class="compare-table"/);
+  assert.match(html, /ruleset-badge/);
+  assert.match(html, /Main Desk/);
+  assert.match(html, /Swing Accounts/);
+  assert.equal(html.includes("Prop Challenges"), false);
+  assert.equal(html.includes("Crypto Perps"), false);
+  assert.equal(/\bprop\b/i.test(html), false, "homepage must not frame around prop");
+});
+
 test("homepage JSON-LD FAQ answers match visible FAQ copy", () => {
   const html = readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.match(html, /"@type": "FAQPage"/);
@@ -97,7 +114,7 @@ test("homepage JSON-LD FAQ answers match visible FAQ copy", () => {
     "You type a short call: direction, symbol, and invalidation.",
     "The lockout lives on the server with your ruleset.",
     "Desk gets you started on one exchange with proven base rulesets.",
-    "On Hyperliquid the desk signs with a trade-only agent wallet.",
+    "Handld never holds your capital.",
     "One word, every time.",
   ];
   for (const snippet of visible) {

@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="You already find the trades. Handld is a fast execution desk that enforces your risk rules before every order hits the exchange, so a loss, a fat entry, or a moved stop cannot blow the day.">
 <meta property="og:title" content="Execution desk that holds your risk rules | handld">
-<meta property="og:description" content="Stop revenge clicks, oversized entries, and blown prop challenges. Handld checks your rules before every order hits the exchange.">
+<meta property="og:description" content="Stop revenge clicks, oversized entries, and blown daily limits. Handld checks your rules before every order hits the exchange.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handld.xyz/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Execution desk that holds your risk rules | handld">
-<meta name="twitter:description" content="Stop revenge clicks, oversized entries, and blown prop challenges. Handld checks your rules before every order hits the exchange.">
+<meta name="twitter:description" content="Stop revenge clicks, oversized entries, and blown daily limits. Handld checks your rules before every order hits the exchange.">
 <link rel="canonical" href="https://handld.xyz/">
 <title>Execution desk that holds your risk rules | handld</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -78,7 +78,7 @@
           "name": "Does handld hold my funds?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on your instruction. It cannot withdraw. Your capital stays in an account you control."
+            "text": "You connect with trade-only API keys or trade-only signing with withdrawals disabled. Handld never holds your capital. Your money stays in accounts you control."
           }
         },
         {
@@ -123,7 +123,7 @@
         <div class="ref eyebrow">Execution<br>desk</div>
         <div>
           <h1>You can find the trade. The next click is what costs you.</h1>
-          <p class="subhead">After a loss, traders add size, move the stop, or keep firing until a prop line is gone.</p>
+          <p class="subhead">After a loss, traders add size, move the stop, or keep firing until the daily limit is blown.</p>
           <p class="lede">Handld is a fast execution desk. It enforces your risk rules before every order hits the exchange. You type the call. The reply is Handled. You never see a leverage slider, a size box, or a cancel-stop button.</p>
 
           <div class="desk-terminal" aria-label="Desk terminal preview">
@@ -164,7 +164,7 @@
         <div class="ref eyebrow">Problems</div>
         <div>
           <h2 id="fixes-heading">Common trading mistakes and how Handld stops them.</h2>
-          <p class="dim">These usually happen after a loss, on a prop account, or when too many logins are open.</p>
+          <p class="dim">These usually happen after a loss, when size creeps up, or when too many exchange logins are open.</p>
           <div class="pain-grid">
             <article class="pain-card">
               <p class="pain-kicker">Revenge clicks</p>
@@ -172,13 +172,13 @@
               <p>Hard cooldown and a daily loss stop. Mid-session you cannot skip them. Restarting the terminal does nothing.</p>
             </article>
             <article class="pain-card">
-              <p class="pain-kicker">Blown prop challenge</p>
-              <h3>One fat entry or a trailing giveback ends the challenge.</h3>
-              <p>Drawdown and risk-per-trade run on every call, with a buffer inside the firm line.</p>
+              <p class="pain-kicker">Blown daily limit</p>
+              <h3>One fat entry or a trailing giveback ends the day.</h3>
+              <p>Drawdown and risk-per-trade run on every call, inside the lines you set.</p>
             </article>
             <article class="pain-card">
-              <p class="pain-kicker">Too many books</p>
-              <h3>Personal perps on one login. A challenge on another. Rules in your head.</h3>
+              <p class="pain-kicker">Too many accounts</p>
+              <h3>Binance on one login. OKX on another. Rules in your head.</h3>
               <p>One desk. Group the accounts. Attach a ruleset per exchange or per group.</p>
             </article>
             <article class="pain-card">
@@ -198,6 +198,7 @@
         <div class="ref eyebrow">Product</div>
         <div>
           <h2 id="product-heading">How order entry, account groups, and custom rulesets work.</h2>
+          <p class="dim">Group exchange accounts and attach one ruleset badge per group. One call can hit one account, a group, or every group.</p>
 
           <div class="viz-stack">
             <article class="viz-card" aria-label="Handld terminal visualization">
@@ -227,27 +228,33 @@
 
             <article class="viz-card" aria-label="Account grouping visualization">
               <div class="viz-head">
-                <h3>Account groups</h3>
+                <h3>Account groups and rulesets</h3>
               </div>
               <div class="viz-body">
                 <div class="group-board">
                   <div class="group-block">
                     <div class="group-top">
-                      <span class="group-name">Crypto Perps</span>
-                      <span class="status">armed</span>
+                      <span class="group-name">Group 1 · Main Desk</span>
+                      <span class="ruleset-badge">Daytrade</span>
                     </div>
-                    <div class="conn-row"><span>Hyperliquid</span><strong>perps-base</strong></div>
-                    <div class="conn-row"><span>Bybit</span><strong>perps-base</strong></div>
+                    <ul class="group-accounts" aria-label="Accounts in Main Desk">
+                      <li>Binance</li>
+                      <li>Bybit</li>
+                      <li>Hyperliquid</li>
+                    </ul>
                   </div>
                   <div class="group-block">
                     <div class="group-top">
-                      <span class="group-name">Prop Challenges</span>
-                      <span class="status">armed</span>
+                      <span class="group-name">Group 2 · Swing Accounts</span>
+                      <span class="ruleset-badge">Swing</span>
                     </div>
-                    <div class="conn-row"><span>MT5 Prop</span><strong>challenge-buffer</strong></div>
+                    <ul class="group-accounts" aria-label="Accounts in Swing Accounts">
+                      <li>OKX</li>
+                      <li>MetaTrader 5</li>
+                    </ul>
                   </div>
                 </div>
-                <p class="viz-note">Each group keeps its own ruleset. A challenge stop does not rewrite the personal book.</p>
+                <p class="viz-note">Each group runs its own ruleset. A daily stop on one group never touches your other accounts.</p>
               </div>
             </article>
 
@@ -257,12 +264,12 @@
               </div>
               <div class="viz-body">
                 <div class="ruleset-form">
-                  <div class="field-row"><span>Ruleset name</span><strong>london-open</strong></div>
+                  <div class="field-row"><span>Ruleset name</span><strong>Daytrade</strong></div>
                   <div class="field-row"><span>Risk per trade</span><strong>0.50%</strong></div>
                   <div class="field-row"><span>Daily loss stop</span><strong>2.00%</strong></div>
                   <div class="field-row"><span>Cooldown after 2 losses</span><strong>30 min</strong></div>
                   <div class="field-row"><span>Session hours</span><strong>08:00 to 12:00</strong></div>
-                  <div class="field-row"><span>Attached group</span><strong>Crypto Perps</strong></div>
+                  <div class="field-row"><span>Attached group</span><strong>Main Desk</strong></div>
                 </div>
                 <div class="chip-row" aria-label="Allowed symbols">
                   <span class="chip">BTC</span>
@@ -323,7 +330,7 @@
             </details>
             <details>
               <summary>Does handld hold my funds?</summary>
-              <p>On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on your instruction. It cannot withdraw. Your capital stays in an account you control.</p>
+              <p>You connect with trade-only API keys or trade-only signing with withdrawals disabled. Handld never holds your capital. Your money stays in accounts you control.</p>
             </details>
             <details>
               <summary>What does Handled mean?</summary>
@@ -352,40 +359,86 @@
             <p class="yearly-note" id="yearly-note" hidden></p>
           </div>
 
-          <div class="plans">
-            <article class="plan" data-tier="desk">
-              <h3 data-tier-name="desk">Desk</h3>
-              <p class="limit" data-tier-limit="desk">1 connection</p>
-              <p class="price" data-price="desk">€39 per month</p>
-              <p class="save" data-save="desk" hidden></p>
-              <ul>
-                <li>1 connection, <span data-tier-rulesets="desk">5</span> named rulesets, <span data-tier-groups="desk">5</span> groups.</li>
-                <li>Proven base rulesets on every order: size, stop, lockouts, and invalidation.</li>
-                <li>Tightening is instant. Loosening waits seven days.</li>
-                <li>Trade-only agent. We never take custody of your funds.</li>
-              </ul>
-              <div class="cta-row">
-                <button type="button" class="btn" data-open-access data-tier="desk" data-tier-cta="desk">Request Desk access</button>
-              </div>
-            </article>
-
-            <article class="plan" data-tier="floor">
-              <h3 data-tier-name="floor">Floor</h3>
-              <p class="limit" data-tier-limit="floor">Up to 5 connections</p>
-              <p class="price" data-price="floor">€49 per month</p>
-              <p class="save" data-save="floor" hidden></p>
-              <ul>
-                <li>Up to 5 connections, <span data-tier-rulesets="floor">10</span> named rulesets, <span data-tier-groups="floor">5</span> groups.</li>
-                <li>Custom ruleset builder: your sizing, daily loss, drawdown stops, session lockouts, max concurrent symbols, and cooldown timers.</li>
-                <li>Group trading: one account, selected groups, or all at once. Each account still applies its own rules.</li>
-                <li>Webhooks, coming soon. Charting and automation send entry signals. The desk picks the account and applies your rules.</li>
-                <li data-everything-in>Everything in Desk.</li>
-              </ul>
-              <p class="exchange-link"><a href="#exchanges">See all 10 exchanges at launch</a></p>
-              <div class="cta-row">
-                <button type="button" class="btn" data-open-access data-tier="floor" data-tier-cta="floor">Request Floor access</button>
-              </div>
-            </article>
+          <div class="pricing-compare" role="region" aria-label="Desk and Floor plan comparison">
+            <table class="compare-table">
+              <caption class="visually-hidden">Compare Desk and Floor plans</caption>
+              <thead>
+                <tr>
+                  <th scope="col" class="compare-feature-col">Feature</th>
+                  <th scope="col" class="compare-tier-col pricing-tier" data-tier="desk">
+                    <span class="tier-title" data-tier-name="desk">Desk</span>
+                    <span class="tier-limit" data-tier-limit="desk">1 connection</span>
+                    <p class="price" data-price="desk">€39 per month</p>
+                    <p class="save" data-save="desk" hidden></p>
+                  </th>
+                  <th scope="col" class="compare-tier-col pricing-tier" data-tier="floor">
+                    <span class="tier-title" data-tier-name="floor">Floor</span>
+                    <span class="tier-limit" data-tier-limit="floor">Up to 5 connections</span>
+                    <p class="price" data-price="floor">€49 per month</p>
+                    <p class="save" data-save="floor" hidden></p>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Exchange connections</th>
+                  <td>1</td>
+                  <td>Up to 5</td>
+                </tr>
+                <tr>
+                  <th scope="row">Named rulesets</th>
+                  <td><span data-tier-rulesets="desk">5</span></td>
+                  <td><span data-tier-rulesets="floor">10</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Correlation groups</th>
+                  <td><span data-tier-groups="desk">5</span></td>
+                  <td><span data-tier-groups="floor">5</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Battle-tested base rulesets</th>
+                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Custom ruleset builder</th>
+                  <td><span class="mark-no" aria-label="Not included">No</span></td>
+                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Cross-exchange group trading</th>
+                  <td><span class="mark-no" aria-label="Not included">No</span></td>
+                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Webhooks for outside signals</th>
+                  <td><span class="mark-no" aria-label="Not included">No</span></td>
+                  <td><span class="mark-coming">Coming soon</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Tighten rules instantly; loosen waits 7 days</th>
+                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Trade-only keys; we never take custody</th>
+                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td class="compare-foot-label"></td>
+                  <td>
+                    <button type="button" class="btn btn-block" data-open-access data-tier="desk" data-tier-cta="desk">Request Desk access</button>
+                  </td>
+                  <td>
+                    <button type="button" class="btn btn-block" data-open-access data-tier="floor" data-tier-cta="floor">Request Floor access</button>
+                    <p class="exchange-link compare-exchange-link"><a href="#exchanges">See all 10 exchanges at launch</a></p>
+                  </td>
+                </tr>
+              </tfoot>
+            </table>
           </div>
 
           <p class="dim under-cards">Exchange availability depends on where you live, where you trade from, and each exchange's own rules. Exchange fees apply.</p>

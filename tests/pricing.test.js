@@ -36,7 +36,11 @@ test("monthly and annual prices use the full EUR charge for each period", () => 
     assert.equal(label("monthly"), `€${monthly} per month`);
     assert.equal(label("yearly"), `€${yearly} per year`);
     assert.equal(yearlySavingsPercent(tier.monthly, tier.yearly), saving);
-    assert.ok(html.includes(`data-price="${plan}">${label("monthly")}</p>`));
+    assert.ok(
+      html.includes(`data-price="${plan}">${label("monthly")}</p>`),
+      `missing monthly price for ${plan}`,
+    );
+    assert.match(html, /compare-table/);
   }
   assert.match(html, /prices exclude VAT/i);
   assert.equal(PRICING.paidCheckout, false);

@@ -124,7 +124,7 @@ function applyTierNames(doc) {
   Object.keys(PRICING.tiers).forEach(function (key) {
     var tier = PRICING.tiers[key];
     var count = tier.connections;
-    doc.querySelectorAll('.plan[data-tier="' + key + '"]').forEach(function (el) {
+    doc.querySelectorAll('.pricing-tier[data-tier="' + key + '"], .plan[data-tier="' + key + '"]').forEach(function (el) {
       el.setAttribute("data-connections", String(count));
     });
     doc.querySelectorAll('[data-tier-limit="' + key + '"]').forEach(function (el) {
