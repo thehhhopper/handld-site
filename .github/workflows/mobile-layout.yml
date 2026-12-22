@@ -1,0 +1,41 @@
+name: mobile layout
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  css-and-unit:
+    name: CSS rules and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned markdown
+        run: python -m pip install -r requirements.txt
+      - name: Legal build check
+        run: python scripts/build-legal.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Unit tests
+        run: node --test tests/*.test.js
+
+  playwright-audit:
+    name: Mobile viewport overflow audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: npm install --no-save playwright@1.49.1
+      - name: Install Chromium
+        run: npx playwright install chromium
+      - name: Mobile layout audit
+        run: node scripts/mobile-layout-audit.mjs
