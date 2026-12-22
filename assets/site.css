@@ -775,7 +775,7 @@ footer .fine { margin-top: 24px; font-size: 13px; color: var(--ink-3); max-width
   gap: 16px;
   margin-top: 24px;
 }
-.card {
+a.card {
   border: 1px solid var(--rule);
   border-radius: var(--desk-radius-card);
   padding: 20px;
@@ -783,11 +783,30 @@ footer .fine { margin-top: 24px; font-size: 13px; color: var(--ink-3); max-width
   text-decoration: none;
   color: inherit;
   display: block;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
 }
-.card:hover { border-color: var(--ink-3); }
-.card:hover h2 { color: var(--stop); }
-.card h2 { font-size: 20px; margin: 0 0 10px; max-width: none; }
-.card p { font-size: 15px; margin: 0; color: var(--ink-2); }
+a.card:hover,
+a.card:focus-visible {
+  border-color: var(--stop);
+  box-shadow: 0 6px 18px var(--shadow);
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+a.card:focus-visible {
+  outline: 2px solid var(--stop);
+  outline-offset: 3px;
+}
+a.card:hover h2,
+a.card:focus-visible h2 {
+  color: var(--stop);
+  text-decoration: none;
+}
+a.card:hover :is(h2, h3, p, span, .learn-meta, .tag-row, .tag),
+a.card:focus-visible :is(h2, h3, p, span, .learn-meta, .tag-row, .tag) {
+  text-decoration: none;
+}
+a.card h2 { font-size: 20px; margin: 0 0 10px; max-width: none; }
+a.card p { font-size: 15px; margin: 0; color: var(--ink-2); }
 
 /* tools */
 .tool-panel {
@@ -1060,8 +1079,7 @@ dialog.access input[type="email"] {
   color: var(--ink-2);
   background: var(--paper);
 }
-.card .learn-meta { margin-bottom: 8px; }
-.card h2 { font-size: 20px; }
+a.card .learn-meta { margin-bottom: 8px; }
 .guide-table-wrap { overflow-x: auto; max-width: 100%; margin: 0 0 18px; }
 .guide-table {
   width: 100%;
