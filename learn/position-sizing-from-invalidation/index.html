@@ -3,24 +3,193 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Position sizing from invalidation">
+<meta name="description" content="Risk management and statistical edge: fixed fractional risk, R-multiples, why you keep size after losses, and drawdown math with worked examples.">
+<meta property="og:title" content="Position sizing from invalidation | handld Learn">
+<meta property="og:description" content="Size from stop distance and a fixed risk percent. Keep the percent after a losing streak.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://handld.xyz/learn/position-sizing-from-invalidation/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Position sizing from invalidation | handld Learn">
+<meta name="twitter:description" content="Size from stop distance and a fixed risk percent. Keep the percent after a losing streak.">
 <link rel="canonical" href="https://handld.xyz/learn/position-sizing-from-invalidation/">
-<title>Position sizing from invalidation | handld</title>
+<title>Position sizing from invalidation | handld Learn</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Position sizing from invalidation",
+      "description": "Risk management and statistical edge: fixed fractional risk, R-multiples, why you keep size after losses, and drawdown math with worked examples.",
+      "url": "https://handld.xyz/learn/position-sizing-from-invalidation/",
+      "author": { "@type": "Organization", "name": "handld" },
+      "publisher": { "@type": "Organization", "name": "handld", "url": "https://handld.xyz/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://handld.xyz/" },
+        { "@type": "ListItem", "position": 2, "name": "Learn", "item": "https://handld.xyz/learn/" },
+        { "@type": "ListItem", "position": 3, "name": "Position sizing from invalidation", "item": "https://handld.xyz/learn/position-sizing-from-invalidation/" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-bar">
     <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
     <nav id="site-nav" class="site-nav" aria-label="Site">
-      <a href="/">Desk</a><a href="/tools/">Tools</a><a href="/learn/" aria-current="page">Learn</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a>
+      <a href="/">Desk</a>
+      <a href="/tools/">Tools</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
       <button type="button" class="btn-nav" data-open-access>Request access</button>
     </nav>
   </div>
 </header>
-<button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button><main><div class="page-hero wrap"><h1>Position sizing from invalidation</h1></div><div class="page-body wrap"><p>Pick invalidation before size. Stop distance as percent of entry sets how much notional equates to your risk percent.</p><p>Futures/Perps add leverage caps; Spot uses the same math without borrowing.</p><p><a class="btn" href="/tools/position-sizing/">Try the position sizing tool</a></p></div></main><dialog class="access" id="access" aria-labelledby="access-title"><form class="inner" id="access-form" novalidate><input type="email" id="access-email" required style="position:absolute;opacity:0;height:0;width:0"><input type="checkbox" id="access-consent" required checked style="position:absolute;opacity:0"><button type="button" id="access-send" style="display:none"></button><span id="access-err" class="err"></span><p id="access-done-note" hidden></p></form></dialog>
-<script src="/pricing.js"></script><script src="/assets/site.js"></script></body></html>
+<button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/learn/">Learn</a></p>
+      <h1>Position sizing from invalidation</h1>
+      <p class="learn-meta"><span>8 min read</span><span>Educational note. Not advice.</span></p>
+      <div class="tag-row"><span class="tag">Risk management</span><span class="tag">Position sizing</span><span class="tag">R-multiples</span></div>
+      <p class="dim" style="margin-top:16px">Invalidation comes first. Size is the output. Edge shows up over a sample, not on the next ticket.</p>
+    </div>
+  </div>
+  <article class="wrap page-body">
+    <p>Position size is a risk decision. It is the number of units that turns your chosen invalidation into a known loss if the idea is wrong. Traders who pick size first, then hunt for a stop that "fits," are doing the job backward. The stop distance is the input. Size is the output. Edge, if you have one, shows up over a sample. It does not show up as a reason to double the next ticket.</p>
+    <p>This guide covers fixed fractional risk, R-multiples, why cutting size after a loss usually makes the recovery harder, and the variance math that tells you how ugly a normal losing streak can look even when the process is sound.</p>
+
+    <h2>Fixed fractional risk</h2>
+    <p>Fixed fractional risk means each trade risks the same percent of current equity. On a $20,000 book at 0.5% risk, 1R is $100. After a loss that takes equity to $19,900, the next 1R is $99.50. After a winner that takes equity to $20,200, the next 1R is $101. Size breathes with the account. It does not jump because you feel due.</p>
+    <p>The formula is plain. Risk dollars = equity × risk percent. Stop distance = abs(entry - invalidation). Units = risk dollars / stop distance. Notional = units × entry. If a leverage cap binds, you take the smaller of the risk-based size and the cap. You never take the larger.</p>
+
+    <h2>Worked example: BTC long</h2>
+    <p>Equity $10,000. Risk 1%, so $100. Entry 76,545. Invalidation 74,455. Stop distance is 2,090, about 2.73% of entry. Units = 100 / 2,090 ≈ 0.0478 BTC. Notional ≈ $3,663. If the ruleset caps leverage at 5x on $10,000 equity, max notional is $50,000, so the risk math binds, not the cap. If you had used a 0.4% stop on the same $100 risk, notional would jump to $25,000. Tight stops with fixed dollar risk create large notionals. That is why invalidation has to be honest. A fake tight stop is just hidden leverage.</p>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Equity</th><th>Risk %</th><th>1R</th><th>Stop distance</th><th>Notional at that stop</th></tr></thead>
+        <tbody>
+          <tr><td>$10,000</td><td>1.0%</td><td>$100</td><td>2.73%</td><td>about $3,663</td></tr>
+          <tr><td>$10,000</td><td>0.5%</td><td>$50</td><td>2.73%</td><td>about $1,832</td></tr>
+          <tr><td>$10,000</td><td>1.0%</td><td>$100</td><td>0.80%</td><td>$12,500</td></tr>
+          <tr><td>$50,000</td><td>0.4%</td><td>$200</td><td>1.50%</td><td>about $13,333</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Spot uses the same math without a leverage slider. Futures and perps add the cap. Either way, the invalidation comes first.</p>
+
+    <h2>R-multiples and expectancy</h2>
+    <p>Once 1R is defined, every result can be scored in R. A winner that pays $180 on $100 risk is +1.8R. A loser that slipped to $130 is -1.3R. Expectancy per trade is (win rate × average win in R) - (loss rate × average loss in R). Track that over 50 to 100 trades. A single session tells you almost nothing about edge. It tells you a lot about whether you followed the size rule.</p>
+    <p>A 40% win rate can still be a good book if winners average 2.2R and losers stay near 1.0R: 0.40 * 2.2 - 0.60 * 1.0 = 0.28R. The same 40% win rate with losers averaging 1.7R prints 0.40 * 2.2 - 0.60 * 1.7 = -0.14R. Size did not create the edge. Keeping losers at 1R protected it.</p>
+
+    <h2>Do not cut size after losses</h2>
+    <p>After a red streak the urge is to trade smaller "until confidence returns," or larger "to get back to even." Both break the sample. Cutting size after losses means the next winners, if the edge is real, pay less than the losers just cost. Raising size after losses is revenge with extra steps. The structured response is a pause or a daily loss stop, then a return at the same fractional risk. Equity is already smaller, so dollar risk is already smaller. That is the adjustment. You do not need a second, emotional haircut on top.</p>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>After three 1R losses</th><th>What size does</th><th>What happens next</th></tr></thead>
+        <tbody>
+          <tr><td>Keep fixed fractional risk</td><td>1R shrinks with equity</td><td>The process stays measurable. Recovery uses the same R math.</td></tr>
+          <tr><td>Cut risk percent in half</td><td>Winners pay half</td><td>You need more winners to repair the same R hole.</td></tr>
+          <tr><td>Double size to recover</td><td>1R becomes 2R</td><td>One more loss can finish the day or the challenge.</td></tr>
+          <tr><td>Pause, then resume same percent</td><td>Size follows equity</td><td>The streak is over. The ruleset is unchanged.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Variance and drawdown math</h2>
+    <p>Even a fair coin produces ugly runs. At a 50% win rate, a sample of 100 trades often contains a losing streak of about 7. At 1% risk that streak is about 7% before winners, and more after slippage. Lose 10% and you need about 11.1% on what remains to get back. Lose 20% and you need 25%. Lose 50% and you need 100%. That last line is why max leverage and full-size entries end accounts. The recovery math is not linear.</p>
+    <p>Daily loss stops sit in front of that curve. If 1R is 1% and the daily line is 3%, three full losers end the day. You still have 97% of the book. You did not need a speech about discipline. You needed a lockout that does not care how the last candle felt.</p>
+
+    <h2>Checklist for a size rule you can live with</h2>
+    <ul class="checklist">
+      <li>Write invalidation before you think about units.</li>
+      <li>Pick a risk percent you can lose ten times in a row and still trade the next week.</li>
+      <li>Cap leverage separately from risk percent.</li>
+      <li>Score results in R for at least 50 trades before you change the percent.</li>
+      <li>After a streak, pause or hit the daily stop. Keep the same fractional risk when you return.</li>
+      <li>Treat correlated tickets as one R, not two.</li>
+    </ul>
+
+    <h2>How Handld applies the math</h2>
+    <p>You type the idea. The desk sizes from invalidation and from the active ruleset. There is no field for "use the whole account." Desk starts with battle-tested base rulesets. Floor lets you set your own risk per trade and attach that ruleset to a group. Try the <a href="/tools/position-sizing/">position sizing tool</a>, then read <a href="/learn/why-traders-blow-accounts/">why traders blow accounts</a> and <a href="/learn/daily-loss-limits-and-lockouts/">daily loss limits</a>.</p>
+    <p>Related: <a href="/learn/netting-vs-hedging-across-exchanges/">multi-exchange grouping</a>, <a href="/">Handld Desk</a>, <a href="/#floor-rules">Floor</a>.</p>
+
+    <div class="article-nav">
+      <a href="/learn/">All Learn guides</a>
+      <a href="/">Handld Desk</a>
+      <a href="/#floor-rules">Floor custom rulesets</a>
+      <a href="/#pricing">Desk and Floor plans</a>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">handld<span class="stop">.</span></div>
+    <div>
+      <div class="cols">
+        <a href="https://handld.xyz">handld.xyz</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#pricing">Pricing</a>
+        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/risk/">Risk notice</a>
+        <a href="/legal/">Legal</a>
+      </div>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="access" id="access" aria-labelledby="access-title">
+  <form class="inner" method="dialog" id="access-form" novalidate>
+    <div class="top">
+      <h2 id="access-title">Request access.</h2>
+      <button type="button" class="close" data-close-access aria-label="Close">close</button>
+    </div>
+    <div class="form" style="display: grid; gap: 18px;">
+      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
+      <label class="field" for="access-email">
+        <span>email</span>
+        <input type="email" id="access-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
+      </label>
+      <label class="consent" for="access-consent">
+        <input type="checkbox" id="access-consent" name="consent" required>
+        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
+        <span class="err" id="access-err" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="done" aria-live="polite">
+      <div class="line">Your request is with the desk.</div>
+      <p id="access-done-note">We'll write when there's access.</p>
+      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
+    </div>
+  </form>
+</dialog>
+<script src="/pricing.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -3,57 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Netting and hedging when you trade the same idea on more than one exchange. How correlation groups keep one book at the desk.">
+<meta name="description" content="Multi-exchange trading: netting, hedging, correlation groups, and separate rulesets for prop challenges versus personal crypto perps.">
 <meta property="og:title" content="Netting vs hedging across exchanges | handld Learn">
-<meta property="og:description" content="Two tickets on the same macro idea are one exposure, not two separate bets.">
+<meta property="og:description" content="Two exchange logins can still be one risk book. Group them and attach a ruleset per group.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://handld.xyz/learn/netting-vs-hedging-across-exchanges/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Netting vs hedging across exchanges | handld Learn">
+<meta name="twitter:description" content="Two exchange logins can still be one risk book. Group them and attach a ruleset per group.">
 <link rel="canonical" href="https://handld.xyz/learn/netting-vs-hedging-across-exchanges/">
 <title>Netting vs hedging across exchanges | handld Learn</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Netting vs hedging across exchanges",
+      "description": "Multi-exchange trading: netting, hedging, correlation groups, and separate rulesets for prop challenges versus personal crypto perps.",
+      "url": "https://handld.xyz/learn/netting-vs-hedging-across-exchanges/",
+      "author": { "@type": "Organization", "name": "handld" },
+      "publisher": { "@type": "Organization", "name": "handld", "url": "https://handld.xyz/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://handld.xyz/" },
+        { "@type": "ListItem", "position": 2, "name": "Learn", "item": "https://handld.xyz/learn/" },
+        { "@type": "ListItem", "position": 3, "name": "Netting vs hedging across exchanges", "item": "https://handld.xyz/learn/netting-vs-hedging-across-exchanges/" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-bar">
     <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
     <nav id="site-nav" class="site-nav" aria-label="Site">
-      <a href="/">Desk</a><a href="/tools/">Tools</a><a href="/learn/" aria-current="page">Learn</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a>
+      <a href="/">Desk</a>
+      <a href="/tools/">Tools</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
       <button type="button" class="btn-nav" data-open-access>Request access</button>
     </nav>
   </div>
 </header>
 <button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+
 <main>
-  <div class="page-hero"><div class="wrap"><p class="eyebrow"><a href="/learn/">Learn</a></p><h1>Netting vs hedging across exchanges</h1><p class="dim">Educational note. Not advice.</p></div></div>
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/learn/">Learn</a></p>
+      <h1>Multi-exchange execution and account grouping</h1>
+      <p class="learn-meta"><span>7 min read</span><span>Educational note. Not advice.</span></p>
+      <div class="tag-row"><span class="tag">Multi-exchange</span><span class="tag">Account grouping</span><span class="tag">Hedging</span></div>
+      <p class="dim" style="margin-top:16px">Balances sit on each exchange. Risk should be counted on the combined idea.</p>
+    </div>
+  </div>
   <article class="wrap page-body">
-    <p>Balances sit per exchange. Risk does not have to. Two long BTC tickets on different exchanges are still one factor bet.</p>
+    <p>Balances sit on each exchange. Risk does not have to. A long BTC perp on one exchange and a long BTC perp on another are still one factor bet. If BTC dumps, both tickets lose together. Traders who treat each login as a separate book often discover they were running twice the size they wrote in the plan.</p>
+    <p>This guide covers netting, hedging, correlation groups, and how to run separate rulesets per exchange connection or group. A common split is prop challenges on one group and personal crypto perps on another.</p>
+
     <h2>Netting mindset</h2>
-    <p>Netting folds offsetting size into one economic exposure. Correlation groups on the desk cap repeated calls into the same idea.</p>
+    <p>Netting folds offsetting size into one economic exposure. Long 1 BTC on exchange A and short 1 BTC on exchange B is a hedge, not two independent trades. Long 0.5 BTC on A and long 0.5 BTC on B is 1 BTC of long exposure, even though each login looks half size. The plan should be written on the net, then split across connections if you need to.</p>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Tickets</th><th>Looks like</th><th>Economic exposure</th></tr></thead>
+        <tbody>
+          <tr><td>Long 1 BTC on Hyperliquid</td><td>One trade</td><td>1 BTC long</td></tr>
+          <tr><td>Long 1 BTC on Hyperliquid and long 1 BTC on Bybit</td><td>Two trades</td><td>2 BTC long</td></tr>
+          <tr><td>Long 1 BTC and short 1 BTC on two exchanges</td><td>Two trades</td><td>Near flat, minus fees and basis</td></tr>
+          <tr><td>Long BTC and long ETH, same session, same risk-on idea</td><td>Two symbols</td><td>One risk-on book if they move together</td></tr>
+        </tbody>
+      </table>
+    </div>
+
     <h2>Hedging mindset</h2>
-    <p>Hedging can be valid when sized deliberately. Unchecked, a second leg often doubles risk with extra steps.</p>
-    <h2>Across exchanges</h2>
-    <p>On Floor, grouped connections still apply each account ruleset. You cannot rename the chart to sneak a second full risk unit.</p>
+    <p>A hedge can be valid when you size it on purpose and write down why the second leg exists. Unchecked, a second leg often doubles risk with extra steps. "I hedged the loser" sometimes means you added a correlated short that you will cover as soon as the original idea feels better. That is management theater. If the hedge is real, the net R should be smaller, not larger.</p>
+
+    <h2>Worked example: two connections, one idea</h2>
+    <p>Personal book, $20,000 combined. Plan risk 0.5%, so 1R is $100 for the whole idea. You want BTC long. If you put $100 risk on Hyperliquid and $100 risk on Bybit, the idea is 2R, $200. A 3% daily line on each login looks fine in isolation. Combined, one BTC flush can spend $200, 1% of the combined book, from a plan that said 0.5%. The fix is to treat the two tickets as one group. The group gets 1R. Each connection still applies its own ruleset, and the group cap stops the second full-size call.</p>
+    <p>Now split the books. Group "Crypto Perps" holds Hyperliquid and Bybit with a 2% daily loss stop and 0.5% risk. Group "Prop Challenges" holds an MT5 prop login with a 3.5% daily stop inside a 5% firm line and 0.4% risk. A bad morning on the personal book should not loosen the challenge rules, and a challenge lockout should not freeze the personal book unless you chose that. Separate groups, separate rulesets, separate status.</p>
+
+    <h2>Correlation groups on the desk</h2>
+    <p>Handld groups correlated symbols so a second call into a live idea waits. You cannot rename the chart to sneak a second full risk unit. On Floor, grouped connections still apply each account's ruleset. Group trading can send one idea to one account, selected groups, or all at once. Each account still sizes and lockouts on its own rules.</p>
+
+    <h2>Checklist for a multi-exchange book</h2>
+    <ul class="checklist">
+      <li>Write risk on the combined idea, then split size.</li>
+      <li>Put prop challenges in a different group from personal perps.</li>
+      <li>Give each group its own daily loss line and session hours.</li>
+      <li>Count floating PnL per account if the firm counts it that way.</li>
+      <li>Treat BTC and ETH as one group if your playbook trades them as one risk-on idea.</li>
+      <li>Do not add a second exchange to "get more size" after a stop-out.</li>
+    </ul>
+
+    <h2>Session rules still apply per group</h2>
+    <p>Grouping is also how session hours stay honest. Crypto Perps might be locked to 08:00 to 12:00. Prop Challenges might allow a longer window because the firm session is different. If both groups share one clock, you will either miss the challenge window or leak afternoon trades onto the personal book. Keep the clocks on the rulesets. Keep the rulesets on the groups. A webhook or a typed line still has to pass the group that owns the connection.</p>
+    <p>Status matters too. A group that is locked for the day should show as locked. A group that is armed can take a call. You should not have to open three exchange apps to learn that. The desk holds the status next to the ruleset name so the next click has a clear yes or no, and the reply stays Handled either way.</p>
+
+    <h2>Desk and Floor</h2>
+    <p>Desk is one connection and battle-tested base rulesets. Floor supports up to five connections, group trading, and custom rulesets per group. That is the setup for a trader who runs a challenge and a personal book in the same week. Read <a href="/learn/custom-rulesets-on-floor/">custom rulesets on Floor</a> and <a href="/learn/prop-firm-drawdown-protection/">prop firm drawdown protection</a>.</p>
+    <p>Related: <a href="/learn/position-sizing-from-invalidation/">position sizing</a>, <a href="/">Handld Desk</a>, <a href="/#floor-rules">Floor grouping</a>.</p>
+
+    <div class="article-nav">
+      <a href="/learn/">All Learn guides</a>
+      <a href="/">Handld Desk</a>
+      <a href="/#floor-rules">Floor custom rulesets</a>
+      <a href="/#pricing">Desk and Floor plans</a>
+    </div>
   </article>
 </main>
-<footer><div class="wrap"><div class="mark">handld<span class="stop">.</span></div><div><div class="cols"><a href="/tools/">Tools</a><a href="/faq/">FAQ</a><a href="/#pricing">Pricing</a></div><p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p></div></div></footer>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">handld<span class="stop">.</span></div>
+    <div>
+      <div class="cols">
+        <a href="https://handld.xyz">handld.xyz</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#pricing">Pricing</a>
+        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/risk/">Risk notice</a>
+        <a href="/legal/">Legal</a>
+      </div>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+    </div>
+  </div>
+</footer>
 <dialog class="access" id="access" aria-labelledby="access-title">
   <form class="inner" method="dialog" id="access-form" novalidate>
     <div class="top">
       <h2 id="access-title">Request access.</h2>
       <button type="button" class="close" data-close-access aria-label="Close">close</button>
     </div>
-    <input type="email" id="access-email" required hidden>
-    <input type="checkbox" id="access-consent" required hidden>
-    <button type="button" id="access-send" hidden></button>
-    <span id="access-err" class="err" aria-live="polite"></span>
-    <p id="access-done-note" hidden></p>
+    <div class="form" style="display: grid; gap: 18px;">
+      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
+      <label class="field" for="access-email">
+        <span>email</span>
+        <input type="email" id="access-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
+      </label>
+      <label class="consent" for="access-consent">
+        <input type="checkbox" id="access-consent" name="consent" required>
+        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
+        <span class="err" id="access-err" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="done" aria-live="polite">
+      <div class="line">Your request is with the desk.</div>
+      <p id="access-done-note">We'll write when there's access.</p>
+      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
+    </div>
   </form>
 </dialog>
-<script src="/pricing.js"></script><script src="/assets/site.js"></script>
-</body></html>
+<script src="/pricing.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

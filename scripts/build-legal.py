@@ -96,6 +96,14 @@ PAGE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="@@DESCRIPTION@@">
+<meta property="og:title" content="@@TITLE@@">
+<meta property="og:description" content="@@DESCRIPTION@@">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@@CANONICAL@@">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="@@TITLE@@">
+<meta name="twitter:description" content="@@DESCRIPTION@@">
+<link rel="canonical" href="@@CANONICAL@@">
 <title>@@TITLE@@</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/favicon.svg">
@@ -402,6 +410,7 @@ def plain_h1(body: str, fallback: str) -> str:
 
 
 def shell(title: str, description: str, body: str, current: str) -> str:
+    canonical = "https://handld.xyz" + current
     nav = []
     footer = []
     for href, label in FOOTER_LINKS:
@@ -412,6 +421,7 @@ def shell(title: str, description: str, body: str, current: str) -> str:
     html = (
         PAGE.replace("@@TITLE@@", escape(title))
         .replace("@@DESCRIPTION@@", escape(description))
+        .replace("@@CANONICAL@@", escape(canonical, quote=True))
         .replace("@@BANNER@@", escape(DRAFT_BANNER))
         .replace("@@NAV@@", "\n        ".join(nav))
         .replace("@@FOOTER@@", "\n        ".join(footer))

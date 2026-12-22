@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prop firm drawdown guard: trailing versus static drawdown, daily loss buffers, and multi-account challenge protection with worked equity examples.">
+<meta property="og:title" content="Prop firm drawdown protection | handld Learn">
+<meta property="og:description" content="Map firm daily and drawdown lines into the desk with a buffer inside those lines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://handld.xyz/learn/prop-firm-drawdown-protection/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Prop firm drawdown protection | handld Learn">
+<meta name="twitter:description" content="Map firm daily and drawdown lines into the desk with a buffer inside those lines.">
+<link rel="canonical" href="https://handld.xyz/learn/prop-firm-drawdown-protection/">
+<title>Prop firm drawdown protection | handld Learn</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Prop firm drawdown protection",
+      "description": "Prop firm drawdown guard: trailing versus static drawdown, daily loss buffers, and multi-account challenge protection with worked equity examples.",
+      "url": "https://handld.xyz/learn/prop-firm-drawdown-protection/",
+      "author": { "@type": "Organization", "name": "handld" },
+      "publisher": { "@type": "Organization", "name": "handld", "url": "https://handld.xyz/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://handld.xyz/" },
+        { "@type": "ListItem", "position": 2, "name": "Learn", "item": "https://handld.xyz/learn/" },
+        { "@type": "ListItem", "position": 3, "name": "Prop firm drawdown protection", "item": "https://handld.xyz/learn/prop-firm-drawdown-protection/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="/">Desk</a>
+      <a href="/tools/">Tools</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
+      <button type="button" class="btn-nav" data-open-access>Request access</button>
+    </nav>
+  </div>
+</header>
+<button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/learn/">Learn</a></p>
+      <h1>Prop firm drawdown protection</h1>
+      <p class="learn-meta"><span>7 min read</span><span>Educational note. Not advice.</span></p>
+      <div class="tag-row"><span class="tag">Prop firm</span><span class="tag">Drawdown</span><span class="tag">Funded accounts</span></div>
+      <p class="dim" style="margin-top:16px">Challenges usually end on equity rules. The working stop has to sit inside the firm line.</p>
+    </div>
+  </div>
+  <article class="wrap page-body">
+    <p>Funded programs usually end accounts on equity rules, not on a single bad idea. A daily loss line and a max drawdown, static or trailing, often count floating PnL. Touch the line and the account is gone, including the fee you paid to start. The trader who fails is often the one who was green on the week and then spent the afternoon trying to get a red morning back.</p>
+    <p>This guide covers trailing versus static drawdown, daily loss buffers, and how to protect more than one challenge at a time.</p>
+
+    <h2>Static drawdown</h2>
+    <p>Static drawdown is measured from the starting balance. A $100,000 account with 10% static max drawdown fails at $90,000 equity. The line does not rise when you make money. If you run the account to $108,000, you still fail at $90,000. You have more room, $18,000, but the floor is fixed. Static rules reward banking a cushion. They punish giving the cushion back in one session if you sized off the peak without a daily stop.</p>
+
+    <h2>Trailing drawdown</h2>
+    <p>Trailing drawdown follows the high-water mark. A $100,000 account with 6% trailing drawdown starts with a floor at $94,000. If equity prints $104,000, the floor trails to $97,760 if the trail is 6% of the peak, or to $98,000 if the trail is a fixed $6,000. Read the firm's rule. The two versions are not the same. Once the trail has moved up, a normal pullback can fail the account even though you are still above the starting balance.</p>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Rule</th><th>Start</th><th>After equity high $106,000</th><th>Fail line</th></tr></thead>
+        <tbody>
+          <tr><td>10% static</td><td>$100,000</td><td>Floor stays $90,000</td><td>$90,000</td></tr>
+          <tr><td>6% trailing of peak</td><td>$100,000, floor $94,000</td><td>Floor $99,640</td><td>$99,640</td></tr>
+          <tr><td>$6,000 trailing</td><td>$100,000, floor $94,000</td><td>Floor $100,000</td><td>$100,000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Trailing rules are why a "small" afternoon giveback after a strong morning can end a challenge. The daily stop has to sit inside both the daily firm line and the remaining trail.</p>
+
+    <h2>Daily loss buffers</h2>
+    <p>If the firm daily line is 5% of starting balance, set your own stop inside it. A common buffer is 1.0 to 1.5 percentage points. On $100,000, firm line $5,000, desk line $3,500. The buffer pays for slippage, a stop that fills late, and floating PnL that the firm counts before you close. Map the firm's number into the desk. Do not trade the firm's number as if it were your working stop.</p>
+    <p>Worked day: risk 0.4%, $400. Desk daily stop $3,500. Eight full losers hit your line. Firm still has $1,500. You are done for the day. The challenge is alive. Without the buffer, a ninth trade plus a gap can print $5,000 and the account is closed.</p>
+
+    <h2>Multi-account challenge protection</h2>
+    <p>Two challenges are two rulebooks. Challenge A might be static 10% with a 5% day. Challenge B might be trailing 6% with a 4% day. Copying one ruleset onto both is how the tighter account dies. Put each challenge in its own group, or at least on its own connection with its own ruleset. A personal crypto book gets a third ruleset. Floor is built for that split: up to five connections, groups, and custom rulesets you attach per group.</p>
+    <ul class="checklist">
+      <li>Write static or trailing, and the exact trail formula.</li>
+      <li>Write whether floating PnL counts on the daily line and on max drawdown.</li>
+      <li>Set the desk daily stop inside the firm daily line.</li>
+      <li>Set a max drawdown stop inside the firm fail line.</li>
+      <li>Give each challenge its own ruleset.</li>
+      <li>Keep personal exchange risk off the challenge group.</li>
+    </ul>
+
+    <h2>A week on a trailing challenge</h2>
+    <p>$100,000 start, 6% trailing of peak, 5% daily firm line. Monday you finish at $102,000. Trail floor is now $95,880. Tuesday morning you are up to $103,500, then give back $2,000 into the afternoon. Equity $101,500. You are still green versus start, and you are $5,620 above the trail. The danger is the next session. If you size off the $103,500 peak at 1% and take three losers, you spend $3,105. Equity $98,395. Still above the trail, but a second red day can finish it. A 0.4% risk and a 3.5% daily desk stop keep Tuesday's giveback from becoming Wednesday's fail. The trail already moved. Your working stop has to respect the new floor, and the daily line still has to stop the revenge afternoon.</p>
+    <p>If you run two challenges, copy this sheet twice. Different peaks, different floors, different daily buffers. One shared ruleset is how the tighter trail gets ignored.</p>
+
+    <h2>How Handld maps the firm lines</h2>
+    <p>You map daily loss and max drawdown into the desk with a buffer inside those lines. The desk sizes from invalidation, refuses new risk when a line is hit, and answers Handled either way. Desk is the fast start on one connection with battle-tested base rulesets. Floor adds the custom ruleset builder and multi-connection groups, which is the practical setup for more than one challenge. Use the <a href="/tools/drawdown-survival/">drawdown survival tool</a> to count full-risk losers to a line, then read <a href="/learn/daily-loss-limits-and-lockouts/">daily loss limits</a>.</p>
+    <p>Related: <a href="/learn/netting-vs-hedging-across-exchanges/">account grouping</a>, <a href="/learn/custom-rulesets-on-floor/">custom rulesets on Floor</a>, <a href="/#pricing">Desk and Floor</a>.</p>
+
+    <div class="article-nav">
+      <a href="/learn/">All Learn guides</a>
+      <a href="/">Handld Desk</a>
+      <a href="/#floor-rules">Floor custom rulesets</a>
+      <a href="/#pricing">Desk and Floor plans</a>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">handld<span class="stop">.</span></div>
+    <div>
+      <div class="cols">
+        <a href="https://handld.xyz">handld.xyz</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#pricing">Pricing</a>
+        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/risk/">Risk notice</a>
+        <a href="/legal/">Legal</a>
+      </div>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="access" id="access" aria-labelledby="access-title">
+  <form class="inner" method="dialog" id="access-form" novalidate>
+    <div class="top">
+      <h2 id="access-title">Request access.</h2>
+      <button type="button" class="close" data-close-access aria-label="Close">close</button>
+    </div>
+    <div class="form" style="display: grid; gap: 18px;">
+      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
+      <label class="field" for="access-email">
+        <span>email</span>
+        <input type="email" id="access-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
+      </label>
+      <label class="consent" for="access-consent">
+        <input type="checkbox" id="access-consent" name="consent" required>
+        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
+        <span class="err" id="access-err" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="done" aria-live="polite">
+      <div class="line">Your request is with the desk.</div>
+      <p id="access-done-note">We'll write when there's access.</p>
+      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
+    </div>
+  </form>
+</dialog>
+<script src="/pricing.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+# handld full notes
+
+Canonical site: https://handld.xyz/
+Short file: https://handld.xyz/llms.txt
+
+## Product
+
+Handld is a risk desk. The trader finds the trade. The desk handles size, stop placement, lockouts, and the send to the exchange.
+
+Order grammar examples:
+- `btc 76545` infers direction from invalidation versus entry and enters at market.
+- `btc 76545 at 74455` sets an explicit limit.
+- `long btc 1r` states direction, symbol, and 1R risk. Size still comes from invalidation and the ruleset.
+- `ruleset entry` follows the entry mode in the active ruleset: market, limit, or chase limit.
+
+There is no grammar for double size, skip the daily limit, or move a stop closer.
+
+Handled means the desk processed the idea under the ruleset. The reply does not say whether a trade was placed, and it does not report size, fill, or PnL.
+
+## What you do not see
+
+Handld strips live flashing PnL, noisy charts on the ticket, instant impulse override buttons, and emotional clutter such as balance and last-trade result.
+
+On every call the desk enforces drawdown limits, position sizing, max daily losses, cooldowns, symbol and session rules, and exchange execution in under two seconds.
+
+Visible items: whether the desk is connected, and whether a symbol exists.
+
+## Desk vs Floor
+
+Desk is a fast start: one connection, battle-tested base rulesets, five named rulesets, five groups.
+
+Floor is the upgrade for a trader with a written playbook: up to five connections, ten named rulesets, five groups, group trading, and the custom ruleset builder. Custom fields include risk per trade, daily loss stop, drawdown stop, cooldown after consecutive losses, session hours, allowed symbols, max concurrent symbols, and attachment to a specific group such as Crypto Perps or Prop Challenges.
+
+Webhooks for outside entry signals are coming soon to Floor.
+
+Current EUR prices live only on https://handld.xyz/#pricing
+
+## Security
+
+On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on the trader's instruction. It cannot withdraw funds. Handld never takes custody.
+
+## Exchanges
+
+Hyperliquid, MetaTrader 5, Propr, Bybit, Binance, Lighter, OKX, Bitget, Aster, Variational.
+Hyperliquid is live. The rest are planned for launch.
+
+## Learn summaries
+
+### Why traders blow accounts
+https://handld.xyz/learn/why-traders-blow-accounts/
+Willpower fails after a red trade because the live number and the open ticket are still there. Revenge trading, over-sizing, moved stops, and rapid-fire clicks turn a 1R loss into a daily-loss event. Worked example: a $10,000 book at 1% risk.
+
+### Position sizing from invalidation
+https://handld.xyz/learn/position-sizing-from-invalidation/
+Fixed fractional risk, stop distance, R-multiples, expectancy, and why size percent should stay the same after losses. Pause or daily stop first. Equity already shrinks 1R.
+
+### Daily loss limits and lockouts
+https://handld.xyz/learn/daily-loss-limits-and-lockouts/
+Set the daily line from ordinary variance. Put a buffer inside any firm line. Client-side limits fail. Server-side lockouts end the day. Tightening is instant. Loosening waits seven days.
+
+### Prop firm drawdown protection
+https://handld.xyz/learn/prop-firm-drawdown-protection/
+Static drawdown stays on the start balance. Trailing drawdown follows the peak. Daily buffers keep slippage from failing the challenge. Each challenge needs its own ruleset.
+
+### Multi-exchange execution and account grouping
+https://handld.xyz/learn/netting-vs-hedging-across-exchanges/
+Two long BTC tickets on two exchanges are one factor bet. Group Crypto Perps separately from Prop Challenges and attach a ruleset to each group.
+
+### Custom rulesets on Floor
+https://handld.xyz/learn/custom-rulesets-on-floor/
+Encode session hours, symbols, risk, daily loss, cooldown, and group attachment as hard pre-trade checks. Desk uses base rulesets. Floor builds the custom set.
+
+## FAQ
+
+What is handld? A risk desk you talk to in one short line per trade. You give direction, symbol, and invalidation. The desk sizes the position, places the stop, and enforces daily and weekly loss limits from your ruleset. Size, balance, and PnL stay on the desk side. Every accepted or refused order gets the same reply: Handled.
+
+What does Handled mean? One word, every time. The desk took the trade under your rules, or it refused because a rule would break. You do not get a different tone for a win, a loss, or a refusal.
+
+How do Desk and Floor differ? Desk is a fast start with one exchange connection and battle-tested base rulesets. Floor is up to five connections, group trading, and the custom ruleset builder.
+
+What do I see during a session? Whether the desk is connected and whether a symbol exists. Position size, capital in use, balance, and trade PnL are hidden. Taken and refused both return Handled.
+
+Which exchanges? Ten on the launch list. Hyperliquid is live now.
+
+Does handld give investment advice? No. It is an execution and risk constraint tool. The trader chooses direction and invalidation.
+
+## Other pages
+
+- https://handld.xyz/faq/
+- https://handld.xyz/tools/
+- https://handld.xyz/contact/
+- https://handld.xyz/terms/
+- https://handld.xyz/privacy/
+- https://handld.xyz/risk/
+- https://handld.xyz/legal/

@@ -1,0 +1,40 @@
+# handld
+
+> Handld is a risk desk for traders. You type a short trade call. The desk sizes the position, places the stop, and enforces daily loss and drawdown rules before the order reaches the exchange. Taken and refused both return Handled.
+
+Canonical site: https://handld.xyz/
+
+## What it does
+
+- You give direction, symbol, and invalidation.
+- The desk sizes from invalidation and the active ruleset.
+- Stops may sit further from entry than invalidation. They never move closer.
+- Daily and weekly loss lockouts live on the server.
+- Tightening a rule is instant. Loosening waits seven days.
+- Size, balance, and PnL stay on the desk side.
+- The reply is always Handled. It does not name the resolved market or report fill, size, or PnL.
+
+## Plans
+
+- Desk: one exchange connection, battle-tested base rulesets, five named rulesets, five groups.
+- Floor: up to five connections, ten named rulesets, five groups, group trading, and a custom ruleset builder. On Floor you can set your own risk per trade, daily loss limits, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules.
+
+Prices are listed only on the homepage pricing table: https://handld.xyz/#pricing
+
+## Exchanges
+
+Launch list: Hyperliquid, MetaTrader 5, Propr, Bybit, Binance, Lighter, OKX, Bitget, Aster, Variational.
+Hyperliquid is live now. The other nine are planned for launch.
+Spot and futures or perps depend on the exchange and on where you live and trade from.
+
+## Learn guides
+
+- https://handld.xyz/learn/why-traders-blow-accounts/ Execution discipline and why willpower fails mid-session.
+- https://handld.xyz/learn/position-sizing-from-invalidation/ Fixed fractional risk, R-multiples, and drawdown math.
+- https://handld.xyz/learn/daily-loss-limits-and-lockouts/ Daily loss lines, buffers, cooldowns, and server-side lockouts.
+- https://handld.xyz/learn/prop-firm-drawdown-protection/ Trailing vs static drawdown and multi-account challenge protection.
+- https://handld.xyz/learn/netting-vs-hedging-across-exchanges/ Multi-exchange grouping and per-group rulesets.
+- https://handld.xyz/learn/custom-rulesets-on-floor/ How to encode a playbook as hard pre-trade rules on Floor.
+
+Fuller notes: https://handld.xyz/llms-full.txt
+FAQ: https://handld.xyz/faq/
