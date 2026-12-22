@@ -84,7 +84,7 @@ Can I skip a daily loss stop mid-session? The lockout lives on the server with y
 
 How do Desk and Floor differ? Desk gets you started on one exchange with proven base rulesets. Floor lets you build a custom ruleset around how you actually trade: your sizing, drawdown limits, cooldowns, session windows, and per-group rules.
 
-Does handld hold my funds? On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on your instruction. It cannot withdraw. Your capital stays in an account you control.
+Does handld hold my funds? You connect with trade-only API keys or trade-only signing with withdrawals disabled. Handld never holds your capital. Your money stays in accounts you control.
 
 What does Handled mean? One word, every time. The desk took the trade under your rules, or it refused because a rule would break. Taken and refused look the same.
 
