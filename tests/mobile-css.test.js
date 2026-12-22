@@ -19,3 +19,12 @@ test("interactive controls use minimum tap height", () => {
   }
   assert.ok(css.includes("min-height: var(--tap-min)"), "tap min-height utility");
 });
+
+test("learn and tool cards never underline on hover or focus", () => {
+  assert.match(css, /a\.learn-card:hover/);
+  assert.match(css, /a\.learn-card:focus-visible/);
+  assert.match(css, /a\.card:hover/);
+  assert.match(css, /a\.card:focus-visible/);
+  const hoverBlock = css.slice(css.indexOf("a.card,\na.learn-card,"));
+  assert.match(hoverBlock, /text-decoration:\s*none/);
+});

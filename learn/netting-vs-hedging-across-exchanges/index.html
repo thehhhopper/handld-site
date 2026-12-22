@@ -77,7 +77,7 @@
     <p>Balances sit on each exchange. Risk does not have to. A long BTC perp on one exchange and a long BTC perp on another are still one factor bet. If BTC dumps, both tickets lose together. Traders who treat each login as a separate book often discover they were running twice the size they wrote in the plan.</p>
     <p>This guide covers netting, hedging, correlation groups, and how to run separate rulesets per exchange connection or group. A common split is prop challenges on one group and personal crypto perps on another.</p>
 
-    <h2>Netting mindset</h2>
+    <h2>Treating two tickets as one position</h2>
     <p>Netting folds offsetting size into one economic exposure. Long 1 BTC on exchange A and short 1 BTC on exchange B is a hedge, not two independent trades. Long 0.5 BTC on A and long 0.5 BTC on B is 1 BTC of long exposure, even though each login looks half size. The plan should be written on the net, then split across connections if you need to.</p>
     <div class="guide-table-wrap">
       <table class="guide-table">
@@ -91,7 +91,7 @@
       </table>
     </div>
 
-    <h2>Hedging mindset</h2>
+    <h2>When two tickets offset each other</h2>
     <p>A hedge can be valid when you size it on purpose and write down why the second leg exists. Unchecked, a second leg often doubles risk with extra steps. "I hedged the loser" sometimes means you added a correlated short that you will cover as soon as the original idea feels better. That is management theater. If the hedge is real, the net R should be smaller, not larger.</p>
 
     <h2>Worked example: two connections, one idea</h2>
@@ -117,12 +117,12 @@
 
     <h2>Desk and Floor</h2>
     <p>Desk is one connection and battle-tested base rulesets. Floor supports up to five connections, group trading, and custom rulesets per group. That is the setup for a trader who runs a challenge and a personal book in the same week. Read <a href="/learn/custom-rulesets-on-floor/">custom rulesets on Floor</a> and <a href="/learn/prop-firm-drawdown-protection/">prop firm drawdown protection</a>.</p>
-    <p>Related: <a href="/learn/position-sizing-from-invalidation/">position sizing</a>, <a href="/">Handld Desk</a>, <a href="/#floor-rules">Floor grouping</a>.</p>
+    <p>Related: <a href="/learn/position-sizing-from-invalidation/">position sizing</a>, <a href="/">Handld Desk</a>, <a href="/#plans">Floor grouping</a>.</p>
 
     <div class="article-nav">
       <a href="/learn/">All Learn guides</a>
       <a href="/">Handld Desk</a>
-      <a href="/#floor-rules">Floor custom rulesets</a>
+      <a href="/#plans">Floor custom rulesets</a>
       <a href="/#pricing">Desk and Floor plans</a>
     </div>
   </article>

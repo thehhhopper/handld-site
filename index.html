@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Trading risk management and execution discipline for funded accounts and your own exchanges. Handld sizes the trade, holds drawdown and daily loss rules, and answers Handled.">
-<meta property="og:title" content="Trading risk desk and execution rules | handld">
-<meta property="og:description" content="You find the trades. The rest is handled. Size, stops, daily loss, and drawdown rules run before anything reaches the exchange.">
+<meta name="description" content="You already find the trades. Handld is a fast execution desk that enforces your risk rules before every order hits the exchange, so a loss, a fat entry, or a moved stop cannot blow the day.">
+<meta property="og:title" content="Execution desk that holds your risk rules | handld">
+<meta property="og:description" content="Stop revenge clicks, oversized entries, and blown prop challenges. Handld checks your rules before every order hits the exchange.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handld.xyz/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Trading risk desk and execution rules | handld">
-<meta name="twitter:description" content="You find the trades. The rest is handled. Size, stops, daily loss, and drawdown rules run before anything reaches the exchange.">
+<meta name="twitter:title" content="Execution desk that holds your risk rules | handld">
+<meta name="twitter:description" content="Stop revenge clicks, oversized entries, and blown prop challenges. Handld checks your rules before every order hits the exchange.">
 <link rel="canonical" href="https://handld.xyz/">
-<title>Trading risk desk and execution rules | handld</title>
+<title>Execution desk that holds your risk rules | handld</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/favicon.svg">
@@ -36,7 +36,7 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Web",
       "url": "https://handld.xyz/",
-      "description": "A risk desk for traders. You type direction, symbol, and invalidation. The desk sizes the position, places the stop, and enforces daily loss and drawdown rules before the order reaches the exchange.",
+      "description": "A fast execution desk for traders. You type a short call. Handld sizes the trade, places the stop, and enforces daily loss, drawdown, and cooldown rules before the order hits the exchange.",
       "offers": {
         "@type": "AggregateOffer",
         "priceCurrency": "EUR",
@@ -51,18 +51,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What is handld?",
+          "name": "What does handld do on a trade?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A risk desk you talk to in one short line per trade. You give direction, symbol, and invalidation. The desk sizes the position, places the stop, and enforces daily and weekly loss limits from your ruleset. Size, balance, and PnL stay on the desk side. Every accepted or refused order gets the same reply: Handled."
+            "text": "You type a short call: direction, symbol, and invalidation. The desk sizes the position, places the stop, and checks daily loss, drawdown, and cooldown rules before the order hits the exchange. Taken and refused both return Handled."
           }
         },
         {
           "@type": "Question",
-          "name": "What does Handled mean?",
+          "name": "Can I skip a daily loss stop mid-session?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "One word, every time. The desk took the trade under your rules, or it refused because a rule would break. You do not get a different tone for a win, a loss, or a refusal. That keeps you from negotiating with the last result."
+            "text": "The lockout lives on the server with your ruleset. Restarting the terminal does not clear it. You can tighten a rule right away. Loosening waits seven days."
           }
         },
         {
@@ -70,15 +70,23 @@
           "name": "How do Desk and Floor differ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Desk is a fast start with one exchange connection and battle-tested base rulesets. Floor is up to five connections, group trading, and the custom ruleset builder so you can encode your own playbook: sizing, daily loss, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules."
+            "text": "Desk gets you started on one exchange with proven base rulesets. Floor lets you build a custom ruleset around how you actually trade: your sizing, drawdown limits, cooldowns, session windows, and per-group rules."
           }
         },
         {
           "@type": "Question",
-          "name": "What do I see during a session?",
+          "name": "Does handld hold my funds?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Whether the desk is connected and whether a symbol exists. Position size, capital in use, balance, and trade PnL are hidden. Taken and refused both return Handled."
+            "text": "On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on your instruction. It cannot withdraw. Your capital stays in an account you control."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Handled mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "One word, every time. The desk took the trade under your rules, or it refused because a rule would break. Taken and refused look the same, so the last result is harder to argue with."
           }
         }
       ]
@@ -112,11 +120,11 @@
   <div class="hero">
     <div class="wrap">
       <div class="ledger">
-        <div class="ref eyebrow">A risk desk<br>for traders</div>
+        <div class="ref eyebrow">Execution<br>desk</div>
         <div>
-          <h1>You find the trades. The rest is handled.</h1>
-          <p class="subhead">Most blown accounts come from max leverage and full-size entries, and the desk takes both out of your hands.</p>
-          <p class="lede">Direction, symbol, invalidation. The desk sizes the position, places the stop where a sweep cannot reach it, and closes the day when your rules say so. You never see the account balance on your side.</p>
+          <h1>You can find the trade. The next click is what costs you.</h1>
+          <p class="subhead">After a loss, traders add size, move the stop, or keep firing until a prop line is gone.</p>
+          <p class="lede">Handld is a fast execution desk. It enforces your risk rules before every order hits the exchange. You type the call. The reply is Handled.</p>
 
           <div class="desk-terminal" aria-label="Desk terminal preview">
             <div class="bar">
@@ -135,7 +143,7 @@
 
           <div class="cta">
             <button type="button" class="btn" data-open-access>Request access</button>
-            <a class="quiet" href="#nomore">No more ↓</a>
+            <a class="quiet" href="#fixes">See the fixes ↓</a>
           </div>
         </div>
       </div>
@@ -144,20 +152,52 @@
 
   <section class="reel-band" id="exchanges" aria-labelledby="exchanges-heading">
     <div class="intro">
-      <p class="eyebrow" id="exchanges-heading">Exchanges at launch</p>
-      <p>The launch list has 10 exchanges, for spot and futures.</p>
-      <p class="status">Hyperliquid is live now. The other nine are planned for launch.</p>
+      <p class="eyebrow" id="exchanges-heading">Exchanges</p>
+      <p>Hyperliquid is live. Nine more exchanges are on the launch list.</p>
     </div>
     <div class="reel-viewport" id="exchange-reel" aria-label="Exchange list"></div>
+  </section>
+
+  <section id="fixes" aria-labelledby="fixes-heading">
+    <div class="wrap">
+      <div class="ledger">
+        <div class="ref eyebrow">Problems</div>
+        <div>
+          <h2 id="fixes-heading">Common trading mistakes and how Handld stops them.</h2>
+          <p class="dim">These usually happen after a loss, on a prop account, or when too many logins are open.</p>
+          <div class="pain-grid">
+            <article class="pain-card">
+              <p class="pain-kicker">Revenge clicks</p>
+              <h3>You take the stop, then fire again to get it back.</h3>
+              <p>Hard cooldown and a daily loss stop. Mid-session you cannot skip them. Restarting the terminal does nothing.</p>
+            </article>
+            <article class="pain-card">
+              <p class="pain-kicker">Blown prop challenge</p>
+              <h3>One fat entry or a trailing giveback ends the challenge.</h3>
+              <p>Drawdown and risk-per-trade run on every call, with a buffer inside the firm line.</p>
+            </article>
+            <article class="pain-card">
+              <p class="pain-kicker">Too many books</p>
+              <h3>Personal perps on one login. A challenge on another. Rules in your head.</h3>
+              <p>One desk. Group the accounts. Attach a ruleset per exchange or per group.</p>
+            </article>
+            <article class="pain-card">
+              <p class="pain-kicker">Cluttered terminal</p>
+              <h3>Charts, PnL, and a size slider sitting on the ticket.</h3>
+              <p>One short call. Pre-trade check and exchange send in under two seconds. The reply is Handled.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="product" aria-labelledby="product-heading">
     <div class="wrap">
       <div class="ledger">
-        <div class="ref eyebrow">The desk</div>
+        <div class="ref eyebrow">Product</div>
         <div>
-          <h2 id="product-heading">Three screens. One job: keep the rules on.</h2>
-          <p class="dim">The terminal stays quiet. Groups keep prop challenges and personal crypto perps on separate rules. On Floor you build the ruleset around how you actually trade.</p>
+          <h2 id="product-heading">How order entry, account groups, and custom rulesets work.</h2>
 
           <div class="viz-stack">
             <article class="viz-card" aria-label="Handld terminal visualization">
@@ -181,13 +221,13 @@
                     <div class="reply"><strong>Handled.</strong></div>
                   </div>
                 </div>
-                <p class="viz-note">You type a short call. The pre-trade check runs on the desk in milliseconds. Size, stop, lockouts, and the exchange send all finish inside two seconds. The reply stays Handled. It does not name the market, the fill, or the result.</p>
+                <p class="viz-note">Type the call. Size, stop, and lockouts run first. Under two seconds. Handled.</p>
               </div>
             </article>
 
             <article class="viz-card" aria-label="Account grouping visualization">
               <div class="viz-head">
-                <h3>Account groups and per-group rulesets</h3>
+                <h3>Account groups</h3>
               </div>
               <div class="viz-body">
                 <div class="group-board">
@@ -196,24 +236,24 @@
                       <span class="group-name">Crypto Perps</span>
                       <span class="status">armed</span>
                     </div>
-                    <div class="conn-row"><span>Hyperliquid</span><strong>ruleset perps-base</strong></div>
-                    <div class="conn-row"><span>Bybit</span><strong>ruleset perps-base</strong></div>
+                    <div class="conn-row"><span>Hyperliquid</span><strong>perps-base</strong></div>
+                    <div class="conn-row"><span>Bybit</span><strong>perps-base</strong></div>
                   </div>
                   <div class="group-block">
                     <div class="group-top">
                       <span class="group-name">Prop Challenges</span>
                       <span class="status">armed</span>
                     </div>
-                    <div class="conn-row"><span>MT5 Prop</span><strong>ruleset challenge-buffer</strong></div>
+                    <div class="conn-row"><span>MT5 Prop</span><strong>challenge-buffer</strong></div>
                   </div>
                 </div>
-                <p class="viz-note">Each group keeps its own ruleset. A personal crypto book can run a different daily loss line from a prop challenge. One group hitting its stop does not rewrite the other.</p>
+                <p class="viz-note">Each group keeps its own ruleset. A challenge stop does not rewrite the personal book.</p>
               </div>
             </article>
 
             <article class="viz-card" aria-label="Floor custom ruleset builder visualization">
               <div class="viz-head">
-                <h3>Floor custom ruleset builder</h3>
+                <h3>Floor ruleset builder</h3>
               </div>
               <div class="viz-body">
                 <div class="ruleset-form">
@@ -229,7 +269,7 @@
                   <span class="chip">ETH</span>
                   <span class="chip">SOL</span>
                 </div>
-                <p class="viz-note">On Floor you set risk per trade, daily loss, cooldown, session hours, allowed symbols, and the group this ruleset belongs to. Desk starts you on battle-tested base rulesets. Floor is the upgrade when you already have a playbook.</p>
+                <p class="viz-note">On Floor you set risk, daily loss, cooldown, hours, symbols, and the group.</p>
               </div>
             </article>
           </div>
@@ -238,170 +278,25 @@
     </div>
   </section>
 
-  <section id="nomore">
+  <section id="plans" aria-labelledby="plans-heading">
     <div class="wrap">
       <div class="ledger">
-        <div class="ref eyebrow">Pain</div>
+        <div class="ref eyebrow">Plans</div>
         <div>
-          <h2>No more.</h2>
-          <p class="dim">There is no command for doubling size or skipping the daily limit.</p>
-          <ol class="nomore">
-            <li><div><strong>No more revenge trading after a stop-out or a red day.</strong><span>When the day loss line is hit, the desk is done. Restarting the terminal does nothing.</span></div></li>
-            <li><div><strong>No more moving the stop "just this once."</strong><span>A stop can only move further from entry.</span></div></li>
-            <li><div><strong>No more blowing or ignoring the daily loss line.</strong><span>The lockout lives on the server.</span></div></li>
-            <li><div><strong>No more averaging down or adding size to be right.</strong><span>Same correlation group: a second call waits.</span></div></li>
-            <li><div><strong>No more maxing the leverage slider or going all-in on one candle.</strong><span>Size comes from your invalidation and your earned risk.</span></div></li>
-            <li><div><strong>No more staring at PnL until you negotiate with yourself.</strong><span>Taken and refused look the same.</span></div></li>
-            <li><div><strong>No more loosening rules mid-tilt.</strong><span>You can tighten a rule right away. Loosening one waits seven days.</span></div></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="why">
-    <div class="wrap">
-      <div class="ledger">
-        <div class="ref eyebrow">Why</div>
-        <div>
-          <h2>Most accounts get closed by a decision the trader made while watching the number.</h2>
-          <p class="dim">The leverage pegged at the top. The size that uses the whole account. The second entry into a loser because the first "just needs room." The stop moved at two in the afternoon because today feels different. Just this once. Every one of them is a decision made with the number in front of you. Size, PnL and balance stay on the desk side, so there is no number to argue with.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="wrap">
-      <div class="ledger">
-        <div class="ref eyebrow">The grammar</div>
-        <div>
-          <h2>Type the trade in one short line. The desk answers Handled.</h2>
-          <p class="dim">That is the whole interface. There is no way to say "double size" or "ignore the daily limit". The grammar doesn't have the words.</p>
-
-          <div class="grammar" role="table" aria-label="Order grammar">
-            <div class="row head" role="row"><div>You type</div><div>What happens</div></div>
-            <div class="row" role="row"><div class="give">btc 76545</div><div class="decide">Auto direction from invalidation vs entry; market entry on Spot or Futures/Perps</div></div>
-            <div class="row" role="row"><div class="give">btc 76545 at 74455</div><div class="decide">Explicit limit price</div></div>
-            <div class="row" role="row"><div class="give">long btc 1r</div><div class="decide">Direction, symbol, and 1R risk. Size still comes from invalidation and the active ruleset</div></div>
-            <div class="row" role="row"><div class="give">ruleset entry</div><div class="decide">Entry mode per ruleset: market, limit, or chase limit</div></div>
-            <div class="row" role="row"><div class="give">direction + symbol + invalidation</div><div class="decide">Size, stop placement, lockouts under the active ruleset</div></div>
+          <h2 id="plans-heading">Desk uses base rulesets. Floor lets you build your own.</h2>
+          <div class="plan-split">
+            <article class="plan-tease">
+              <p class="pain-kicker">Desk</p>
+              <h3>Get live on proven base rulesets.</h3>
+              <p>One exchange. Size, stop, and lockouts on every order. Fast start when you want the rules on today.</p>
+            </article>
+            <article class="plan-tease plan-tease-floor">
+              <p class="pain-kicker">Floor</p>
+              <h3>Build a custom ruleset around how you actually trade.</h3>
+              <p>Your sizing, drawdown limits, cooldowns, session windows, and per-group rules. Up to five connections.</p>
+            </article>
           </div>
-
-          <div class="markets-note">
-            <p><strong>Markets.</strong> Spot and Futures/Perps are supported where the exchange allows them. Hyperliquid is live today. The other nine exchanges on the launch list arrive with launch.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="unseen">
-    <div class="wrap">
-      <div class="ledger">
-        <div class="ref eyebrow">What you don't see</div>
-        <div>
-          <h2>The desk hides the noise and holds the rules.</h2>
-          <p class="dim">Handld strips the session clutter on purpose. It also enforces the risk envelope on every call, including orders that never leave the desk.</p>
-
-          <div class="split-two">
-            <div class="panel">
-              <h3>Stripped out on purpose</h3>
-              <ul>
-                <li>Live flashing PnL</li>
-                <li>Noisy charts on the order ticket</li>
-                <li>Instant impulse override buttons</li>
-                <li>Balance, size, and last-trade result</li>
-              </ul>
-            </div>
-            <div class="panel">
-              <h3>Enforced on every call</h3>
-              <ul>
-                <li>Drawdown limits, static or trailing</li>
-                <li>Position sizing from invalidation</li>
-                <li>Max daily losses and lockouts</li>
-                <li>Cooldowns after a losing run</li>
-                <li>Symbol and session rules</li>
-                <li>Exchange execution in under two seconds</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="hidden-ledger" aria-label="What is and isn't visible">
-            <div class="row"><div>position size</div><div class="redact" aria-label="hidden"></div></div>
-            <div class="row"><div>capital in use</div><div class="redact" aria-label="hidden"></div></div>
-            <div class="row"><div>result of the last trade</div><div class="redact" aria-label="hidden"></div></div>
-            <div class="row"><div>balance</div><div class="redact" aria-label="hidden"></div></div>
-            <div class="row"><div>is the desk running</div><div class="yes">connected</div></div>
-            <div class="row"><div>does the symbol exist</div><div class="yes">yes</div></div>
-          </div>
-          <p class="dim" style="margin-top:20px">Two things stay visible, because neither is a risk decision: whether the machine is running, and whether a symbol exists. Taken and refused both come back as Handled.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="rules">
-    <div class="wrap">
-      <div class="ledger">
-        <div class="ref eyebrow">How capital is protected</div>
-        <div>
-          <h2>You set the risk once, and the ruleset holds it.</h2>
-          <p class="dim">You set risk and objectives with the desk once. After that the ruleset protects the capital. In the heat of a session it can cut exposure. It will not let you expand risk because the last trade stung.</p>
-          <ol class="rules">
-            <li><div><h3>Objectives are set together.</h3><p>Day loss, week loss, and how much risk you are willing to put on a trade are chosen up front. That envelope is the commitment.</p></div></li>
-            <li><div><h3>The ruleset enforces what you already agreed.</h3><p>Size, stops and lockouts follow the rules you set before the session. There is no override verb in the grammar.</p></div></li>
-            <li><div><h3>Exposure only shrinks in the moment.</h3><p>The desk can always reduce risk on the spot. Raising risk is slow and deliberate, never a tilt move.</p></div></li>
-            <li><div><h3>Stops protect the account.</h3><p>Invalidation sets the idea. The desk may place the stop further from a sweep. It never pulls it closer because it "feels safe now."</p></div></li>
-            <li><div><h3>Correlated risk is one book.</h3><p>Two tickers on the same idea are one exposure. A second call into a live group waits. Capital is not doubled by renaming the chart.</p></div></li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="floor-rules">
-    <div class="wrap">
-      <div class="ledger">
-        <div class="ref eyebrow">Floor</div>
-        <div>
-          <h2>On Floor you build the ruleset around your own playbook.</h2>
-          <p class="dim">Desk gets you live fast with battle-tested base rulesets. Floor is the upgrade when you already know your session, your symbols, and the loss line that should end the day.</p>
-          <div class="floor-callout">
-            <p>Custom rules on Floor cover risk per trade, daily loss limits, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules.</p>
-            <p>Attach one ruleset to Crypto Perps and another to Prop Challenges. Each connection still applies its own rules when a group order goes out.</p>
-            <p><a href="/learn/custom-rulesets-on-floor/">Read how to encode a playbook on Floor</a></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="who">
-    <div class="wrap">
-      <div class="ledger">
-        <div class="ref eyebrow">Who it's for</div>
-        <div>
-          <h2>Built for funded traders and for your own accounts.</h2>
-          <p class="dim">On funded programs, what ends the account is usually equity: a daily loss line and a max drawdown (static or trailing), checked with floating PnL included. Touch the line and the account is gone.</p>
-          <p class="dim">handld is built for that world. You map the firm's daily and drawdown limits into the desk. We enforce a buffer inside those lines so a revenge trade or a maxed slider does not blow the account. Same idea on your own exchange wallet: risk and objectives first, then the rules hold.</p>
-          <p class="dim">On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on your instruction. It cannot withdraw funds. Your capital stays in an account you control.</p>
-          <p>Your own cash works too. The rules are the same; the profile is different. More exchanges are on the launch list above.</p>
-          <p class="dim">If you want to scale in by hand, pick size on every trade or watch live PnL, a normal terminal will suit you better.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="signals">
-    <div class="wrap">
-      <div class="ledger">
-        <div class="ref eyebrow">Coming to Floor</div>
-        <div>
-          <h2>Signals in. Your rules decide.</h2>
-          <p class="dim">Your charting and order-flow terminals, or your strategy automation, send an entry signal in the same words you type at the desk.</p>
-          <p class="dim">The desk finds the right account and places the trade under your own rules and limits. If a ruleset says no, you still get one answer: Handled.</p>
-          <p>Webhooks are coming soon to Floor.</p>
+          <p class="dim" style="margin-top:20px">Plan details and prices sit in the <a href="#pricing">pricing table</a>.</p>
         </div>
       </div>
     </div>
@@ -412,26 +307,30 @@
       <div class="ledger">
         <div class="ref eyebrow">FAQ</div>
         <div>
-          <h2>Straight answers before you request access.</h2>
+          <h2>Five answers before you request access.</h2>
           <div class="faq-list home-faq" aria-label="Homepage questions">
             <details>
-              <summary>What is handld?</summary>
-              <p>A risk desk you talk to in one short line per trade. You give direction, symbol, and invalidation. The desk sizes the position, places the stop, and enforces daily and weekly loss limits from your ruleset. Size, balance, and PnL stay on the desk side. Every accepted or refused order gets the same reply: Handled.</p>
+              <summary>What does handld do on a trade?</summary>
+              <p>You type a short call: direction, symbol, and invalidation. The desk sizes the position, places the stop, and checks daily loss, drawdown, and cooldown rules before the order hits the exchange. Taken and refused both return Handled.</p>
             </details>
             <details>
-              <summary>What does Handled mean?</summary>
-              <p>One word, every time. The desk took the trade under your rules, or it refused because a rule would break. You do not get a different tone for a win, a loss, or a refusal. That keeps you from negotiating with the last result.</p>
+              <summary>Can I skip a daily loss stop mid-session?</summary>
+              <p>The lockout lives on the server with your ruleset. Restarting the terminal does not clear it. You can tighten a rule right away. Loosening waits seven days.</p>
             </details>
             <details>
               <summary>How do Desk and Floor differ?</summary>
-              <p>Desk is a fast start with one exchange connection and battle-tested base rulesets. Floor is up to five connections, group trading, and the custom ruleset builder so you can encode your own playbook: sizing, daily loss, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules.</p>
+              <p>Desk gets you started on one exchange with proven base rulesets. Floor lets you build a custom ruleset around how you actually trade: your sizing, drawdown limits, cooldowns, session windows, and per-group rules.</p>
             </details>
             <details>
-              <summary>What do I see during a session?</summary>
-              <p>Whether the desk is connected and whether a symbol exists. Position size, capital in use, balance, and trade PnL are hidden. Taken and refused both return Handled.</p>
+              <summary>Does handld hold my funds?</summary>
+              <p>On Hyperliquid the desk signs with a trade-only agent wallet. It can place and manage orders on your instruction. It cannot withdraw. Your capital stays in an account you control.</p>
+            </details>
+            <details>
+              <summary>What does Handled mean?</summary>
+              <p>One word, every time. The desk took the trade under your rules, or it refused because a rule would break. Taken and refused look the same, so the last result is harder to argue with.</p>
             </details>
           </div>
-          <p class="dim" style="margin-top:20px">More on exchanges, grammar, and keys in the <a href="/faq/">full FAQ</a>.</p>
+          <p class="dim" style="margin-top:20px">Exchanges, grammar, and keys live in the <a href="/faq/">full FAQ</a>.</p>
         </div>
       </div>
     </div>
@@ -443,7 +342,7 @@
         <div class="ref eyebrow">Pricing</div>
         <div>
           <h2>Desk and Floor pricing</h2>
-          <p class="dim">handld applies your rules before anything reaches the exchange. Choose a plan for the accounts you own. All prices exclude VAT.</p>
+          <p class="dim">Rules run before anything hits the exchange. All prices exclude VAT.</p>
 
           <div class="bill">
             <div class="bill-toggle" role="radiogroup" aria-label="Monthly or yearly">
@@ -461,7 +360,7 @@
               <p class="save" data-save="desk" hidden></p>
               <ul>
                 <li>1 connection, <span data-tier-rulesets="desk">5</span> named rulesets, <span data-tier-groups="desk">5</span> groups.</li>
-                <li>Fast start with battle-tested base rulesets on every order: size, stop, lockouts and invalidation.</li>
+                <li>Proven base rulesets on every order: size, stop, lockouts, and invalidation.</li>
                 <li>Tightening is instant. Loosening waits seven days.</li>
                 <li>Trade-only agent. We never take custody of your funds.</li>
               </ul>
@@ -479,7 +378,7 @@
                 <li>Up to 5 connections, <span data-tier-rulesets="floor">10</span> named rulesets, <span data-tier-groups="floor">5</span> groups.</li>
                 <li>Custom ruleset builder: your sizing, daily loss, drawdown stops, session lockouts, max concurrent symbols, and cooldown timers.</li>
                 <li>Group trading: one account, selected groups, or all at once. Each account still applies its own rules.</li>
-                <li>Webhooks, coming soon. Charting and automation send entry signals; the desk picks the account and applies your rules.</li>
+                <li>Webhooks, coming soon. Charting and automation send entry signals. The desk picks the account and applies your rules.</li>
                 <li data-everything-in>Everything in Desk.</li>
               </ul>
               <p class="exchange-link"><a href="#exchanges">See all 10 exchanges at launch</a></p>
@@ -490,7 +389,6 @@
           </div>
 
           <p class="dim under-cards">Exchange availability depends on where you live, where you trade from, and each exchange's own rules. Exchange fees apply.</p>
-          <p class="faq-teaser dim">Questions about exchanges, grammar, or security? Read the <a href="/faq/">FAQ</a> or <a href="/contact/">request access</a>.</p>
         </div>
       </div>
     </div>

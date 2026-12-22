@@ -99,7 +99,7 @@
     <p>Now run the revenge path. After the first stop you double size to "get it back." Risk on trade two is $200. It loses. Equity is $9,700. You size up again, risk $300, and lose. Equity is $9,400. Three trades, one morning, 6% gone. The original plan allowed three 1R losses and a stop for the day. The revenge path spent the whole daily budget and then some, and the third trade was already outside the plan.</p>
     <p>Same morning with a hard daily lockout at $300: after the first two planned losers the book is down $199. A third 1R loss would take it through $300, so the desk refuses new risk. You still get the same one-word reply either way. The session ends. Tomorrow starts from the written plan, with size still tied to equity, not to the story of this morning.</p>
 
-    <h2>R-multiples keep the score honest</h2>
+    <h2>How R-multiples track wins and losses</h2>
     <p>Talk in R, not in dollars, while the session is live. A winner that pays 2R on a 1R risk is a 2R day even if the dollar figure looks small. A loser that you let run to 2.5R is a 2.5R hole even if you later call it "almost a scratch." If you cannot say the R of the last trade, you cannot tell whether the next click is a new idea or a repair job.</p>
     <div class="guide-table-wrap">
       <table class="guide-table">
@@ -125,7 +125,7 @@
     </ul>
     <p>If any answer is no, the correct action is to stand down. A missed trade is cheaper than a broken rule.</p>
 
-    <h2>How the desk holds the line</h2>
+    <h2>How Handld enforces the daily loss stop</h2>
     <p>Handld takes the live number off your side of the ticket. You type direction, symbol, and invalidation. The desk sizes from that invalidation and from the ruleset. When the daily loss line is hit, new risk stops. Restarting the terminal does not clear the lockout. Taken and refused both come back as Handled. The reply does not name the market or the result, so you cannot negotiate with the last fill.</p>
     <p>Desk starts you on battle-tested base rulesets. Floor lets you encode your own playbook: session hours, cooldown after consecutive losses, max concurrent symbols, and a daily loss stop that matches how you actually trade. Read <a href="/learn/daily-loss-limits-and-lockouts/">daily loss limits and lockouts</a> and <a href="/learn/custom-rulesets-on-floor/">custom rulesets on Floor</a> next. Use the <a href="/tools/streak-math/">streak math tool</a> if you want the losing-run numbers on your own win rate.</p>
     <p>Related: <a href="/learn/position-sizing-from-invalidation/">position sizing from invalidation</a>, <a href="/learn/prop-firm-drawdown-protection/">prop firm drawdown protection</a>.</p>
@@ -133,7 +133,7 @@
     <div class="article-nav">
       <a href="/learn/">All Learn guides</a>
       <a href="/">Handld Desk</a>
-      <a href="/#floor-rules">Floor custom rulesets</a>
+      <a href="/#plans">Floor custom rulesets</a>
       <a href="/#pricing">Desk and Floor plans</a>
     </div>
   </article>
