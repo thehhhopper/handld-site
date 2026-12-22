@@ -131,7 +131,15 @@ test("homepage stays short and trader-first", () => {
   const text = main[1].replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
   const words = text.trim().split(/\s+/).filter(Boolean);
   assert.ok(words.length <= 1050, `homepage main has ${words.length} words`);
-  assert.match(html, /You can find the trade/);
+  assert.match(
+    html,
+    /<h1>You can find the trade\. The next click is what costs you\.<\/h1>/,
+  );
+  assert.equal(
+    html.includes("You find the trades. The rest is handled."),
+    false,
+    "old swapped hero tagline must not appear on homepage",
+  );
   assert.match(html, /id="fixes"/);
   assert.match(html, /id="plans"/);
   assert.match(html, /How order entry, account groups, and custom rulesets work/);
