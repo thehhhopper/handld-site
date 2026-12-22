@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Answers about handld: ten exchanges with Hyperliquid live, spot and futures, order grammar, Desk and Floor limits, trade-only keys, Handled replies, MiFID execution constraints, and pricing.">
-<meta property="og:title" content="FAQ | handld">
-<meta property="og:description" content="Exchanges, grammar, plans, security, and how the desk answers Handled.">
+<meta name="description" content="FAQ for the handld trading risk desk: exchanges, order grammar, Desk vs Floor, custom rulesets, trade-only keys, and why every reply is Handled.">
+<meta property="og:title" content="Trading risk desk FAQ | handld">
+<meta property="og:description" content="Exchanges, grammar, Desk and Floor, custom rulesets, security, and how the desk answers Handled.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handld.xyz/faq/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="FAQ | handld">
-<meta name="twitter:description" content="Exchanges, grammar, plans, security, and how the desk answers Handled.">
+<meta name="twitter:title" content="Trading risk desk FAQ | handld">
+<meta name="twitter:description" content="Exchanges, grammar, Desk and Floor, custom rulesets, security, and how the desk answers Handled.">
 <link rel="canonical" href="https://handld.xyz/faq/">
-<title>FAQ | handld</title>
+<title>Trading risk desk FAQ | handld</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/favicon.svg">
@@ -80,7 +80,12 @@
 
       <details>
         <summary>Desk vs Floor limits</summary>
-        <p>Desk is one exchange connection, five named rulesets, and five correlation groups. Floor is up to five connections, ten named rulesets, the same five groups, plus group trading across accounts and webhooks coming soon for external entry signals. Each account still runs its own rules. See <a href="/#pricing">pricing</a> for current EUR amounts.</p>
+        <p>Desk is a fast start: one exchange connection, battle-tested base rulesets, five named rulesets, and five correlation groups. Floor is up to five connections, ten named rulesets, the same five groups, group trading across accounts, the custom ruleset builder, and webhooks coming soon for external entry signals. Each account still runs its own rules. See <a href="/#pricing">pricing</a> for current EUR amounts.</p>
+      </details>
+
+      <details>
+        <summary>Can I build a custom ruleset on Floor?</summary>
+        <p>Yes. On Floor you can create a custom ruleset tailored to how you trade: your own sizing rules, daily loss limits, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules. Desk starts you on battle-tested base rulesets. Read <a href="/learn/custom-rulesets-on-floor/">custom rulesets on Floor</a>.</p>
       </details>
 
       <details>

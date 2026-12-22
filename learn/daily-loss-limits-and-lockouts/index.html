@@ -3,51 +3,182 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="How daily and weekly loss limits work with server-side lockouts. Why handld ends the session when your rules say so.">
+<meta name="description" content="How to set daily and weekly loss limits, buffers, cooldowns, and server-side lockouts so a red session ends before revenge trading starts.">
 <meta property="og:title" content="Daily loss limits and lockouts | handld Learn">
-<meta property="og:description" content="Lockouts live on the desk, not in your browser tab.">
+<meta property="og:description" content="A daily loss line only works if the lockout lives off the laptop.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://handld.xyz/learn/daily-loss-limits-and-lockouts/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Daily loss limits and lockouts | handld Learn">
-<meta name="twitter:description" content="Lockouts live on the desk, not in your browser tab.">
+<meta name="twitter:description" content="A daily loss line only works if the lockout lives off the laptop.">
 <link rel="canonical" href="https://handld.xyz/learn/daily-loss-limits-and-lockouts/">
 <title>Daily loss limits and lockouts | handld Learn</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Daily loss limits and lockouts",
+      "description": "How to set daily and weekly loss limits, buffers, cooldowns, and server-side lockouts so a red session ends before revenge trading starts.",
+      "url": "https://handld.xyz/learn/daily-loss-limits-and-lockouts/",
+      "author": { "@type": "Organization", "name": "handld" },
+      "publisher": { "@type": "Organization", "name": "handld", "url": "https://handld.xyz/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://handld.xyz/" },
+        { "@type": "ListItem", "position": 2, "name": "Learn", "item": "https://handld.xyz/learn/" },
+        { "@type": "ListItem", "position": 3, "name": "Daily loss limits and lockouts", "item": "https://handld.xyz/learn/daily-loss-limits-and-lockouts/" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-bar">
     <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
     <nav id="site-nav" class="site-nav" aria-label="Site">
-      <a href="/">Desk</a><a href="/tools/">Tools</a><a href="/learn/" aria-current="page">Learn</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a>
+      <a href="/">Desk</a>
+      <a href="/tools/">Tools</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
       <button type="button" class="btn-nav" data-open-access>Request access</button>
     </nav>
   </div>
 </header>
 <button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+
 <main>
-  <div class="page-hero"><div class="wrap"><p class="eyebrow"><a href="/learn/">Learn</a></p><h1>Daily loss limits and lockouts</h1><p class="dim">Educational note. Not advice. You choose the lines; the desk enforces them as execution constraints.</p></div></div>
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/learn/">Learn</a></p>
+      <h1>Daily loss limits and lockouts</h1>
+      <p class="learn-meta"><span>7 min read</span><span>Educational note. Not advice.</span></p>
+      <div class="tag-row"><span class="tag">Daily loss</span><span class="tag">Lockouts</span><span class="tag">Risk management</span></div>
+      <p class="dim" style="margin-top:16px">Write the line before the open. Let the desk enforce it when the session gets loud.</p>
+    </div>
+  </div>
   <article class="wrap page-body">
-    <p>A daily loss limit is a promise to your future self: after this much drawdown today, you are done. The problem is that future self is usually watching the chart.</p>
+    <p>A daily loss limit is a line you draw before the session: after this much damage, you are done. The line only works if something other than your mood enforces it. Sticky notes, browser plugins, and a promise to "be careful after lunch" all fail for the same reason. You can dismiss them without friction, and the ticket is still open.</p>
+    <p>This guide covers how to set the line, how weekly limits sit on top of it, why lockouts have to live off the laptop, and how a pause after a streak differs from cutting size.</p>
+
+    <h2>Set the line from the account, not from hope</h2>
+    <p>Pick a daily loss that you can hit on a bad but ordinary day without ending the week. If 1R is 0.5% of equity, a 2% daily line is four full losers. A 1% daily line with 0.5% risk is two losers. Tighter is not always better. A line so tight that normal variance trips it every other day will train you to ignore it. A line so wide that a revenge session can still spend 8% is not a line.</p>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Equity</th><th>Risk per trade</th><th>Daily loss line</th><th>Full losers to the line</th></tr></thead>
+        <tbody>
+          <tr><td>$10,000</td><td>1.0% ($100)</td><td>3% ($300)</td><td>3</td></tr>
+          <tr><td>$10,000</td><td>0.5% ($50)</td><td>2% ($200)</td><td>4</td></tr>
+          <tr><td>$100,000 funded</td><td>0.5% ($500)</td><td>4% ($4,000) with buffer inside a 5% firm line</td><td>8</td></tr>
+          <tr><td>$25,000</td><td>0.4% ($100)</td><td>1.6% ($400)</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Count floating PnL if your program counts it. A daily line that only looks at closed trades will let an open loser walk through the firm's number while you wait for a bounce.</p>
+
+    <h2>Worked example: buffer inside a 5% firm day</h2>
+    <p>Funded account, $100,000. Firm daily loss is 5%, so $5,000, often checked on equity. You set the desk daily stop at 3.5%, $3,500. Risk per trade is 0.5%, $500. Seven full losers hit your line. The firm still has $1,500 of room. That buffer is for slippage, a slow stop, and one messy fill. If you set your line on the firm's line, the first gap through the stop can fail the challenge even though you "followed" the 5% rule.</p>
+    <p>Weekly limits work the same way. A 3.5% daily stop with no weekly cap still lets four bad days spend 14%. A weekly line at 8% ends the week before the month is gone. When the week line hits, new risk waits until the next week. Refreshing the page does nothing.</p>
+
     <h2>Why client-side limits fail</h2>
-    <p>Plugins and sticky notes share one flaw. You can dismiss them without friction.</p>
-    <h2>Server-side lockouts</h2>
-    <p>handld tracks day and week loss on the desk. When the line is crossed, new risk is refused. You still get Handled.</p>
-    <h2>Funded programs</h2>
-    <p>Map firm daily loss and max drawdown into the desk with a buffer inside those limits.</p>
+    <p>A limit that lives in the same window as the order ticket is a suggestion. You can close the tab, open the exchange app, or tell yourself this trade is "just management." Prop dashboards help after the fact. They do not stop the click that fails the account. The lockout has to sit on the path the order takes to the exchange. If the desk refuses new risk, the exchange never sees the ticket.</p>
+
+    <h2>Pauses after a streak, same size after the pause</h2>
+    <p>A daily stop ends the day. A cooldown ends the next few minutes. Two consecutive losses, then 30 minutes with no new risk, is a common rule. The pause is there so the third click is a new decision. When the pause ends, size stays at the same fractional risk. Cutting size after the pause feels safer and quietly changes the sample. The pause is the control. The percent stays put.</p>
+    <ul class="checklist">
+      <li>Write the daily line in percent and in currency.</li>
+      <li>Write whether floating PnL counts.</li>
+      <li>Put a buffer inside any firm line.</li>
+      <li>Add a weekly line if you trade most days.</li>
+      <li>Add a cooldown after consecutive losses if revenge is your pattern.</li>
+      <li>Decide in advance that a hit line means the session is over.</li>
+    </ul>
+
     <h2>Tighten fast, loosen slow</h2>
-    <p>Tightening is instant. Loosening waits seven days.</p>
-    <p><a href="/tools/drawdown-survival/">Drawdown survival tool</a></p>
+    <p>On Handld you can tighten a rule right away. Loosening waits seven days. That delay is the point. Mid-tilt you will always find a reason the line should move. A week later, if the line is still wrong, you can change it with a clear head. Until then the old line holds.</p>
+
+    <h2>A full week with the lines on</h2>
+    <p>Take the $10,000 book again. Risk 0.5%, daily stop 2%, weekly stop 5%. Monday: two losers, down $100, still inside the day. Tuesday: four losers, daily stop hits at $200, session ends. Wednesday: clean, two winners at 1.6R, book repairs part of Tuesday. Thursday: one loser, then a cooldown after the second scratch, you stand down before the daily line. Friday: the week is still inside 5%. You never needed a speech. The lines did the work. If Tuesday had no lockout, a revenge afternoon could have spent another $300 and pushed the week through 5% before Thursday even started.</p>
+    <p>Write the lines where you can see them before the open. Percent, currency, whether floating PnL counts, and what happens when the line hits. If the answer is "I will decide then," you do not have a line yet.</p>
+
+    <h2>Server-side lockouts on the desk</h2>
+    <p>Handld tracks day and week loss on the desk. When the line is crossed, new risk is refused. You still get Handled. The reply does not say how close you were, and it does not name the market. Desk applies battle-tested base rulesets. Floor lets you set the daily loss stop, cooldown, and session lockout that match your playbook, then attach that ruleset to a group. See <a href="/learn/prop-firm-drawdown-protection/">prop firm drawdown protection</a> and the <a href="/tools/drawdown-survival/">drawdown survival tool</a>.</p>
+    <p>Related: <a href="/learn/why-traders-blow-accounts/">execution discipline</a>, <a href="/learn/custom-rulesets-on-floor/">custom rulesets on Floor</a>, <a href="/">Handld Desk</a>.</p>
+
+    <div class="article-nav">
+      <a href="/learn/">All Learn guides</a>
+      <a href="/">Handld Desk</a>
+      <a href="/#floor-rules">Floor custom rulesets</a>
+      <a href="/#pricing">Desk and Floor plans</a>
+    </div>
   </article>
 </main>
-<footer><div class="wrap"><div class="mark">handld<span class="stop">.</span></div><div><div class="cols"><a href="https://handld.xyz">handld.xyz</a><a href="/tools/">Tools</a><a href="/learn/">Learn</a><a href="/faq/">FAQ</a><a href="/#pricing">Pricing</a><button type="button" class="linkbtn" data-open-access>Request access</button><a href="/legal/">Legal</a></div><p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p></div></div></footer>
-<dialog class="access" id="access" aria-labelledby="access-title"><form class="inner" method="dialog" id="access-form" novalidate><div class="top"><h2 id="access-title">Request access.</h2><button type="button" class="close" data-close-access aria-label="Close">close</button></div><div class="form" style="display:grid;gap:18px"><label class="field" for="access-email"><span>email</span><input type="email" id="access-email" required></label><label class="consent" for="access-consent"><input type="checkbox" id="access-consent" required><span>I agree that handld stores this address to contact me about access and product updates by email.</span></label><div class="actions"><button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button><span class="err" id="access-err" aria-live="polite"></span></div></div><div class="done" aria-live="polite"><div class="line">Your request is with the desk.</div><p id="access-done-note">We'll write when there's access.</p></div></form></dialog>
-<script src="/pricing.js"></script><script src="/assets/site.js"></script>
-</body></html>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">handld<span class="stop">.</span></div>
+    <div>
+      <div class="cols">
+        <a href="https://handld.xyz">handld.xyz</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#pricing">Pricing</a>
+        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/risk/">Risk notice</a>
+        <a href="/legal/">Legal</a>
+      </div>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="access" id="access" aria-labelledby="access-title">
+  <form class="inner" method="dialog" id="access-form" novalidate>
+    <div class="top">
+      <h2 id="access-title">Request access.</h2>
+      <button type="button" class="close" data-close-access aria-label="Close">close</button>
+    </div>
+    <div class="form" style="display: grid; gap: 18px;">
+      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
+      <label class="field" for="access-email">
+        <span>email</span>
+        <input type="email" id="access-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
+      </label>
+      <label class="consent" for="access-consent">
+        <input type="checkbox" id="access-consent" name="consent" required>
+        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
+        <span class="err" id="access-err" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="done" aria-live="polite">
+      <div class="line">Your request is with the desk.</div>
+      <p id="access-done-note">We'll write when there's access.</p>
+      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
+    </div>
+  </form>
+</dialog>
+<script src="/pricing.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

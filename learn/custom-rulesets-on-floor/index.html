@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How to encode a trading playbook as hard pre-trade rules on Handld Floor: sizing, daily loss, session lockouts, cooldowns, symbols, and per-group rules.">
+<meta property="og:title" content="Custom rulesets on Floor | handld Learn">
+<meta property="og:description" content="On Floor you build a custom ruleset around how you actually trade.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://handld.xyz/learn/custom-rulesets-on-floor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Custom rulesets on Floor | handld Learn">
+<meta name="twitter:description" content="On Floor you build a custom ruleset around how you actually trade.">
+<link rel="canonical" href="https://handld.xyz/learn/custom-rulesets-on-floor/">
+<title>Custom rulesets on Floor | handld Learn</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Custom rulesets on Floor",
+      "description": "How to encode a trading playbook as hard pre-trade rules on Handld Floor: sizing, daily loss, session lockouts, cooldowns, symbols, and per-group rules.",
+      "url": "https://handld.xyz/learn/custom-rulesets-on-floor/",
+      "author": { "@type": "Organization", "name": "handld" },
+      "publisher": { "@type": "Organization", "name": "handld", "url": "https://handld.xyz/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://handld.xyz/" },
+        { "@type": "ListItem", "position": 2, "name": "Learn", "item": "https://handld.xyz/learn/" },
+        { "@type": "ListItem", "position": 3, "name": "Custom rulesets on Floor", "item": "https://handld.xyz/learn/custom-rulesets-on-floor/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-bar">
+    <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Site">
+      <a href="/">Desk</a>
+      <a href="/tools/">Tools</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
+      <button type="button" class="btn-nav" data-open-access>Request access</button>
+    </nav>
+  </div>
+</header>
+<button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+
+<main>
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/learn/">Learn</a></p>
+      <h1>Custom rulesets on Floor</h1>
+      <p class="learn-meta"><span>7 min read</span><span>Educational note. Not advice.</span></p>
+      <div class="tag-row"><span class="tag">Floor</span><span class="tag">Custom ruleset</span><span class="tag">Playbook</span></div>
+      <p class="dim" style="margin-top:16px">Desk starts you on battle-tested base rulesets. Floor is where you write your own.</p>
+    </div>
+  </div>
+  <article class="wrap page-body">
+    <p>A playbook that lives in a notebook does not stop a click. A ruleset is the same playbook written as hard pre-trade checks: how much you may risk, when you may trade, which symbols are allowed, how long you wait after a losing run, and which account group the rules belong to. On Floor you build that ruleset around how you actually trade. Desk gets you started on battle-tested base rulesets. Floor is the upgrade when the base set is close and your session is specific.</p>
+
+    <h2>What belongs in a custom ruleset</h2>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Rule</th><th>Example</th><th>What it blocks</th></tr></thead>
+        <tbody>
+          <tr><td>Risk per trade</td><td>0.50% of equity</td><td>Full-size entries and leverage-slider sizing</td></tr>
+          <tr><td>Daily loss stop</td><td>2.00%</td><td>Revenge sessions after a red morning</td></tr>
+          <tr><td>Drawdown stop</td><td>Inside the firm trail or static line</td><td>Giving back a high-water mark</td></tr>
+          <tr><td>Cooldown</td><td>30 minutes after 2 losses</td><td>The third click that is still about the last fill</td></tr>
+          <tr><td>Session hours</td><td>08:00 to 12:00</td><td>Late trades outside the hours you actually have an edge</td></tr>
+          <tr><td>Allowed symbols</td><td>BTC, ETH, SOL</td><td>Bored tickets on names you do not trade</td></tr>
+          <tr><td>Max concurrent symbols</td><td>2</td><td>A book that grows while you watch one chart</td></tr>
+          <tr><td>Group attachment</td><td>Crypto Perps</td><td>Challenge rules leaking onto a personal book, or the reverse</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked playbook: London open perps</h2>
+    <p>You trade BTC and ETH perps from 08:00 to 12:00. You do not trade the afternoon. Risk is 0.5%. Daily stop is 2%. After two losses you wait 30 minutes. Max two symbols at once. You attach the ruleset to the Crypto Perps group, which holds Hyperliquid and Bybit. A call at 11:40 can still go through if the other lines are open. A call at 12:10 is refused. A third symbol is refused. A call during the cooldown is refused. The reply is Handled in every case. You do not get a lecture, a fill report, or a second chance button.</p>
+    <p>Same trader, second group: Prop Challenges, MT5 Prop connection, ruleset challenge-buffer. Risk 0.4%. Daily stop 3.5% inside a 5% firm line. Drawdown stop inside the firm's trail. Session hours can be wider if the challenge allows it. The London ruleset does not apply here. That is the point of per-group rules.</p>
+
+    <h2>How to encode the playbook without lying to yourself</h2>
+    <ol class="checklist">
+      <li>Write the hours you actually trade well. Leave the rest locked.</li>
+      <li>Write the symbols you actually trade. Leave the rest off the list.</li>
+      <li>Set risk per trade from invalidation math, not from a good week.</li>
+      <li>Set the daily stop so a normal losing streak ends the day before a revenge streak starts.</li>
+      <li>Add a cooldown if your leak is rapid-fire clicks after a stop-out.</li>
+      <li>Attach the ruleset to one group. Build a second ruleset if the second group has different firm lines.</li>
+      <li>Tighten any line that is too loose. Wait seven days before you loosen one.</li>
+    </ol>
+
+    <h2>Desk versus Floor</h2>
+    <p>Desk is one connection, five named rulesets, five groups, and a fast start on battle-tested base rulesets. You still get size, stops, lockouts, and the same Handled reply. Floor is up to five connections, ten named rulesets, group trading, and the custom ruleset builder. Use Floor when you need your own sizing, daily loss, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules. Webhooks for outside signals are coming soon to Floor. Each account still applies its own rules when a group order goes out.</p>
+
+    <h2>A second worked ruleset: challenge buffer</h2>
+    <p>Challenge account, $100,000, firm daily line 5%, firm trailing drawdown 6% of peak. You set risk at 0.4%, daily stop at 3.5%, drawdown stop 1 point inside the trail, session 07:30 to 16:00, symbols limited to the names the firm allows, max two concurrent symbols, cooldown 20 minutes after two losses. Attach that ruleset to Prop Challenges only. If the personal Crypto Perps group is also live, its london-open ruleset stays on 0.5% and 08:00 to 12:00. A lockout on the challenge does not rewrite the personal book. A personal daily stop does not give the challenge extra room.</p>
+    <p>When you first build the ruleset, start tighter than the firm. You can loosen after seven days if the hours or the symbol list were wrong. You cannot loosen at 15:50 because the day is red. That delay is part of the builder, and it is the part that saves the fee.</p>
+
+    <h2>What the terminal still hides</h2>
+    <p>Custom rules do not put PnL back on the ticket. Size, balance, and the last result stay on the desk side. You still type a short line. The pre-trade check still runs before anything reaches the exchange. Floor changes who writes the ruleset. It does not change the quiet reply.</p>
+    <p>Read <a href="/learn/why-traders-blow-accounts/">execution discipline</a>, <a href="/learn/netting-vs-hedging-across-exchanges/">account grouping</a>, and <a href="/learn/prop-firm-drawdown-protection/">prop firm drawdown protection</a>. Then look at <a href="/#floor-rules">Floor on the home page</a> and <a href="/#pricing">the Desk and Floor plans</a>.</p>
+
+    <div class="article-nav">
+      <a href="/learn/">All Learn guides</a>
+      <a href="/">Handld Desk</a>
+      <a href="/#floor-rules">Floor custom rulesets</a>
+      <a href="/#pricing">Desk and Floor plans</a>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">handld<span class="stop">.</span></div>
+    <div>
+      <div class="cols">
+        <a href="https://handld.xyz">handld.xyz</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#pricing">Pricing</a>
+        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/risk/">Risk notice</a>
+        <a href="/legal/">Legal</a>
+      </div>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="access" id="access" aria-labelledby="access-title">
+  <form class="inner" method="dialog" id="access-form" novalidate>
+    <div class="top">
+      <h2 id="access-title">Request access.</h2>
+      <button type="button" class="close" data-close-access aria-label="Close">close</button>
+    </div>
+    <div class="form" style="display: grid; gap: 18px;">
+      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
+      <label class="field" for="access-email">
+        <span>email</span>
+        <input type="email" id="access-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
+      </label>
+      <label class="consent" for="access-consent">
+        <input type="checkbox" id="access-consent" name="consent" required>
+        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
+        <span class="err" id="access-err" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="done" aria-live="polite">
+      <div class="line">Your request is with the desk.</div>
+      <p id="access-done-note">We'll write when there's access.</p>
+      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
+    </div>
+  </form>
+</dialog>
+<script src="/pricing.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

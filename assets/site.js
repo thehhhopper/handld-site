@@ -77,9 +77,9 @@
     var reply = document.getElementById("terminal-reply");
     if (!line || !reply) return;
     var prompts = [
+      "long btc 1r",
       "btc 76545",
-      "btc 76545 at 74455",
-      "long BTC 76500"
+      "btc 76545 at 74455"
     ];
     var replyText = 'Handled.';
     var idx = 0;

@@ -3,51 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Why trading accounts fail: oversize, moved stops, revenge sessions, and streak math. Example calculations without invented statistics.">
+<meta name="description" content="Execution discipline for traders: why willpower fails mid-session, revenge trading, over-sizing, moved stops, and rapid-fire clicks, with worked R math.">
 <meta property="og:title" content="Why traders blow accounts | handld Learn">
-<meta property="og:description" content="The pattern is familiar. The math is simple.">
+<meta property="og:description" content="Willpower fails after the first red trade. Hard daily stops and fixed R still work when you are tired.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://handld.xyz/learn/why-traders-blow-accounts/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Why traders blow accounts | handld Learn">
+<meta name="twitter:description" content="Willpower fails after the first red trade. Hard daily stops and fixed R still work when you are tired.">
 <link rel="canonical" href="https://handld.xyz/learn/why-traders-blow-accounts/">
 <title>Why traders blow accounts | handld Learn</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Why traders blow accounts",
+      "description": "Execution discipline for traders: why willpower fails mid-session, revenge trading, over-sizing, moved stops, and rapid-fire clicks, with worked R math.",
+      "url": "https://handld.xyz/learn/why-traders-blow-accounts/",
+      "author": { "@type": "Organization", "name": "handld" },
+      "publisher": { "@type": "Organization", "name": "handld", "url": "https://handld.xyz/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://handld.xyz/" },
+        { "@type": "ListItem", "position": 2, "name": "Learn", "item": "https://handld.xyz/learn/" },
+        { "@type": "ListItem", "position": 3, "name": "Why traders blow accounts", "item": "https://handld.xyz/learn/why-traders-blow-accounts/" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <header class="site-header">
   <div class="wrap header-bar">
     <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle-icon" aria-hidden="true"></span></button>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span class="nav-toggle-icon" aria-hidden="true"></span>
+    </button>
     <nav id="site-nav" class="site-nav" aria-label="Site">
-      <a href="/">Desk</a><a href="/tools/">Tools</a><a href="/learn/" aria-current="page">Learn</a><a href="/faq/">FAQ</a><a href="/contact/">Contact</a>
+      <a href="/">Desk</a>
+      <a href="/tools/">Tools</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/faq/">FAQ</a>
+      <a href="/contact/">Contact</a>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
       <button type="button" class="btn-nav" data-open-access>Request access</button>
     </nav>
   </div>
 </header>
 <button type="button" class="nav-backdrop" data-nav-close aria-label="Close menu" hidden></button>
+
 <main>
-  <div class="page-hero"><div class="wrap"><p class="eyebrow"><a href="/learn/">Learn</a></p><h1>Why traders blow accounts</h1><p class="dim">Educational note. Not advice.</p></div></div>
+  <div class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow"><a href="/learn/">Learn</a></p>
+      <h1>Why traders blow accounts</h1>
+      <p class="learn-meta"><span>8 min read</span><span>Educational note. Not advice.</span></p>
+      <div class="tag-row"><span class="tag">Execution discipline</span><span class="tag">Revenge trading</span><span class="tag">Risk</span></div>
+      <p class="dim" style="margin-top:16px">The first loss is normal. The next three clicks are usually about getting the day back.</p>
+    </div>
+  </div>
   <article class="wrap page-body">
-    <p>Accounts rarely die from one mysterious bug. They die from full size entries, moved stops, and one more trade after a red day.</p>
-    <h2>Full size and max leverage</h2>
-    <p>When notional comes from confidence, a normal wick can end the account.</p>
-    <h2>Revenge after a red day</h2>
-    <p>The daily loss line exists because PnL visibility makes you negotiate. A hard stop ends the session for you.</p>
-    <h2>Streaks happen</h2>
-    <p>Even sensible win rates produce ugly losing streaks. Full risk on every loss turns streaks into cliffs.</p>
-    <h2>Example math</h2>
-    <p class="example-label">Example math</p>
-    <p>Start with $10,000 and risk 1% per trade ($100 at the stop). A 5% daily loss line is $500. Ten full losers in one session hits that line on paper if none are partials.</p>
-    <p>With a 50% win rate and 1% risk, an expected worst streak near seven losses in a hundred trade sample costs about 7% before winners, before slippage or oversize.</p>
-    <p>Lose 10% and you need roughly 11.1% on what remains to break even. Lose 20% and you need 25%.</p>
-    <p><a href="/tools/streak-math/">Streak math tool</a>. <a href="/tools/drawdown-survival/">Drawdown survival tool</a>.</p>
+    <p>Most blown accounts follow a short script. The first loss is normal. The second one feels personal. By the third click the trader is no longer running the plan they wrote on Sunday. They are trying to get the day back. Willpower is a weak control at that point because the screen is still showing the number, the next candle is already printing, and the order ticket is one tap away.</p>
+    <p>This note is about execution discipline: the habits that fail mid-session, the math that makes those habits expensive, and the hard stops that still work when you are tired. It is written for people who already know how to read a chart and still give the day back after lunch.</p>
+
+    <h2>Why willpower fails after the first red trade</h2>
+    <p>A plan that lives only in your head has to win a fight against recency. The last fill is louder than the weekly average. If you risked 1% and got stopped, the account is down 1%. That is a scratch on a 10% drawdown budget. It feels larger because you just watched it happen. The next idea then gets extra size "to make it back," or a tighter stop "so this one cannot hurt," or a second entry on the same idea before the first one is done.</p>
+    <p>Those moves share one feature. They all need a live PnL number and a ticket that will accept any size you type. Take the number off the ticket and the argument loses its fuel. Take the override off the ticket and the argument has nowhere to go.</p>
+
+    <h2>Four mid-session failures</h2>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Failure</th><th>What it looks like</th><th>What it costs</th></tr></thead>
+        <tbody>
+          <tr><td>Revenge trading</td><td>A new order within minutes of a stop-out, often larger, often on the same symbol.</td><td>Two or three full-risk losses stacked before the original idea is even reviewed.</td></tr>
+          <tr><td>Over-sizing</td><td>Notional chosen from conviction or from the last winner, with the stop fitted afterward.</td><td>A normal wick becomes a daily-loss event.</td></tr>
+          <tr><td>Moving stops</td><td>The stop walks toward the noise, or away from it, after entry because the candle "needs room."</td><td>The planned 1R loss becomes 2R or 3R with no extra edge.</td></tr>
+          <tr><td>Rapid-fire clicks</td><td>Several tickets in a few minutes, often correlated, often after a scratch.</td><td>Open risk exceeds the daily budget before any single trade looks reckless.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Worked example: one red morning on a $10,000 book</h2>
+    <p>Start with $10,000. Plan risk is 1% per trade, so 1R is $100. Daily loss stop is 3%, so $300. You take a long, get stopped, and the book is $9,900. A disciplined next trade still risks 1% of current equity, about $99. The day still has room for two more full losers before the daily line.</p>
+    <p>Now run the revenge path. After the first stop you double size to "get it back." Risk on trade two is $200. It loses. Equity is $9,700. You size up again, risk $300, and lose. Equity is $9,400. Three trades, one morning, 6% gone. The original plan allowed three 1R losses and a stop for the day. The revenge path spent the whole daily budget and then some, and the third trade was already outside the plan.</p>
+    <p>Same morning with a hard daily lockout at $300: after the first two planned losers the book is down $199. A third 1R loss would take it through $300, so the desk refuses new risk. You still get the same one-word reply either way. The session ends. Tomorrow starts from the written plan, with size still tied to equity, not to the story of this morning.</p>
+
+    <h2>R-multiples keep the score honest</h2>
+    <p>Talk in R, not in dollars, while the session is live. A winner that pays 2R on a 1R risk is a 2R day even if the dollar figure looks small. A loser that you let run to 2.5R is a 2.5R hole even if you later call it "almost a scratch." If you cannot say the R of the last trade, you cannot tell whether the next click is a new idea or a repair job.</p>
+    <div class="guide-table-wrap">
+      <table class="guide-table">
+        <thead><tr><th>Result</th><th>Planned R</th><th>If you moved the stop</th></tr></thead>
+        <tbody>
+          <tr><td>Clean stop</td><td>-1.0R</td><td>-1.0R</td></tr>
+          <tr><td>Stop walked once</td><td>-1.0R</td><td>-1.6R</td></tr>
+          <tr><td>Stop walked twice, then gap</td><td>-1.0R</td><td>-2.4R</td></tr>
+          <tr><td>Winner to first target</td><td>+1.8R</td><td>+1.8R, unless you cut it early from fear</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>A 45% win rate with average winner 1.8R and average loser 1.0R has positive expectancy: 0.45 * 1.8 - 0.55 * 1.0 = 0.26R per trade. Raise the average loser to 1.6R by walking stops and the same win rate prints 0.45 * 1.8 - 0.55 * 1.6 = -0.07R. The chart work did not change. The execution did.</p>
+
+    <h2>Checklist before the next click</h2>
+    <ul class="checklist">
+      <li>Is the daily loss line still open, including floating PnL if your program counts it?</li>
+      <li>Is this a new idea, or a repair of the last fill?</li>
+      <li>Is size still 1R of current equity, or did the last result change it?</li>
+      <li>Is the stop still at or beyond the original invalidation?</li>
+      <li>Is a correlated ticket already live on the same idea?</li>
+      <li>Are you inside the session hours you wrote down?</li>
+    </ul>
+    <p>If any answer is no, the correct action is to stand down. A missed trade is cheaper than a broken rule.</p>
+
+    <h2>How the desk holds the line</h2>
+    <p>Handld takes the live number off your side of the ticket. You type direction, symbol, and invalidation. The desk sizes from that invalidation and from the ruleset. When the daily loss line is hit, new risk stops. Restarting the terminal does not clear the lockout. Taken and refused both come back as Handled. The reply does not name the market or the result, so you cannot negotiate with the last fill.</p>
+    <p>Desk starts you on battle-tested base rulesets. Floor lets you encode your own playbook: session hours, cooldown after consecutive losses, max concurrent symbols, and a daily loss stop that matches how you actually trade. Read <a href="/learn/daily-loss-limits-and-lockouts/">daily loss limits and lockouts</a> and <a href="/learn/custom-rulesets-on-floor/">custom rulesets on Floor</a> next. Use the <a href="/tools/streak-math/">streak math tool</a> if you want the losing-run numbers on your own win rate.</p>
+    <p>Related: <a href="/learn/position-sizing-from-invalidation/">position sizing from invalidation</a>, <a href="/learn/prop-firm-drawdown-protection/">prop firm drawdown protection</a>.</p>
+
+    <div class="article-nav">
+      <a href="/learn/">All Learn guides</a>
+      <a href="/">Handld Desk</a>
+      <a href="/#floor-rules">Floor custom rulesets</a>
+      <a href="/#pricing">Desk and Floor plans</a>
+    </div>
   </article>
 </main>
-<footer><div class="wrap"><div class="mark">handld<span class="stop">.</span></div><div><div class="cols"><a href="/tools/">Tools</a><a href="/faq/">FAQ</a></div><p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p></div></div></footer>
-<dialog class="access" id="access" aria-labelledby="access-title"><form class="inner" method="dialog" id="access-form" novalidate><input type="email" id="access-email" required hidden><input type="checkbox" id="access-consent" required hidden><button type="button" id="access-send" hidden></button><span id="access-err"></span><p id="access-done-note" hidden></p></form></dialog>
-<script src="/pricing.js"></script><script src="/assets/site.js"></script>
-</body></html>
+
+<footer>
+  <div class="wrap">
+    <div class="mark">handld<span class="stop">.</span></div>
+    <div>
+      <div class="cols">
+        <a href="https://handld.xyz">handld.xyz</a>
+        <a href="/tools/">Tools</a>
+        <a href="/learn/">Learn</a>
+        <a href="/faq/">FAQ</a>
+        <a href="/#pricing">Pricing</a>
+        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/risk/">Risk notice</a>
+        <a href="/legal/">Legal</a>
+      </div>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+    </div>
+  </div>
+</footer>
+<dialog class="access" id="access" aria-labelledby="access-title">
+  <form class="inner" method="dialog" id="access-form" novalidate>
+    <div class="top">
+      <h2 id="access-title">Request access.</h2>
+      <button type="button" class="close" data-close-access aria-label="Close">close</button>
+    </div>
+    <div class="form" style="display: grid; gap: 18px;">
+      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
+      <label class="field" for="access-email">
+        <span>email</span>
+        <input type="email" id="access-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
+      </label>
+      <label class="consent" for="access-consent">
+        <input type="checkbox" id="access-consent" name="consent" required>
+        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
+      </label>
+      <div class="actions">
+        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
+        <span class="err" id="access-err" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="done" aria-live="polite">
+      <div class="line">Your request is with the desk.</div>
+      <p id="access-done-note">We'll write when there's access.</p>
+      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
+    </div>
+  </form>
+</dialog>
+<script src="/pricing.js"></script>
+<script src="/assets/site.js"></script>
+</body>
+</html>

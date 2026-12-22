@@ -3,25 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Learn how handld thinks about risk: position sizing from invalidation, daily loss limits, netting across exchanges, and why accounts blow up.">
-<meta property="og:title" content="Learn | handld">
-<meta property="og:description" content="Short guides on sizing, lockouts, netting, and account survival.">
+<meta name="description" content="Learn trading risk management, execution discipline, prop firm drawdown guards, multi-exchange grouping, and custom rulesets on Handld Floor.">
+<meta property="og:title" content="Learn trading risk and execution rules | handld">
+<meta property="og:description" content="Guides on sizing, lockouts, prop drawdown, account grouping, and Floor custom rulesets.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handld.xyz/learn/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Learn | handld">
-<meta name="twitter:description" content="Short guides on sizing, lockouts, netting, and account survival.">
+<meta name="twitter:title" content="Learn trading risk and execution rules | handld">
+<meta name="twitter:description" content="Guides on sizing, lockouts, prop drawdown, account grouping, and Floor custom rulesets.">
 <link rel="canonical" href="https://handld.xyz/learn/">
-<title>Learn | handld</title>
+<title>Learn trading risk and execution rules | handld</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Learn trading risk and execution rules",
+      "name": "Learn trading risk and execution rules",
+      "url": "https://handld.xyz/learn/",
+      "description": "Guides on execution discipline, position sizing, daily loss limits, prop firm drawdown, multi-exchange grouping, and custom rulesets on Floor."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://handld.xyz/" },
+        { "@type": "ListItem", "position": 2, "name": "Learn", "item": "https://handld.xyz/learn/" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
-
 <header class="site-header">
   <div class="wrap header-bar">
     <a class="mark mark-link" href="/">handld<span class="stop">.</span></a>
@@ -46,29 +66,49 @@
     <div class="wrap">
       <p class="eyebrow">Learn</p>
       <h1>Risk ideas the desk is built around.</h1>
-      <p class="dim">Plain language notes. Not advice. Use them to set rules once, then let the desk hold them.</p>
+      <p class="dim">Guides for traders who already know the chart and still need the rules to hold mid-session. Educational notes. Not advice.</p>
     </div>
   </div>
-
   <div class="wrap page-body wide">
     <div class="card-grid">
+      <a class="card" href="/learn/why-traders-blow-accounts/">
+        <p class="learn-meta"><span>8 min read</span></p>
+        <h2>Why traders blow accounts</h2>
+        <p>The first loss is normal. The next three clicks are usually about getting the day back.</p>
+        <div class="tag-row"><span class="tag">Execution discipline</span><span class="tag">Revenge trading</span><span class="tag">Risk</span></div>
+      </a>
       <a class="card" href="/learn/position-sizing-from-invalidation/">
+        <p class="learn-meta"><span>8 min read</span></p>
         <h2>Position sizing from invalidation</h2>
-        <p>Size from the distance to your stop, not from how loud the chart feels.</p>
+        <p>Invalidation comes first. Size is the output. Edge shows up over a sample, not on the next ticket.</p>
+        <div class="tag-row"><span class="tag">Risk management</span><span class="tag">Position sizing</span><span class="tag">R-multiples</span></div>
       </a>
       <a class="card" href="/learn/daily-loss-limits-and-lockouts/">
+        <p class="learn-meta"><span>7 min read</span></p>
         <h2>Daily loss limits and lockouts</h2>
-        <p>Why the desk shuts down for the day and why refresh does not help.</p>
+        <p>Write the line before the open. Let the desk enforce it when the session gets loud.</p>
+        <div class="tag-row"><span class="tag">Daily loss</span><span class="tag">Lockouts</span><span class="tag">Risk management</span></div>
       </a>
       <a class="card" href="/learn/netting-vs-hedging-across-exchanges/">
-        <h2>Netting vs hedging across exchanges</h2>
-        <p>One book for correlated risk even when balances sit on different exchanges.</p>
+        <p class="learn-meta"><span>7 min read</span></p>
+        <h2>Multi-exchange execution and account grouping</h2>
+        <p>Balances sit on each exchange. Risk should be counted on the combined idea.</p>
+        <div class="tag-row"><span class="tag">Multi-exchange</span><span class="tag">Account grouping</span><span class="tag">Hedging</span></div>
       </a>
-      <a class="card" href="/learn/why-traders-blow-accounts/">
-        <h2>Why traders blow accounts</h2>
-        <p>Full size, moved stops, and revenge clicks after a red day.</p>
+      <a class="card" href="/learn/prop-firm-drawdown-protection/">
+        <p class="learn-meta"><span>7 min read</span></p>
+        <h2>Prop firm drawdown protection</h2>
+        <p>Challenges usually end on equity rules. The working stop has to sit inside the firm line.</p>
+        <div class="tag-row"><span class="tag">Prop firm</span><span class="tag">Drawdown</span><span class="tag">Funded accounts</span></div>
+      </a>
+      <a class="card" href="/learn/custom-rulesets-on-floor/">
+        <p class="learn-meta"><span>7 min read</span></p>
+        <h2>Custom rulesets on Floor</h2>
+        <p>Desk starts you on battle-tested base rulesets. Floor is where you write your own.</p>
+        <div class="tag-row"><span class="tag">Floor</span><span class="tag">Custom ruleset</span><span class="tag">Playbook</span></div>
       </a>
     </div>
+    <p class="dim" style="margin-top:28px">Ready to put the rules on a live book? Start with <a href="/">Handld Desk</a> or read how <a href="/#floor-rules">Floor custom rulesets</a> work. Compare <a href="/#pricing">Desk and Floor</a>.</p>
   </div>
 </main>
 
@@ -92,7 +132,6 @@
     </div>
   </div>
 </footer>
-
 <dialog class="access" id="access" aria-labelledby="access-title">
   <form class="inner" method="dialog" id="access-form" novalidate>
     <div class="top">
@@ -103,7 +142,7 @@
       <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
       <label class="field" for="access-email">
         <span>email</span>
-        <input type="email" id="access-email" name="email" autocomplete="email" required>
+        <input type="email" id="access-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
       </label>
       <label class="consent" for="access-consent">
         <input type="checkbox" id="access-consent" name="consent" required>
@@ -121,7 +160,6 @@
     </div>
   </form>
 </dialog>
-
 <script src="/pricing.js"></script>
 <script src="/assets/site.js"></script>
 </body>

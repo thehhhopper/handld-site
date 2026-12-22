@@ -1,0 +1,102 @@
+const assert = require("node:assert/strict");
+const { readFileSync, readdirSync, statSync } = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+
+const ROOT = path.join(__dirname, "..");
+
+function walk(dir, acc = []) {
+  for (const name of readdirSync(dir)) {
+    if (name === ".git" || name === "node_modules") continue;
+    const full = path.join(dir, name);
+    const st = statSync(full);
+    if (st.isDirectory()) walk(full, acc);
+    else acc.push(full);
+  }
+  return acc;
+}
+
+const TEXT_EXT = new Set([".html", ".txt", ".xml", ".css", ".js", ".md", ".json"]);
+
+test("added marketing copy has no em dashes or venue wording", () => {
+  const files = walk(ROOT).filter((f) => TEXT_EXT.has(path.extname(f)));
+  const marketing = files.filter((f) => {
+    const rel = path.relative(ROOT, f);
+    return (
+      rel === "index.html" ||
+      rel === "llms.txt" ||
+      rel === "llms-full.txt" ||
+      rel === "robots.txt" ||
+      rel === "sitemap.xml" ||
+      rel.startsWith("learn/") ||
+      rel.startsWith("faq/") ||
+      rel.startsWith("tools/") ||
+      rel.startsWith("contact/")
+    );
+  });
+  for (const file of marketing) {
+    const text = readFileSync(file, "utf8");
+    assert.equal(text.includes("\u2014"), false, `${file} has an em dash`);
+    assert.equal(text.includes("\u2013"), false, `${file} has an en dash`);
+    const lower = text.toLowerCase();
+    assert.equal(lower.includes("&md" + "ash;"), false, `${file} has an em dash entity`);
+    assert.equal(lower.includes("&nd" + "ash;"), false, `${file} has an en dash entity`);
+    assert.equal(/\bvenue\b/i.test(text), false, `${file} uses venue`);
+    assert.equal(/\bMichael\b/.test(text), false, `${file} names Michael`);
+  }
+});
+
+test("learn guides are long-form and sitemap lists them", () => {
+  const sitemap = readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
+  const learnRoot = path.join(ROOT, "learn");
+  for (const name of readdirSync(learnRoot)) {
+    const page = path.join(learnRoot, name, "index.html");
+    try {
+      statSync(page);
+    } catch {
+      continue;
+    }
+    const html = readFileSync(page, "utf8");
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<[^>]+>/g, " ");
+    const words = text.trim().split(/\s+/).filter(Boolean);
+    assert.ok(words.length >= 800, `${name} has ${words.length} words`);
+    assert.ok(words.length <= 1600, `${name} has ${words.length} words`);
+    assert.match(html, /application\/ld\+json/);
+    assert.match(html, /BreadcrumbList/);
+    assert.match(sitemap, new RegExp(`https://handld.xyz/learn/${name}/`));
+  }
+});
+
+test("robots.txt allows search and AI bots and points at the sitemap", () => {
+  const robots = readFileSync(path.join(ROOT, "robots.txt"), "utf8");
+  for (const bot of [
+    "GPTBot",
+    "OAI-SearchBot",
+    "ChatGPT-User",
+    "ClaudeBot",
+    "PerplexityBot",
+    "Google-Extended",
+    "Applebot-Extended",
+  ]) {
+    assert.match(robots, new RegExp(`User-agent: ${bot}`));
+  }
+  assert.match(robots, /Sitemap: https:\/\/handld.xyz\/sitemap.xml/);
+});
+
+test("homepage JSON-LD FAQ answers match visible FAQ copy", () => {
+  const html = readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.match(html, /"@type": "FAQPage"/);
+  assert.match(html, /"@type": "Organization"/);
+  assert.match(html, /"@type": "SoftwareApplication"/);
+  const visible = [
+    "A risk desk you talk to in one short line per trade.",
+    "One word, every time.",
+    "Desk is a fast start with one exchange connection and battle-tested base rulesets.",
+    "Whether the desk is connected and whether a symbol exists.",
+  ];
+  for (const snippet of visible) {
+    assert.ok(html.includes(snippet), `missing visible FAQ snippet: ${snippet}`);
+  }
+  assert.match(html, /Handled\./);
+  assert.doesNotMatch(html, /Handled\.[^<]*BTC/i);
+});

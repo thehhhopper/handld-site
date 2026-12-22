@@ -31,6 +31,8 @@ const MAIN_PAGES = [
   "/learn/position-sizing-from-invalidation/",
   "/learn/daily-loss-limits-and-lockouts/",
   "/learn/netting-vs-hedging-across-exchanges/",
+  "/learn/prop-firm-drawdown-protection/",
+  "/learn/custom-rulesets-on-floor/",
   "/faq/",
   "/contact/",
   "/terms/",
