@@ -54,7 +54,7 @@ Nationality data is not a "special category" under GDPR, but it is sensitive in 
 We share personal data only as needed with:
 
 - **Processors** acting on our instructions under a data processing agreement: to be confirmed.
-- **Hyperliquid**, the venue where your account sits and where the desk places orders. Orders and the builder fee placed by the desk are associated with your Hyperliquid address on Hyperliquid. Hyperliquid processes data under its own terms and privacy practices, and activity on Hyperliquid may be publicly visible on its ledger.
+- **Hyperliquid**, the exchange where your account sits and where the desk places orders. Orders and the builder fee placed by the desk are associated with your Hyperliquid address on Hyperliquid. Hyperliquid processes data under its own terms and privacy practices, and activity on Hyperliquid may be publicly visible on its ledger.
 - **Stripe**, once paid seats exist, for payments. Stripe may act as an independent controller for some purposes under its own privacy policy.
 - **Professional advisers** (lawyers, accountants, auditors) under confidentiality.
 - **Authorities**, courts or regulators, where the law requires it or to establish, exercise or defend legal claims.

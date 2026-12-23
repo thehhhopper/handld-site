@@ -23,7 +23,7 @@ Version: to be confirmed. Effective date: to be confirmed. Last updated: 9 Oct 2
 - investment advice, a personal recommendation, or tailored advice of any kind;
 - discretionary portfolio management. We do not choose your instrument, your direction, or when you trade, and we exercise no judgment outside the Ruleset;
 - a signals, alerts or strategy service;
-- a broker, exchange, venue, bank, custodian or insurer.
+- a broker, exchange, bank, custodian or insurer.
 
 2.4 You alone choose each trade idea and decide whether to send it. Choosing a Ruleset is your choice of pre-published constraints. It does not appoint us to manage your account or your positions.
 
@@ -64,14 +64,14 @@ Version: to be confirmed. Effective date: to be confirmed. Last updated: 9 Oct 2
 
 5.3 **Size and stop are calculated, not chosen by you, and not shown to you in the desk.** Position size and stop placement are calculated solely by applying the published Ruleset you selected to your symbol, direction and invalidation. Risk per trade is not a setting you control. It follows from the Ruleset (including ladder progress and stop distance).
 
-5.4 **Stop versus invalidation.** Your invalidation is the thesis boundary you chose. The stop is the order the Ruleset places on the venue. Under the Ruleset the stop **may sit further from entry than your invalidation. It will never be placed closer.** A stop is an order, not an outcome. It does not limit your loss to any amount and may not fill at or near its price (see the Risk Disclosure).
+5.4 **Stop versus invalidation.** Your invalidation is the thesis boundary you chose. The stop is the order the Ruleset places on the exchange. Under the Ruleset the stop **may sit further from entry than your invalidation. It will never be placed closer.** A stop is an order, not an outcome. It does not limit your loss to any amount and may not fill at or near its price (see the Risk Disclosure).
 
 5.5 **Opacity: what you will and will not see.** Please read this carefully.
 
 - (a) The desk does **not** show you the position size, the stop price, the notional, the leverage, or the gain or loss on a trade.
 - (b) **When "Handled." appears, and when it does not.** When the desk is up and your trade phrase is valid, a trade the desk places and a trade the Ruleset refuses both read **"Handled."** You will not be told in the desk whether the trade was placed or refused, or which rule applied. A completed close also reads "Handled." Some refusals are instead shown with a plain message and never with "Handled.". These fall into the following categories:
 - (i) **input errors**: the trade phrase can't be read, or the invalidation is on the wrong side of the market or otherwise unusable (for example an unsupported timeframe or distance), or an entry type the desk does not offer, such as a limit entry;
-- (ii) **market-data problems**: the symbol is not on the venue, venue inventory is unavailable, or the market price or candle data is missing or out of date;
+- (ii) **market-data problems**: the symbol is not on the exchange, exchange inventory is unavailable, or the market price or candle data is missing or out of date;
 - (iii) **setup, account and connection problems**: setup is not finished, the wallet, agent key, builder-fee approval or sign-in is missing or revoked, the desk is offline, not connected or busy, the desk could not complete a call or check your limits, the desk is checking your positions, or your Hyperliquid account changed outside the desk;
 - (iv) **close failures**: a close did not complete, or completed only in part;
 - (v) **location and eligibility checks**: handld is not available in your country or current location, a VPN or proxy is suspected, or your residence and nationality declaration is missing. If your location cannot be confirmed because the location check itself is unavailable, the desk does not proceed and shows "We can't confirm your location right now. Try again later." (for orders, preceded by "Not sent."); and
@@ -165,7 +165,7 @@ You must not:
 
 ## 14. Third-party services
 
-The Service depends on third parties, including Hyperliquid (the venue) and, once paid seats exist, Stripe (payments), together with hosting, email and other providers listed in the Privacy Notice. Their services are governed by their own terms. We are not responsible for their acts, failures or outages.
+The Service depends on third parties, including Hyperliquid (the exchange) and, once paid seats exist, Stripe (payments), together with hosting, email and other providers listed in the Privacy Notice. Their services are governed by their own terms. We are not responsible for their acts, failures or outages.
 
 ## 15. Intellectual property and feedback
 
@@ -178,7 +178,7 @@ We (or our licensors) own the Service, the Ruleset and all related software and 
 - trading losses, liquidations, missed, late or partial fills, slippage, or gaps;
 - outcomes of the Ruleset applied as published and accepted by you, including refusals and lockouts;
 - Hyperliquid or other third-party outages, errors, rule changes or failures, including smart-contract, oracle or network failures;
-- loss of opportunity, revenue or data, or any indirect or consequential loss.
+- loss of opportunity, reexchange or data, or any indirect or consequential loss.
 
 16.2 Our total liability to you under or in connection with these Terms is limited to an amount to be confirmed.
 

@@ -29,14 +29,14 @@ If losses reduce your margin below Hyperliquid's maintenance requirement, Hyperl
 ## 4. Gaps, slippage and stops
 
 - A stop is an order placed on Hyperliquid. **It is not a promise of any exit price.** In fast or thin markets the price can jump past your stop ("gap"), and the fill can be much worse than the stop price ("slippage").
-- A stop can also fail to be placed, updated or triggered because of venue outages, rejected orders, rate limits, network problems, or a fault at handld.
+- A stop can also fail to be placed, updated or triggered because of exchange outages, rejected orders, rate limits, network problems, or a fault at handld.
 - **Stop versus invalidation.** Your invalidation is the price where you consider your idea wrong. Under the Ruleset the stop may sit **further** from entry than your invalidation. It is never placed closer. So the price can pass your invalidation and keep going before the stop is reached. The stop does not hold your loss at your invalidation, or at any fixed amount.
 
 ## 5. Funding
 
 Perps charge or pay **funding** at regular intervals, depending on the gap between the perp price and the underlying price. Funding can work against you every interval while your position is open, and can add up over time. Funding is set by Hyperliquid and is separate from handld's fees.
 
-## 6. Hyperliquid venue risk
+## 6. Hyperliquid exchange risk
 
 Your account and positions live on Hyperliquid, an independent third party that handld does not control. Risks include:
 
