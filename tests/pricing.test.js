@@ -11,6 +11,7 @@ const {
 } = require("../pricing.js");
 
 const html = readFileSync(path.join(__dirname, "../index.html"), "utf8");
+const faqHtml = readFileSync(path.join(__dirname, "../faq/index.html"), "utf8");
 
 const EXPECTED_EXCHANGES = [
   "Hyperliquid",
@@ -44,6 +45,18 @@ test("monthly and annual prices use the full EUR charge for each period", () => 
   }
   assert.match(html, /prices exclude VAT/i);
   assert.equal(PRICING.paidCheckout, false);
+});
+
+test("pricing and FAQ disclose Hyperliquid builder fee and no performance fee", () => {
+  for (const page of [html, faqHtml]) {
+    assert.match(page, /0\.01%/);
+    assert.match(page, /builder fee/i);
+    assert.match(page, /performance fee/i);
+    assert.match(page, /never takes a share of your gains/i);
+    assert.doesNotMatch(page, /\bvenue\b/i);
+    assert.equal(page.includes("\u2014"), false);
+  }
+  assert.match(html, /Hyperliquid/);
 });
 
 test("plan limits match Desk and Floor", () => {

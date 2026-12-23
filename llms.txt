@@ -19,6 +19,7 @@ Canonical site: https://handld.xyz/
 - Floor: up to five connections, ten named rulesets, five account groups, group trading, and a custom ruleset builder. On Floor you set your own sizing, drawdown limits, cooldowns, session windows, and per-exchange or per-group rules.
 
 Prices are listed only on the homepage pricing table: https://handld.xyz/#pricing
+Desk and Floor are flat subscriptions. On Hyperliquid fills from desk-placed orders, handld charges a 0.01% builder fee (approved in your wallet on Hyperliquid). No performance fee; handld never takes a share of gains. Exchange trading fees and funding are separate.
 
 ## Exchanges
 
