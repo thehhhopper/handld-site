@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="handld execution desk">
+  <rect width="1200" height="630" fill="#F4F1EA"/>
+  <rect x="80" y="80" width="1040" height="470" rx="8" fill="#FFFFFF" stroke="#0F1A24" stroke-width="2"/>
+  <text x="120" y="200" font-family="ui-sans-serif, system-ui, sans-serif" font-size="56" font-weight="700" fill="#0F1A24">handld<tspan fill="#2440C4">.</tspan></text>
+  <text x="120" y="290" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="600" fill="#0F1A24">You find the trades.</text>
+  <text x="120" y="350" font-family="ui-sans-serif, system-ui, sans-serif" font-size="40" font-weight="600" fill="#0F1A24">The rest is handled.</text>
+  <text x="120" y="450" font-family="ui-monospace, monospace" font-size="28" fill="#5A6570">Execution desk · handld.xyz</text>
+</svg>

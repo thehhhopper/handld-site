@@ -18,6 +18,39 @@ function walk(dir, acc = []) {
 
 const TEXT_EXT = new Set([".html", ".txt", ".xml", ".css", ".js", ".md", ".json"]);
 
+test("marketing CTAs route to app early access with UTM params", () => {
+  const html = readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.match(
+    html,
+    /href="https:\/\/app\.handld\.xyz\/early-access\?utm_source=handld_site&amp;utm_medium=cta&amp;utm_campaign=early_access"/,
+  );
+  assert.doesNotMatch(html, /formsubmit\.co/i);
+  assert.doesNotMatch(html, /data-open-access/);
+  assert.doesNotMatch(html, /<dialog class="access"/);
+  const siteJs = readFileSync(path.join(ROOT, "assets/site.js"), "utf8");
+  assert.doesNotMatch(siteJs, /formsubmit\.co/i);
+});
+
+test("marketing copy has no coming soon phrasing", () => {
+  const files = walk(ROOT).filter((f) => TEXT_EXT.has(path.extname(f)));
+  const marketing = files.filter((f) => {
+    const rel = path.relative(ROOT, f);
+    return (
+      rel === "index.html" ||
+      rel === "llms.txt" ||
+      rel === "llms-full.txt" ||
+      rel.startsWith("learn/") ||
+      rel.startsWith("faq/") ||
+      rel.startsWith("tools/") ||
+      rel.startsWith("contact/")
+    );
+  });
+  for (const file of marketing) {
+    const text = readFileSync(file, "utf8");
+    assert.equal(/\bcoming soon\b/i.test(text), false, `${file} uses coming soon`);
+  }
+});
+
 test("added marketing copy has no em dashes or venue wording", () => {
   const files = walk(ROOT).filter((f) => TEXT_EXT.has(path.extname(f)));
   const marketing = files.filter((f) => {

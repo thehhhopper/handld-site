@@ -3,12 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Request early access to the handld execution desk. Private testing for Desk and Floor. Write to therestishandled@gmail.com if you prefer email.">
+<meta name="description" content="Request early access to the handld execution desk. Private testing for Desk and Floor on app.handld.xyz. General questions: therestishandled@gmail.com.">
 <meta property="og:title" content="Request access to the handld execution desk">
 <meta property="og:description" content="Request access to Handld Desk or Floor. Private testing.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handld.xyz/contact/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://handld.xyz/assets/og-card.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:site_name" content="handld">
+<meta name="twitter:image" content="https://handld.xyz/assets/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Request access to the handld execution desk">
 <meta name="twitter:description" content="Request access to Handld Desk or Floor. Private testing.">
 <link rel="canonical" href="https://handld.xyz/contact/">
@@ -35,7 +39,7 @@
       <a href="/faq/">FAQ</a>
       <a href="/contact/" aria-current="page">Contact</a>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
-      <button type="button" class="btn-nav" data-open-access>Request access</button>
+      <a class="btn-nav" href="https://app.handld.xyz/early-access?utm_source=handld_site&amp;utm_medium=cta&amp;utm_campaign=early_access">Request access</a>
     </nav>
   </div>
 </header>
@@ -46,34 +50,19 @@
     <div class="wrap">
       <p class="eyebrow">Contact</p>
       <h1>Request early access.</h1>
-      <p class="dim">Private testing for Desk and Floor. Leave an email and we will write when a seat opens.</p>
+      <p class="dim">Private testing for Desk and Floor. Sign up on the early-access page. We write when a seat opens.</p>
     </div>
   </div>
 
   <div class="wrap page-body">
     <div class="tool-panel">
-      <div id="contact-inline-form">
-        <p>Same list as Request access in the header.</p>
-        <label class="field" for="contact-email">
-          <span>email</span>
-          <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
-        </label>
-        <label class="consent" for="contact-consent">
-          <input type="checkbox" id="contact-consent" name="consent" required>
-          <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
-        </label>
-        <div class="actions">
-          <button type="button" class="btn" id="contact-send" aria-disabled="true">Request access</button>
-          <span class="err" id="contact-err" aria-live="polite"></span>
-        </div>
+      <p>Early access uses the same flow as Request access in the header: one email field, consent, and product updates only.</p>
+      <div class="actions" style="margin-top:20px">
+        <a class="btn" href="https://app.handld.xyz/early-access?utm_source=handld_site&amp;utm_medium=cta&amp;utm_campaign=early_access&amp;utm_content=contact">Request early access</a>
       </div>
     </div>
 
-    <div id="contact-done" hidden aria-live="polite" style="margin-top:20px">
-      <p><strong>Your request is with the desk.</strong> We will write when there is access.</p>
-    </div>
-
-    <p class="dim" style="margin-top:28px">Direct email: <a href="mailto:therestishandled@gmail.com">therestishandled@gmail.com</a></p>
+    <p class="dim" style="margin-top:28px">General questions: <a href="mailto:therestishandled@gmail.com">therestishandled@gmail.com</a></p>
   </div>
 </main>
 
@@ -87,7 +76,7 @@
         <a href="/learn/">Learn</a>
         <a href="/faq/">FAQ</a>
         <a href="/#pricing">Pricing</a>
-        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a class="linkbtn" href="https://app.handld.xyz/early-access?utm_source=handld_site&amp;utm_medium=cta&amp;utm_campaign=early_access">Request access</a>
         <a href="/terms/">Terms</a>
         <a href="/privacy/">Privacy</a>
         <a href="/risk/">Risk notice</a>
@@ -98,34 +87,6 @@
   </div>
 </footer>
 
-<dialog class="access" id="access" aria-labelledby="access-title">
-  <form class="inner" method="dialog" id="access-form" novalidate>
-    <div class="top">
-      <h2 id="access-title">Request access.</h2>
-      <button type="button" class="close" data-close-access aria-label="Close">close</button>
-    </div>
-    <div class="form" style="display: grid; gap: 18px;">
-      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
-      <label class="field" for="access-email">
-        <span>email</span>
-        <input type="email" id="access-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
-      </label>
-      <label class="consent" for="access-consent">
-        <input type="checkbox" id="access-consent" name="consent" required>
-        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
-      </label>
-      <div class="actions">
-        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
-        <span class="err" id="access-err" aria-live="polite"></span>
-      </div>
-    </div>
-    <div class="done" aria-live="polite">
-      <div class="line">Your request is with the desk.</div>
-      <p id="access-done-note">We'll write when there's access.</p>
-      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
-    </div>
-  </form>
-</dialog>
 
 <script src="/pricing.js"></script>
 <script src="/assets/site.js"></script>
