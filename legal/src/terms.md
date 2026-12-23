@@ -178,7 +178,7 @@ We (or our licensors) own the Service, the Ruleset and all related software and 
 - trading losses, liquidations, missed, late or partial fills, slippage, or gaps;
 - outcomes of the Ruleset applied as published and accepted by you, including refusals and lockouts;
 - Hyperliquid or other third-party outages, errors, rule changes or failures, including smart-contract, oracle or network failures;
-- loss of opportunity, reexchange or data, or any indirect or consequential loss.
+- loss of opportunity, revenue or data, or any indirect or consequential loss.
 
 16.2 Our total liability to you under or in connection with these Terms is limited to an amount to be confirmed.
 
