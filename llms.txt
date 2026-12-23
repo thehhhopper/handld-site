@@ -9,15 +9,14 @@ Canonical site: https://handld.xyz/
 - You give direction, symbol, and invalidation.
 - The desk sizes from invalidation and the active ruleset.
 - Stops may sit further from entry than invalidation. They never move closer.
-- Daily loss lockouts and cooldowns live on the server.
-- Tightening a rule is instant. Loosening waits seven days.
+- Daily loss lockouts and cooldowns live on the server. Mid-session you cannot skip them.
 - Size, balance, and PnL stay on the desk side.
 - The reply is always Handled. It does not name the resolved market or report fill, size, or PnL.
 
 ## Plans
 
-- Desk: one exchange connection, proven base rulesets, five named rulesets, five groups.
-- Floor: up to five connections, ten named rulesets, five groups, group trading, and a custom ruleset builder. On Floor you set your own sizing, drawdown limits, cooldowns, session windows, and per-exchange or per-group rules.
+- Desk: one exchange connection, proven base rulesets, three named rulesets. Desk has one account, so it has no account groups.
+- Floor: up to five connections, ten named rulesets, five account groups, group trading, and a custom ruleset builder. On Floor you set your own sizing, drawdown limits, cooldowns, session windows, and per-exchange or per-group rules.
 
 Prices are listed only on the homepage pricing table: https://handld.xyz/#pricing
 

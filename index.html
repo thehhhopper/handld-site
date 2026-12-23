@@ -8,10 +8,12 @@
 <meta property="og:description" content="You find the trades. The rest is handled. Size, stops, daily loss, and drawdown rules run before anything reaches the exchange.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handld.xyz/">
-<meta property="og:image" content="https://handld.xyz/assets/og-card.svg">
-<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image" content="https://handld.xyz/assets/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:site_name" content="handld">
-<meta name="twitter:image" content="https://handld.xyz/assets/og-card.svg">
+<meta name="twitter:image" content="https://handld.xyz/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Execution desk that holds your risk rules | handld">
 <meta name="twitter:description" content="You find the trades. The rest is handled. Size, stops, daily loss, and drawdown rules run before anything reaches the exchange.">
@@ -66,7 +68,7 @@
           "name": "Can I skip a daily loss stop mid-session?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The lockout lives on the server with your ruleset. Restarting the terminal does not clear it. You can tighten a rule right away. Loosening waits seven days."
+            "text": "The lockout lives on the server with your ruleset. Restarting the terminal does not clear it. Mid-session you cannot skip a daily loss stop."
           }
         },
         {
@@ -74,7 +76,7 @@
           "name": "How do Desk and Floor differ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Desk gets you started on one exchange with proven base rulesets. Floor lets you build a custom ruleset around how you actually trade: your sizing, drawdown limits, cooldowns, session windows, and per-group rules."
+            "text": "Desk gets you started on one exchange with proven base rulesets and three named rulesets. Desk has one account, so it has no account groups. Floor is up to five connections, ten named rulesets, account groups, group trading, and the custom ruleset builder."
           }
         },
         {
@@ -130,18 +132,37 @@
           <p class="subhead">After a loss, traders add size, move the stop, or keep firing until the daily limit is blown.</p>
           <p class="lede">Handld is a fast execution desk. It enforces your risk rules before every order hits the exchange. You type the call. The reply is Handled. You never see a leverage slider, a size box, or a cancel-stop button.</p>
 
-          <div class="desk-terminal" aria-label="Desk terminal preview">
-            <div class="bar">
+          <div class="desk-preview" aria-label="Desk terminal preview">
+            <div class="desk-preview-top">
               <span class="wordmark">handld<span class="stop">.</span></span>
-              <span class="live">Live</span>
+              <span class="live">Connected</span>
             </div>
-            <div class="meta">
-              <span>Account <strong>main</strong></span>
-              <span>Ruleset <strong>Scalp</strong></span>
-            </div>
-            <div class="body">
-              <div class="prompt">&gt; <span class="prompt-line" id="terminal-prompt">long btc 1r</span></div>
-              <div class="reply" id="terminal-reply" aria-live="polite"></div>
+            <div class="desk-preview-shell">
+              <aside class="desk-preview-rail" aria-hidden="true">
+                <div class="desk-preview-rail-icon is-active" title="Main">M</div>
+                <div class="desk-preview-rail-foot">
+                  <span class="desk-preview-menu-glyph" aria-hidden="true"></span>
+                </div>
+              </aside>
+              <div class="desk-preview-main">
+                <div class="desk-preview-active">
+                  <span class="desk-preview-active-name">Main</span>
+                  <span class="ruleset-badge">Scalp</span>
+                </div>
+                <div class="desk-preview-log" aria-live="polite">
+                  <div class="exchange-row is-you">
+                    <div class="bubble"><span class="line" id="terminal-prompt">long btc 1r</span></div>
+                  </div>
+                  <div class="exchange-row is-desk">
+                    <div class="bubble"><span class="line" id="terminal-reply"></span></div>
+                  </div>
+                </div>
+                <div class="composer-pill" aria-hidden="true">
+                  <span class="composer-slash">/</span>
+                  <span class="composer-placeholder">short btc 44530</span>
+                  <span class="composer-send">↑</span>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -202,28 +223,46 @@
         <div class="ref eyebrow">Product</div>
         <div>
           <h2 id="product-heading">How order entry, account groups, and custom rulesets work.</h2>
-          <p class="dim">Group exchange accounts and attach one ruleset badge per group. One call can hit one account, a group, or every group.</p>
+          <p class="dim">Desk runs one account with named rulesets like Scalp, Daytrade, and Swing. Floor groups accounts and attaches one ruleset badge per group.</p>
 
           <div class="viz-stack">
             <article class="viz-card" aria-label="Handld terminal visualization">
               <div class="viz-head">
                 <h3>Handld terminal</h3>
-                <span class="live" style="font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-3)">Live</span>
+                <span class="viz-live">Live</span>
               </div>
               <div class="viz-body">
-                <div class="desk-terminal" style="margin:0;max-width:none;box-shadow:none">
-                  <div class="bar">
+                <div class="desk-preview desk-preview-embed" aria-hidden="true">
+                  <div class="desk-preview-top">
                     <span class="wordmark">handld<span class="stop">.</span></span>
-                    <span class="live">connected</span>
+                    <span class="live">Connected</span>
                   </div>
-                  <div class="meta">
-                    <span>Account <strong>main</strong></span>
-                    <span>Ruleset <strong>Scalp</strong></span>
-                    <span>Check <strong>under 2s</strong></span>
-                  </div>
-                  <div class="body">
-                    <div class="prompt">&gt; <span class="prompt-line">long btc 1r</span></div>
-                    <div class="reply"><strong>Handled.</strong></div>
+                  <div class="desk-preview-shell">
+                    <aside class="desk-preview-rail">
+                      <div class="desk-preview-rail-icon is-active">M</div>
+                      <div class="desk-preview-rail-foot">
+                        <span class="desk-preview-menu-glyph"></span>
+                      </div>
+                    </aside>
+                    <div class="desk-preview-main">
+                      <div class="desk-preview-active">
+                        <span class="desk-preview-active-name">Main</span>
+                        <span class="ruleset-badge">Scalp</span>
+                      </div>
+                      <div class="desk-preview-log">
+                        <div class="exchange-row is-you">
+                          <div class="bubble"><span class="line">long btc 1r</span></div>
+                        </div>
+                        <div class="exchange-row is-desk">
+                          <div class="bubble"><span class="line"><strong>Handled.</strong></span></div>
+                        </div>
+                      </div>
+                      <div class="composer-pill">
+                        <span class="composer-slash">/</span>
+                        <span class="composer-placeholder">short btc 44530</span>
+                        <span class="composer-send">↑</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <p class="viz-note">Type the call. Size, stop, and lockouts run first. Under two seconds. Handled.</p>
@@ -233,6 +272,7 @@
             <article class="viz-card" aria-label="Account grouping visualization">
               <div class="viz-head">
                 <h3>Account groups and rulesets</h3>
+                <span class="viz-live">Floor</span>
               </div>
               <div class="viz-body">
                 <div class="group-board">
@@ -258,13 +298,14 @@
                     </ul>
                   </div>
                 </div>
-                <p class="viz-note">Each group runs its own ruleset. A daily stop on one group never touches your other accounts.</p>
+                <p class="viz-note">Floor only. Each group runs its own ruleset. A daily stop on one group never touches your other accounts.</p>
               </div>
             </article>
 
             <article class="viz-card" aria-label="Floor custom ruleset builder visualization">
               <div class="viz-head">
                 <h3>Floor ruleset builder</h3>
+                <span class="viz-live">Floor</span>
               </div>
               <div class="viz-body">
                 <div class="ruleset-form">
@@ -299,12 +340,12 @@
             <article class="plan-tease">
               <p class="pain-kicker">Desk</p>
               <h3>Get live on proven base rulesets.</h3>
-              <p>One exchange. Size, stop, and lockouts on every order. Fast start when you want the rules on today.</p>
+              <p>One exchange account. Three named rulesets. Size, stop, and lockouts on every order. No account groups.</p>
             </article>
             <article class="plan-tease plan-tease-floor">
               <p class="pain-kicker">Floor</p>
               <h3>Build a custom ruleset around how you actually trade.</h3>
-              <p>Your sizing, drawdown limits, cooldowns, session windows, and per-group rules. Up to five connections.</p>
+              <p>Your sizing, drawdown limits, cooldowns, session windows, and per-group rules. Up to five connections and five account groups.</p>
             </article>
           </div>
           <p class="dim" style="margin-top:20px">Plan details and prices sit in the <a href="#pricing">pricing table</a>.</p>
@@ -326,11 +367,11 @@
             </details>
             <details>
               <summary>Can I skip a daily loss stop mid-session?</summary>
-              <p>The lockout lives on the server with your ruleset. Restarting the terminal does not clear it. You can tighten a rule right away. Loosening waits seven days.</p>
+              <p>The lockout lives on the server with your ruleset. Restarting the terminal does not clear it. Mid-session you cannot skip a daily loss stop.</p>
             </details>
             <details>
               <summary>How do Desk and Floor differ?</summary>
-              <p>Desk gets you started on one exchange with proven base rulesets. Floor lets you build a custom ruleset around how you actually trade: your sizing, drawdown limits, cooldowns, session windows, and per-group rules.</p>
+              <p>Desk gets you started on one exchange with proven base rulesets and three named rulesets. Desk has one account, so it has no account groups. Floor is up to five connections, ten named rulesets, account groups, group trading, and the custom ruleset builder.</p>
             </details>
             <details>
               <summary>Does handld hold my funds?</summary>
@@ -391,36 +432,11 @@
                 </tr>
                 <tr>
                   <th scope="row">Named rulesets</th>
-                  <td><span data-tier-rulesets="desk">5</span></td>
+                  <td><span data-tier-rulesets="desk">3</span></td>
                   <td><span data-tier-rulesets="floor">10</span></td>
                 </tr>
                 <tr>
-                  <th scope="row">Account groups</th>
-                  <td><span data-tier-groups="desk">5</span></td>
-                  <td><span data-tier-groups="floor">5</span></td>
-                </tr>
-                <tr>
                   <th scope="row">Battle-tested base rulesets</th>
-                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
-                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Custom ruleset builder</th>
-                  <td><span class="mark-no" aria-label="Not included">No</span></td>
-                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Cross-exchange group trading</th>
-                  <td><span class="mark-no" aria-label="Not included">No</span></td>
-                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Webhooks for outside signals</th>
-                  <td><span class="mark-no" aria-label="Not included">No</span></td>
-                  <td><span class="mark-yes" aria-label="Included on Floor"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
-                </tr>
-                <tr>
-                  <th scope="row">Tighten rules instantly; loosen waits 7 days</th>
                   <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
                   <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
                 </tr>
@@ -429,15 +445,39 @@
                   <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
                   <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
                 </tr>
+                <tr class="compare-split">
+                  <th scope="row">Account groups</th>
+                  <td><span data-tier-groups="desk" class="mark-no" aria-label="Not included">No</span></td>
+                  <td><span data-tier-groups="floor">5</span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Cross-exchange group trading</th>
+                  <td><span class="mark-no" aria-label="Not included">No</span></td>
+                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Custom ruleset builder</th>
+                  <td><span class="mark-no" aria-label="Not included">No</span></td>
+                  <td><span class="mark-yes" aria-label="Included"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                </tr>
+                <tr>
+                  <th scope="row">Webhooks for outside signals</th>
+                  <td><span class="mark-no" aria-label="Not included">No</span></td>
+                  <td><span class="mark-yes" aria-label="Included on Floor"><svg class="mark-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></span></td>
+                </tr>
               </tbody>
               <tfoot>
                 <tr>
                   <td class="compare-foot-label"></td>
-                  <td>
+                  <td class="compare-cta-cell">
                     <a class="btn btn-block" href="https://app.handld.xyz/early-access?utm_source=handld_site&amp;utm_medium=cta&amp;utm_campaign=early_access&amp;utm_content=desk">Request Desk access</a>
                   </td>
-                  <td>
+                  <td class="compare-cta-cell">
                     <a class="btn btn-block" href="https://app.handld.xyz/early-access?utm_source=handld_site&amp;utm_medium=cta&amp;utm_campaign=early_access&amp;utm_content=floor">Request Floor access</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="3" class="compare-exchange-cell">
                     <p class="exchange-link compare-exchange-link"><a href="#exchanges">See all 10 exchanges at launch</a></p>
                   </td>
                 </tr>
@@ -468,7 +508,7 @@
         <a href="/risk/">Risk notice</a>
         <a href="/legal/">Legal</a>
       </div>
-      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once.</p>
     </div>
   </div>
 </footer>

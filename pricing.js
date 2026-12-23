@@ -10,8 +10,8 @@ var PRICING = {
   tiers: {
     desk: {
       connections: 1,
-      namedRulesets: 5,
-      groups: 5,
+      namedRulesets: 3,
+      groups: 0,
       monthly: 39,
       yearly: 299
     },
@@ -130,14 +130,14 @@ function applyTierNames(doc) {
     doc.querySelectorAll('[data-tier-limit="' + key + '"]').forEach(function (el) {
       el.textContent = connectionLabel(count);
     });
-    if (tier.namedRulesets) {
+    if (typeof tier.namedRulesets === "number") {
       doc.querySelectorAll('[data-tier-rulesets="' + key + '"]').forEach(function (el) {
         el.textContent = String(tier.namedRulesets);
       });
     }
-    if (tier.groups) {
+    if (typeof tier.groups === "number") {
       doc.querySelectorAll('[data-tier-groups="' + key + '"]').forEach(function (el) {
-        el.textContent = String(tier.groups);
+        el.textContent = tier.groups === 0 ? "No" : String(tier.groups);
       });
     }
   });

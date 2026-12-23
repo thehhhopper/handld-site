@@ -48,13 +48,30 @@ test("monthly and annual prices use the full EUR charge for each period", () => 
 
 test("plan limits match Desk and Floor", () => {
   assert.equal(PRICING.tiers.desk.connections, 1);
-  assert.equal(PRICING.tiers.desk.namedRulesets, 5);
-  assert.equal(PRICING.tiers.desk.groups, 5);
+  assert.equal(PRICING.tiers.desk.namedRulesets, 3);
+  assert.equal(PRICING.tiers.desk.groups, 0);
   assert.equal(PRICING.tiers.floor.connections, 5);
   assert.equal(PRICING.tiers.floor.namedRulesets, 10);
   assert.equal(PRICING.tiers.floor.groups, 5);
   assert.equal(tierCta("Desk"), "Request Desk access");
   assert.equal(tierCta("Floor"), "Request Floor access");
+  assert.match(html, /data-tier-rulesets="desk">3</);
+  assert.match(html, /data-tier-groups="desk"[^>]*>No</);
+  assert.match(html, /compare-split/);
+  const tbody = html.match(/<tbody>([\s\S]*?)<\/tbody>/)[1];
+  const deskCells = [...tbody.matchAll(/<tr[\s\S]*?<td>([\s\S]*?)<\/td>/g)].map((m) =>
+    m[1].replace(/<[^>]+>/g, "").trim(),
+  );
+  const firstNo = deskCells.findIndex((c) => c === "No");
+  assert.ok(firstNo >= 0, "Desk has at least one No row");
+  assert.ok(
+    deskCells.slice(0, firstNo).every((c) => c !== "No"),
+    "all Desk ticks/values sit above the first No",
+  );
+  assert.ok(
+    deskCells.slice(firstNo).every((c) => c === "No"),
+    "every Desk cell after the first No stays No",
+  );
 });
 
 test("exchanges list is exact launch order with Hyperliquid live only", () => {

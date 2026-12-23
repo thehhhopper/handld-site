@@ -8,10 +8,10 @@
 <meta property="og:description" content="Two exchange logins can still be one risk book. Group them and attach a ruleset per group.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://handld.xyz/learn/netting-vs-hedging-across-exchanges/">
-<meta property="og:image" content="https://handld.xyz/assets/og-card.svg">
-<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image" content="https://handld.xyz/assets/og-card.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:site_name" content="handld">
-<meta name="twitter:image" content="https://handld.xyz/assets/og-card.svg">
+<meta name="twitter:image" content="https://handld.xyz/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Netting vs hedging across exchanges | handld Learn">
 <meta name="twitter:description" content="Two exchange logins can still be one risk book. Group them and attach a ruleset per group.">
@@ -100,7 +100,7 @@
 
     <h2>Worked example: two connections, one idea</h2>
     <p>Personal book, $20,000 combined. Plan risk 0.5%, so 1R is $100 for the whole idea. You want BTC long. If you put $100 risk on Hyperliquid and $100 risk on Bybit, the idea is 2R, $200. A 3% daily line on each login looks fine in isolation. Combined, one BTC flush can spend $200, 1% of the combined book, from a plan that said 0.5%. The fix is to treat the two tickets as one group. The group gets 1R. Each connection still applies its own ruleset, and the group cap stops the second full-size call.</p>
-    <p>Now split the books. Group "Crypto Perps" holds Hyperliquid and Bybit with a 2% daily loss stop and 0.5% risk. Group "Prop Challenges" holds an MT5 prop login with a 3.5% daily stop inside a 5% firm line and 0.4% risk. A bad morning on the personal book should not loosen the challenge rules, and a challenge lockout should not freeze the personal book unless you chose that. Separate groups, separate rulesets, separate status.</p>
+    <p>Now split the books. Group "Crypto Perps" holds Hyperliquid and Bybit with a 2% daily loss stop and 0.5% risk. Group "Prop Challenges" holds an MT5 prop login with a 3.5% daily stop inside a 5% firm line and 0.4% risk. A bad morning on the personal book should not change the challenge rules, and a challenge lockout should not freeze the personal book unless you chose that. Separate groups, separate rulesets, separate status.</p>
 
     <h2>Correlation groups on the desk</h2>
     <p>Handld groups correlated symbols so a second call into a live idea waits. You cannot rename the chart to sneak a second full risk unit. On Floor, grouped connections still apply each account's ruleset. Group trading can send one idea to one account, selected groups, or all at once. Each account still sizes and lockouts on its own rules.</p>
@@ -148,7 +148,7 @@
         <a href="/risk/">Risk notice</a>
         <a href="/legal/">Legal</a>
       </div>
-      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once.</p>
     </div>
   </div>
 </footer>

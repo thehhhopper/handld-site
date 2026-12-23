@@ -96,7 +96,7 @@
         setTimeout(typeNext, 28 + Math.random() * 35);
       } else {
         if (cur.parentNode) cur.remove();
-        reply.innerHTML = '<strong>' + replyText + '</strong>';
+        reply.innerHTML = "<strong>" + replyText + "</strong>";
         setTimeout(function () {
           idx = (idx + 1) % prompts.length;
           char = 0;
@@ -105,6 +105,7 @@
         }, 2200);
       }
     }
+    reply.textContent = "";
     setTimeout(typeNext, 800);
   }
 
