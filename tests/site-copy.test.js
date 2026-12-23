@@ -130,7 +130,7 @@ test("homepage UX and copy pins from security review", () => {
   assert.equal(html.includes("On Hyperliquid the desk signs"), false);
   assert.equal(html.toLowerCase().includes("prop line is gone"), false);
   assert.match(html, /class="compare-table"/);
-  assert.match(html, /ruleset-badge/);
+  assert.match(html, /rail-row-rules/);
   assert.match(html, /Main Desk/);
   assert.match(html, /Swing Accounts/);
   assert.match(html, /desk-preview/);
