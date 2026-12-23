@@ -204,45 +204,40 @@ async function main() {
     }
   }
 
-  // Access dialog on home (hero CTA is in-viewport; nav drawer button is off-screen on mobile)
+  // Hero early-access CTA (in-viewport link; nav drawer button is off-screen on mobile)
   await page.setViewportSize(VIEWPORTS[0]);
   await page.goto(`${baseUrl}/`, { waitUntil: "networkidle" });
   await page.evaluate(() => {
     document.documentElement.removeAttribute("data-nav-open");
   });
-  const accessBtn = page.locator("main [data-open-access]").first();
-  if (await accessBtn.count()) {
-    await accessBtn.click();
-    await page.locator("dialog.access").waitFor({ state: "visible", timeout: 5000 });
-    const dlgIssues = await page.evaluate(
-      ({ minTap, minPx }) => {
+  const accessLink = page.locator('main .cta a.btn[href*="early-access"]').first();
+  if (await accessLink.count()) {
+    const ctaIssues = await page.evaluate(
+      ({ minTap }) => {
         const issues = [];
-        const dlg = document.querySelector("dialog.access");
-        if (!dlg || !dlg.open) return ["dialog not open"];
+        const el = document.querySelector('main .cta a.btn[href*="early-access"]');
+        if (!el) return ["hero early-access link missing"];
+        const href = el.getAttribute("href") || "";
+        if (!href.includes("app.handld.xyz/early-access")) {
+          issues.push("hero CTA href missing early-access URL");
+        }
+        if (!href.includes("utm_source=handld_site")) {
+          issues.push("hero CTA href missing utm_source");
+        }
+        const rect = el.getBoundingClientRect();
+        if (rect.height < minTap - 0.5) {
+          issues.push(`hero CTA height ${Math.round(rect.height)}`);
+        }
         const doc = document.documentElement;
         if (doc.scrollWidth > doc.clientWidth + 1) {
-          issues.push("horizontal overflow with dialog open");
+          issues.push("horizontal overflow on home with hero CTA");
         }
-        dlg
-          .querySelectorAll('input[type="email"], button.close, button.btn, #access-send')
-          .forEach((el) => {
-            const style = window.getComputedStyle(el);
-            if (style.display === "none" || style.visibility === "hidden") return;
-            const rect = el.getBoundingClientRect();
-            if (rect.height < minTap - 0.5 || rect.width < minTap - 0.5) {
-              issues.push(`dialog control ${Math.round(rect.width)}×${Math.round(rect.height)}`);
-            }
-            if (el.matches('input[type="email"]')) {
-              const fs = parseFloat(style.fontSize);
-              if (fs < minPx) issues.push(`email input font ${fs}px`);
-            }
-          });
         return issues;
       },
-      { minTap: MIN_TAP, minPx: MIN_INPUT_PX },
+      { minTap: MIN_TAP },
     );
-    if (dlgIssues.length) {
-      failures.push({ viewport: "320px", route: "/ (access dialog)", issues: dlgIssues });
+    if (ctaIssues.length) {
+      failures.push({ viewport: "320px", route: "/ (early-access CTA)", issues: ctaIssues });
     }
   }
 
@@ -258,7 +253,7 @@ async function main() {
     process.exit(1);
   }
   console.log(
-    `Mobile layout audit passed: ${MAIN_PAGES.length} routes × ${VIEWPORTS.length} viewports (+ nav/dialog checks).`,
+    `Mobile layout audit passed: ${MAIN_PAGES.length} routes × ${VIEWPORTS.length} viewports (+ nav/CTA checks).`,
   );
 }
 

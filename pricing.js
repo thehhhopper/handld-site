@@ -39,7 +39,7 @@ var PRICING = {
 
 var BANNED_EXCHANGE_NAMES = ["Gate", "edgeX", "MEXC"];
 
-var PRICE_COMING_SOON = "Price coming soon";
+var PRICE_COMING_SOON = "Price on request";
 var YEARLY_BILLING_AVAILABLE = "Yearly billing available";
 
 function yearlySavingsPercent(monthly, yearly) {

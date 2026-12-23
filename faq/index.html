@@ -8,7 +8,11 @@
 <meta property="og:description" content="Daily loss lockouts, Desk and Floor, custom rulesets, exchanges, and how the desk answers Handled.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://handld.xyz/faq/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://handld.xyz/assets/og-card.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:site_name" content="handld">
+<meta name="twitter:image" content="https://handld.xyz/assets/og-card.svg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Execution desk FAQ | handld">
 <meta name="twitter:description" content="Daily loss lockouts, Desk and Floor, custom rulesets, exchanges, and how the desk answers Handled.">
 <link rel="canonical" href="https://handld.xyz/faq/">
@@ -111,7 +115,7 @@
           "name": "How do I request access?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Checkout is invite only during private testing. Request access from the home page or the contact page. Desk and Floor are monthly or yearly plans in EUR, VAT excluded. See Privacy, Terms, and Risk notice."
+            "text": "Checkout is invite only during private testing. Use Request access on any page or the early-access form at app.handld.xyz/early-access. Desk and Floor are monthly or yearly plans in EUR, VAT excluded. See Privacy, Terms, and Risk notice."
           }
         }
       ]
@@ -142,7 +146,7 @@
       <a href="/faq/" aria-current="page">FAQ</a>
       <a href="/contact/">Contact</a>
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme">Dark</button>
-      <button type="button" class="btn-nav" data-open-access>Request access</button>
+      <a class="btn-nav" href="https://app.handld.xyz/early-access?utm_source=handld_site&amp;utm_medium=cta&amp;utm_campaign=early_access">Request access</a>
     </nav>
   </div>
 </header>
@@ -212,7 +216,7 @@
 
       <details>
         <summary>How do I request access?</summary>
-        <p>Checkout is invite only during private testing. Request access from the home page or the <a href="/contact/">contact</a> page. Desk and Floor are monthly or yearly plans in EUR, VAT excluded. See <a href="/privacy/">Privacy</a>, <a href="/terms/">Terms</a>, and <a href="/risk/">Risk notice</a>.</p>
+        <p>Checkout is invite only during private testing. Use <strong>Request access</strong> in the header or footer, or the form at <a href="https://app.handld.xyz/early-access?utm_source=handld_site&amp;utm_medium=cta&amp;utm_campaign=early_access">app.handld.xyz/early-access</a>. Desk and Floor are monthly or yearly plans in EUR, VAT excluded. See <a href="/privacy/">Privacy</a>, <a href="/terms/">Terms</a>, and <a href="/risk/">Risk notice</a>.</p>
       </details>
 
     </div>
@@ -229,7 +233,7 @@
         <a href="/learn/">Learn</a>
         <a href="/faq/">FAQ</a>
         <a href="/#pricing">Pricing</a>
-        <button type="button" class="linkbtn" data-open-access>Request access</button>
+        <a class="linkbtn" href="https://app.handld.xyz/early-access?utm_source=handld_site&amp;utm_medium=cta&amp;utm_campaign=early_access">Request access</a>
         <a href="/terms/">Terms</a>
         <a href="/privacy/">Privacy</a>
         <a href="/risk/">Risk notice</a>
@@ -240,34 +244,6 @@
   </div>
 </footer>
 
-<dialog class="access" id="access" aria-labelledby="access-title">
-  <form class="inner" method="dialog" id="access-form" novalidate>
-    <div class="top">
-      <h2 id="access-title">Request access.</h2>
-      <button type="button" class="close" data-close-access aria-label="Close">close</button>
-    </div>
-    <div class="form" style="display: grid; gap: 18px;">
-      <p>handld is in private testing. Leave an email and we'll write when there's access, plus occasional product updates.</p>
-      <label class="field" for="access-email">
-        <span>email</span>
-        <input type="email" id="access-email" name="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="you@example.com" required>
-      </label>
-      <label class="consent" for="access-consent">
-        <input type="checkbox" id="access-consent" name="consent" required>
-        <span>I agree that handld stores this address to contact me about access and to send product updates by email. No third parties. Delete it on request: write to the same address.</span>
-      </label>
-      <div class="actions">
-        <button type="button" class="btn" id="access-send" aria-disabled="true">Request access</button>
-        <span class="err" id="access-err" aria-live="polite"></span>
-      </div>
-    </div>
-    <div class="done" aria-live="polite">
-      <div class="line">Your request is with the desk.</div>
-      <p id="access-done-note">We'll write when there's access.</p>
-      <div class="actions"><button type="button" class="linkbtn" data-close-access>Close</button></div>
-    </div>
-  </form>
-</dialog>
 
 <script src="/pricing.js"></script>
 <script src="/assets/site.js"></script>

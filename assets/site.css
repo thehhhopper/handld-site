@@ -227,7 +227,8 @@ html[data-nav-open="true"] .nav-backdrop { display: block; }
 }
 .theme-toggle:hover { border-color: var(--stop); color: var(--stop); }
 
-.btn-nav {
+.btn-nav,
+a.btn-nav {
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 500;
@@ -242,10 +243,28 @@ html[data-nav-open="true"] .nav-backdrop { display: block; }
   align-items: center;
   justify-content: center;
   line-height: 1;
+  text-decoration: none;
+  box-sizing: border-box;
 }
-.btn-nav:hover { background: var(--stop); border-color: var(--stop); color: #fff; text-decoration: none; }
+.btn-nav:hover,
+a.btn-nav:hover { background: var(--stop); border-color: var(--stop); color: #fff; text-decoration: none; }
 
-button.btn { cursor: pointer; font: inherit; font-family: var(--mono); font-size: 14px; font-weight: 500; }
+button.btn,
+a.btn {
+  cursor: pointer;
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+}
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+a.btn:hover { text-decoration: none; }
 
 /* access dialog */
 dialog.access {

@@ -37,7 +37,7 @@ Desk is a fast start: one connection, proven base rulesets, five named rulesets,
 
 Floor is the upgrade for a trader with a written playbook: up to five connections, ten named rulesets, five groups, group trading, and the custom ruleset builder. Custom fields include risk per trade, daily loss stop, drawdown stop, cooldown after consecutive losses, session hours, allowed symbols, max concurrent symbols, and attachment to a specific group such as Main Desk or Swing Accounts.
 
-Webhooks for outside entry signals are coming soon to Floor.
+Floor includes webhooks for outside entry signals.
 
 Current EUR prices live only on https://handld.xyz/#pricing
 
