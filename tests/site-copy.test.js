@@ -133,6 +133,11 @@ test("homepage UX and copy pins from security review", () => {
   assert.match(html, /ruleset-badge/);
   assert.match(html, /Main Desk/);
   assert.match(html, /Swing Accounts/);
+  assert.match(html, /desk-preview/);
+  assert.match(html, /composer-pill/);
+  assert.match(html, /data-tier-rulesets="desk">3</);
+  assert.match(html, /data-tier-groups="desk"[^>]*>No</);
+  assert.doesNotMatch(html, /Tighten rules instantly/i);
   assert.equal(html.includes("Prop Challenges"), false);
   assert.equal(html.includes("Crypto Perps"), false);
   assert.equal(/\bprop\b/i.test(html), false, "homepage must not frame around prop");
@@ -146,7 +151,7 @@ test("homepage JSON-LD FAQ answers match visible FAQ copy", () => {
   const visible = [
     "You type a short call: direction, symbol, and invalidation.",
     "The lockout lives on the server with your ruleset.",
-    "Desk gets you started on one exchange with proven base rulesets.",
+    "Desk gets you started on one exchange with proven base rulesets and three named rulesets.",
     "Handld never holds your capital.",
     "One word, every time.",
   ];
@@ -155,6 +160,7 @@ test("homepage JSON-LD FAQ answers match visible FAQ copy", () => {
   }
   assert.match(html, /Handled\./);
   assert.doesNotMatch(html, /Handled\.[^<]*BTC/i);
+  assert.doesNotMatch(html, /tighten|loosen|7 days/i);
 });
 
 test("homepage stays short and trader-first", () => {

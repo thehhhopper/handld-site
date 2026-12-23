@@ -33,9 +33,9 @@ Visible items: whether the desk is connected, and whether a symbol exists.
 
 ## Desk vs Floor
 
-Desk is a fast start: one connection, proven base rulesets, five named rulesets, five groups.
+Desk is a fast start: one connection, proven base rulesets, three named rulesets. Desk has one account, so it has no account groups.
 
-Floor is the upgrade for a trader with a written playbook: up to five connections, ten named rulesets, five groups, group trading, and the custom ruleset builder. Custom fields include risk per trade, daily loss stop, drawdown stop, cooldown after consecutive losses, session hours, allowed symbols, max concurrent symbols, and attachment to a specific group such as Main Desk or Swing Accounts.
+Floor is the upgrade for a trader with a written playbook: up to five connections, ten named rulesets, five account groups, group trading, and the custom ruleset builder. Custom fields include risk per trade, daily loss stop, drawdown stop, cooldown after consecutive losses, session hours, allowed symbols, max concurrent symbols, and attachment to a specific group such as Main Desk or Swing Accounts.
 
 Floor includes webhooks for outside entry signals.
 
@@ -62,7 +62,7 @@ Fixed fractional risk, stop distance, R-multiples, expectancy, and why size perc
 
 ### Daily loss limits and lockouts
 https://handld.xyz/learn/daily-loss-limits-and-lockouts/
-Set the daily line from ordinary variance. Put a buffer inside any firm line. Client-side limits fail. Server-side lockouts end the day. Tightening is instant. Loosening waits seven days.
+Set the daily line from ordinary variance. Put a buffer inside any firm line. Client-side limits fail. Server-side lockouts end the day. Restarting the terminal does not clear them.
 
 ### Prop firm drawdown protection
 https://handld.xyz/learn/prop-firm-drawdown-protection/
@@ -80,9 +80,9 @@ Encode session hours, symbols, risk, daily loss, cooldown, and group attachment 
 
 What does handld do on a trade? You type a short call: direction, symbol, and invalidation. The desk sizes the position, places the stop, and checks daily loss, drawdown, and cooldown rules before the order hits the exchange. Taken and refused both return Handled.
 
-Can I skip a daily loss stop mid-session? The lockout lives on the server with your ruleset. Restarting the terminal does not clear it. You can tighten a rule right away. Loosening waits seven days.
+Can I skip a daily loss stop mid-session? The lockout lives on the server with your ruleset. Restarting the terminal does not clear it. Mid-session you cannot skip a daily loss stop.
 
-How do Desk and Floor differ? Desk gets you started on one exchange with proven base rulesets. Floor lets you build a custom ruleset around how you actually trade: your sizing, drawdown limits, cooldowns, session windows, and per-group rules.
+How do Desk and Floor differ? Desk gets you started on one exchange with proven base rulesets and three named rulesets. Desk has one account, so it has no account groups. Floor is up to five connections, ten named rulesets, account groups, group trading, and the custom ruleset builder.
 
 Does handld hold my funds? You connect with trade-only API keys or trade-only signing with withdrawals disabled. Handld never holds your capital. Your money stays in accounts you control.
 

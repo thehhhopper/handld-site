@@ -96,7 +96,7 @@ These categories are set out in [Schedule 1](/legal/refusals), and may be update
 
 6.1 We may publish new Ruleset versions. Ruleset text and version history stay reviewable in the product.
 
-6.2 Changes you make within the product: tightening takes effect at once. Loosening is queued for seven days, and the old rule stays live until then.
+6.2 You may change Ruleset settings within the product. Open positions follow the Ruleset version disclosed for them (see 5.8).
 
 6.3 If we change the Ruleset in a way that materially affects how size, stops, lockouts or refusals work, we will tell you by a method to be confirmed, at least a period to be confirmed before it applies, and ask you to re-accept before your next trade.
 

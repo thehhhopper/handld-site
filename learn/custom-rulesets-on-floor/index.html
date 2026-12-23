@@ -8,10 +8,10 @@
 <meta property="og:description" content="On Floor you build a custom ruleset around how you actually trade.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://handld.xyz/learn/custom-rulesets-on-floor/">
-<meta property="og:image" content="https://handld.xyz/assets/og-card.svg">
-<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image" content="https://handld.xyz/assets/og-card.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:site_name" content="handld">
-<meta name="twitter:image" content="https://handld.xyz/assets/og-card.svg">
+<meta name="twitter:image" content="https://handld.xyz/assets/og-card.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Custom rulesets on Floor | handld Learn">
 <meta name="twitter:description" content="On Floor you build a custom ruleset around how you actually trade.">
@@ -109,15 +109,15 @@
       <li>Set the daily stop so a normal losing streak ends the day before a revenge streak starts.</li>
       <li>Add a cooldown if your leak is rapid-fire clicks after a stop-out.</li>
       <li>Attach the ruleset to one group. Build a second ruleset if the second group has different firm lines.</li>
-      <li>Tighten any line that is too loose. Wait seven days before you loosen one.</li>
+      <li>Review any line that sits too wide. Change it when the book is flat, never mid-tilt.</li>
     </ol>
 
     <h2>Desk versus Floor</h2>
-    <p>Desk is one connection, five named rulesets, five groups, and a fast start on battle-tested base rulesets. You still get size, stops, lockouts, and the same Handled reply. Floor is up to five connections, ten named rulesets, group trading, and the custom ruleset builder. Use Floor when you need your own sizing, daily loss, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules. Floor includes webhooks for outside entry signals. Each account still applies its own rules when a group order goes out.</p>
+    <p>Desk is one connection, three named rulesets, and a fast start on battle-tested base rulesets. Desk has one account, so it has no account groups. You still get size, stops, lockouts, and the same Handled reply. Floor is up to five connections, ten named rulesets, five account groups, group trading, and the custom ruleset builder. Use Floor when you need your own sizing, daily loss, drawdown stops, session lockouts, max concurrent symbols, cooldown timers, and per-exchange or per-group rules. Floor includes webhooks for outside entry signals. Each account still applies its own rules when a group order goes out.</p>
 
     <h2>A second worked ruleset: challenge buffer</h2>
     <p>Challenge account, $100,000, firm daily line 5%, firm trailing drawdown 6% of peak. You set risk at 0.4%, daily stop at 3.5%, drawdown stop 1 point inside the trail, session 07:30 to 16:00, symbols limited to the names the firm allows, max two concurrent symbols, cooldown 20 minutes after two losses. Attach that ruleset to Prop Challenges only. If the personal Crypto Perps group is also live, its london-open ruleset stays on 0.5% and 08:00 to 12:00. A lockout on the challenge does not rewrite the personal book. A personal daily stop does not give the challenge extra room.</p>
-    <p>When you first build the ruleset, start tighter than the firm. You can loosen after seven days if the hours or the symbol list were wrong. You cannot loosen at 15:50 because the day is red. That delay is part of the builder, and it is the part that saves the fee.</p>
+    <p>When you first build the ruleset, start inside the firm line with a clear buffer. If the hours or the symbol list were wrong, change them when the book is flat and the day is closed. You cannot rewrite the ruleset at 15:50 because the day is red. Calm edits keep the fee safe.</p>
 
     <h2>What stays hidden on the order ticket</h2>
     <p>Custom rules do not put PnL back on the ticket. Size, balance, and the last result stay on the desk side. You still type a short line. The pre-trade check still runs before anything reaches the exchange. Floor changes who writes the ruleset. It does not change the quiet reply.</p>
@@ -148,7 +148,7 @@
         <a href="/risk/">Risk notice</a>
         <a href="/legal/">Legal</a>
       </div>
-      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once and can only loosen slowly.</p>
+      <p class="fine">handld never picks a direction. It executes and constrains on an account you control, under rules you set once.</p>
     </div>
   </div>
 </footer>
