@@ -35,7 +35,7 @@ html[data-theme="dark"] {
   --rule: #2C3640;
   --ink: #E6EAE8;
   --ink-2: #A8B2BA;
-  --ink-3: #7A868E;
+  --ink-3: #7C8991;
   --stop: #6B86E8;
   --stop-soft: rgba(107, 134, 232, 0.14);
   --ok: #4FA882;
@@ -50,7 +50,7 @@ html[data-theme="dark"] {
     --rule: #2C3640;
     --ink: #E6EAE8;
     --ink-2: #A8B2BA;
-    --ink-3: #7A868E;
+    --ink-3: #7C8991;
     --stop: #6B86E8;
     --stop-soft: rgba(107, 134, 232, 0.14);
     --ok: #4FA882;

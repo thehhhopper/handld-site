@@ -16,7 +16,12 @@ test("collapsed desk previews mirror the app rail chrome", () => {
     assert.match(rail, /rail-add/);
     assert.match(rail, /rail-bell-glyph/);
     assert.match(rail, /rail-menu-glyph/);
+    assert.match(rail, /r="5"/);
+    assert.match(rail, /#0F1A24/);
+    assert.doesNotMatch(rail, /r="12"/);
   }
   assert.match(css, /rail-bell-glyph/);
   assert.match(css, /rail-footer \.rail-icon-btn:has\(\.rail-menu-glyph\)/);
+  assert.match(css, /exchange-row\.is-desk:has\(\.line:empty\)/);
+  assert.match(html, /id="terminal-reply"><strong>Handled\.<\/strong>/);
 });
