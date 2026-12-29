@@ -17,7 +17,7 @@ test("collapsed desk previews mirror the app rail chrome", () => {
     assert.match(rail, /rail-bell-glyph/);
     assert.match(rail, /rail-menu-glyph/);
     assert.match(rail, /r="5"/);
-    assert.match(rail, /#0F1A24/);
+    assert.match(rail, /icon-disc/);
     assert.doesNotMatch(rail, /r="12"/);
   }
   assert.match(css, /rail-bell-glyph/);

@@ -250,6 +250,8 @@
   width: 100%;
   height: 100%;
 }
+.desk-preview .account-icon .icon-disc { fill: var(--paper-2); }
+.desk-preview .account-icon .icon-dot { fill: var(--stop); }
 .desk-preview .rail-collapsed .rail-row-wrap.is-active .rail-row-icon,
 .desk-preview .rail-collapsed .rail-row[aria-current="true"] .rail-row-icon,
 .desk-preview .rail[data-density="icon"] .rail-row-wrap.is-active .rail-row-icon {
